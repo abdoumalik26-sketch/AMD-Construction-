@@ -1,7 +1,12 @@
 """Assemble l'application en un seul fichier HTML autonome (fonctionne hors connexion)."""
 import os
 R = os.path.dirname(os.path.abspath(__file__))
-rd = lambda p: open(os.path.join(R, p), encoding="utf-8").read()
+def rd(p):
+    f = os.path.join(R, p)
+    if not os.path.exists(f) and p.startswith("vendor/"):
+        alt = os.path.join(R, "vendor", os.path.basename(p))  # dépôt : vendor/<fichier>.js à plat
+        if os.path.exists(alt): f = alt
+    return open(f, encoding="utf-8").read()
 html = rd("src/index.tpl.html")
 parts = {
     "/*JSPDF*/": rd("vendor/jspdf-2.5.2/package/dist/jspdf.umd.min.js"),
@@ -23,6 +28,7 @@ parts = {
     "/*CHANTIER*/": rd("src/chantier.js"),
     "/*HEBDO*/": rd("src/hebdo.js"),
     "/*GUIDE*/": rd("src/guide.js"),
+    "/*THEME*/": rd("src/theme.js"),
 }
 for k, v in parts.items():
     html = html.replace(k, v.replace("</script>", "<\\/script>"), 1)

@@ -2,7 +2,7 @@
    PILOTE BTP — interface
    ============================================================ */
 var APP = (function () {
-  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.11.20-i";
+  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.11.22-a";
   var S, ui = { page: "dash", sub: { metres: "fond", prix: "dqe" }, niv: 0, ouv: null, phase: "Toutes", ouvEdit: "3.4" };
   var $ = function (id) { return document.getElementById(id); };
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -139,7 +139,7 @@ var APP = (function () {
   function menuVisible() { return (window.SYNC && SYNC.estCollab()) ? MENU.filter(function (m) { return ["terrain", "qhse", "planning", "params"].indexOf(m[0]) >= 0; }) : MENU; }
   function renderMenu() {
     if (window.SYNC && SYNC.estCollab() && ["terrain", "qhse", "planning", "params"].indexOf(ui.page) < 0) ui.page = "terrain";
-    $("menu").innerHTML = menuVisible().map(function (m) { return '<button data-p="' + m[0] + '" class="' + (ui.page === m[0] ? "on" : "") + '"><span class="ic">' + m[2] + "</span>" + m[1] + (m[3] ? '<em>' + m[3] + "</em>" : "") + "</button>"; }).join("");
+    $("menu").innerHTML = menuVisible().map(function (m) { return '<button data-p="' + m[0] + '" title="' + m[1] + '" class="' + (ui.page === m[0] ? "on" : "") + '"><span class="ic">' + m[2] + "</span>" + m[1] + (m[3] ? '<em>' + m[3] + "</em>" : "") + "</button>"; }).join("");
     $("menu").querySelectorAll("button").forEach(function (b) { b.onclick = function () { go(b.dataset.p); }; });
     $("menuSel").innerHTML = menuVisible().map(function (m) { return '<option value="' + m[0] + '"' + (ui.page === m[0] ? " selected" : "") + ">" + m[1] + "</option>"; }).join("");
   }
@@ -172,7 +172,8 @@ var APP = (function () {
     var jMO = Object.keys(b.mo).reduce(function (s, k) { return s + b.mo[k]; }, 0);
     var marge = q.ht - q.ds;
     var maxPh = Math.max.apply(null, q.phases.map(function (x) { return x.total; }).concat([1]));
-    var h = '<div class="head"><h1>Tableau de bord</h1><p>Projet actif : <b>' + esc(p.info.nom) + "</b> · " + esc(p.info.client || "client non renseigné") + " · " + esc(p.info.ville || p.info.region) + "</p></div>";
+    var h = (window.THEME && THEME.on()) ? THEME.dashHead(p) : '<div class="head"><h1>Tableau de bord</h1><p>Projet actif : <b>' + esc(p.info.nom) + "</b> · " + esc(p.info.client || "client non renseigné") + " · " + esc(p.info.ville || p.info.region) + "</p></div>";
+    if (window.THEME && THEME.on()) h += THEME.meteoHTML();
     if (window.GUIDE) h += GUIDE.dashHTML();
     if (window.HEBDO) h += HEBDO.dashHTML();
     if (window.PIL) h += PIL.dashHTML();
@@ -529,6 +530,7 @@ var APP = (function () {
   PAGES.params = function () {
     var e = { root: "ent" };
     var h = '<div class="head"><h1>Paramètres</h1><p>Identité de l\'entreprise (en-tête des PDF), coefficients de prix, synchronisation et sauvegardes.</p></div>';
+    if (window.THEME) h += THEME.paramsHTML();
     if (window.SYNC && SYNC.estCollab()) return h + SYNC.paramsHTML();
     h += '<div class="card"><h2>Entreprise</h2><div class="form">' + fld("Raison sociale", "nom", { root: "ent", text: true }) + fld("Activité / slogan", "slogan", { root: "ent", text: true }) +
       fld("Adresse", "adresse", { root: "ent", text: true }) + fld("Téléphone", "tel", { root: "ent", text: true }) + fld("E-mail", "email", { root: "ent", text: true }) +
@@ -553,6 +555,7 @@ var APP = (function () {
   };
   function updateK() { var e = $("kVal"); if (e) e.textContent = C.K(S.ent).toFixed(3); }
   POST.params = function () {
+    if (window.THEME) THEME.postParams();
     if (window.SYNC && SYNC.estCollab()) return SYNC.postParams();
     updateK();
     document.querySelectorAll("[data-cb]").forEach(function (el) { el.onchange = function () { var x = el.dataset.cb.split("|"); S.collab[+x[0]][x[1]] = el.value; save(); }; });
