@@ -2,7 +2,7 @@
    PILOTE BTP — interface
    ============================================================ */
 var APP = (function () {
-  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.11.22-a";
+  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.11.22-b";
   var S, ui = { page: "dash", sub: { metres: "fond", prix: "dqe" }, niv: 0, ouv: null, phase: "Toutes", ouvEdit: "3.4" };
   var $ = function (id) { return document.getElementById(id); };
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -173,7 +173,7 @@ var APP = (function () {
     var marge = q.ht - q.ds;
     var maxPh = Math.max.apply(null, q.phases.map(function (x) { return x.total; }).concat([1]));
     var h = (window.THEME && THEME.on()) ? THEME.dashHead(p) : '<div class="head"><h1>Tableau de bord</h1><p>Projet actif : <b>' + esc(p.info.nom) + "</b> · " + esc(p.info.client || "client non renseigné") + " · " + esc(p.info.ville || p.info.region) + "</p></div>";
-    if (window.THEME && THEME.on()) h += THEME.meteoHTML();
+    if (window.THEME && THEME.on()) h += THEME.meteoHTML() + THEME.vueHTML();
     if (window.GUIDE) h += GUIDE.dashHTML();
     if (window.HEBDO) h += HEBDO.dashHTML();
     if (window.PIL) h += PIL.dashHTML();

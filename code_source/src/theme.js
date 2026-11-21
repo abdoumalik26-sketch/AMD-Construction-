@@ -110,6 +110,36 @@ var THEME = (function () {
     ".mc.orage .mc-bar{background:rgba(255,255,255,.16)}.mc.orage .mc-bar i{background:var(--or)}",
     ".mc-pied{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mute)}.mc-pied b{color:var(--ink)}",
     ".mc.orage .mc-pied{color:#c9d1e6}.mc.orage .mc-pied b{color:#fff}",
+    ".mc.etude{border-style:dashed;border-color:#c9cfdc}.mc.etude .mb{background:#e8ecf6;color:#1b2c5c}",
+    /* coupe + horizon */
+    ".dash2{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:18px;margin-bottom:22px;align-items:start}",
+    ".cp{background:var(--acc);color:#fff;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}",
+    ".cp-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.cp-t h2{margin:0;font:700 17px Archivo,Inter,system-ui,sans-serif;color:#fff}",
+    ".cp-pc{font:800 34px Archivo,Inter,system-ui,sans-serif;color:var(--or)}",
+    ".cp-s{margin:0;font-size:12.5px;color:#c9d1e6}",
+    ".cp-b{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 0;flex:1;justify-content:flex-end}",
+    ".cp-c{position:relative;overflow:hidden;border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;font-size:12.5px;box-sizing:border-box}",
+    ".cp-c span,.cp-c b{position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cp-c b{flex:none}",
+    ".cp-c.petit{font-size:11.5px;border-radius:4px}",
+    ".cp-c.fait{background:#fff;color:#1b2c5c}",
+    ".cp-c.cours{background:rgba(255,255,255,.12);color:#fff}.cp-c.cours i{position:absolute;left:0;top:0;bottom:0;background:var(--or)}",
+    ".cp-c.avenir{border:1.5px dashed #8794b8;color:#c9d1e6}",
+    ".cp-c.sous.fait{background:#dde2ec}.cp-c.sous.avenir{border-color:#6f7ca0}",
+    ".cp-sol{width:100%;height:3px;background:var(--or);margin:3px 0}",
+    ".cp-l{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:#c9d1e6}.cp-l i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}.cp-l .f{background:#fff}.cp-l .c{background:var(--or)}.cp-l .a{border:1.5px dashed #8794b8}",
+    ".hz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;min-width:0}",
+    ".hz-t{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:12px}.hz-t h2{margin:0;font:700 17px Archivo,Inter,system-ui,sans-serif;color:var(--acc)}.hz-t span{font-size:12.5px;color:var(--mute)}",
+    ".hz-sc{overflow-x:auto}.hz-in{min-width:700px;display:flex;flex-direction:column;gap:8px}",
+    ".hz-g{display:grid;grid-template-columns:150px repeat(14,minmax(0,1fr));column-gap:4px;row-gap:4px}",
+    ".hz-h span{font-size:11.5px;color:var(--mute);text-align:center;padding:5px 0;border-radius:8px}.hz-h span.auj{background:var(--acc);color:#fff;font-weight:700}.hz-h span.dim{color:#a3abbd}",
+    ".hz-p{background:#f6f7fa;border-radius:10px;padding:5px 0;align-items:center}",
+    ".hz-n{font-size:12.5px;font-weight:600;padding:0 10px;align-self:center;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}",
+    ".hz-e{font-size:11.5px;font-weight:600;padding:0 8px;height:30px;line-height:30px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}",
+    ".hz-e.crit{background:var(--or);color:#1b2c5c}.hz-e.trav{background:var(--acc);color:#fff}",
+    ".hz-e.cmd{border:1.5px dashed #c77c00;color:#6b4300;background:#fff;line-height:27px}.hz-e.retard{background:#fdecea;color:#a12f2f;border:1.5px solid #c2410c;line-height:27px}",
+    ".hz-vide{font-size:12px;color:var(--mute);align-self:center;padding-left:6px}",
+    ".hz-l{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mute);margin-top:12px}.hz-l i{display:inline-block;width:16px;height:9px;border-radius:3px;margin-right:6px;vertical-align:0}.hz-l .crit{background:var(--or)}.hz-l .trav{background:var(--acc)}.hz-l .cmd{border:1.5px dashed #c77c00}.hz-l .retard{background:#fdecea;border:1.5px solid #c2410c}",
+    "@media(max-width:1100px){.dash2{grid-template-columns:1fr}}",
     /* menu compact */
     "html.ui2.menuc #app{grid-template-columns:78px minmax(0,1fr)}",
     "html.ui2.menuc #nav{padding:20px 10px}",
@@ -151,6 +181,7 @@ var THEME = (function () {
   var ICONES = {
     soleil: '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="7" fill="#f2a51e"/><g stroke="#f2a51e" stroke-width="2.5" stroke-linecap="round"><line x1="20" y1="4" x2="20" y2="8"/><line x1="20" y1="32" x2="20" y2="36"/><line x1="4" y1="20" x2="8" y2="20"/><line x1="32" y1="20" x2="36" y2="20"/><line x1="8.7" y1="8.7" x2="11.5" y2="11.5"/><line x1="28.5" y1="28.5" x2="31.3" y2="31.3"/><line x1="8.7" y1="31.3" x2="11.5" y2="28.5"/><line x1="28.5" y1="11.5" x2="31.3" y2="8.7"/></g></svg>',
     nuages: '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="26" cy="14" r="6" fill="#f2a51e"/><path d="M10 32h18a7 7 0 0 0 0-14 9 9 0 0 0-17 3 5.5 5.5 0 0 0-1 11z" fill="#a8b2c9"/></svg>',
+    etude: '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="8" width="28" height="24" rx="3" fill="none" stroke="#1b2c5c" stroke-width="2.2"/><path d="M6 15h28M14 15v17M22 22h8M22 27h5" stroke="#1b2c5c" stroke-width="2.2" stroke-linecap="round"/><circle cx="30" cy="10" r="5" fill="#f2a51e"/></svg>',
     orage: '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M9 26h19a7 7 0 0 0 0-14 9 9 0 0 0-17 3 5.5 5.5 0 0 0-2 11z" fill="#8794b8"/><polygon points="21,22 15,31 19.5,31 17,38 25,28 20.5,28 23,22" fill="#f2a51e"/></svg>'
   };
   function auj() { return PLAN.d2s(new Date()); }
@@ -174,23 +205,96 @@ var THEME = (function () {
   function chantiers() { return X.S().projects.filter(function (p) { return p.statut === "chantier" && !p.archive; }); }
   function dashHead(p) {
     var d = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
-    var cs = [], orages = 0;
-    try { cs = chantiers().map(etatChantier); orages = cs.filter(function (c) { return c.meteo === "orage"; }).length; } catch (e) {}
-    var resume = cs.length ? cs.length + " chantier" + (cs.length > 1 ? "s" : "") + " en cours" + (orages ? " · <b class=\"orage\">" + orages + " en retard</b>" : " · tout est dans les délais") : "Aucun chantier en cours pour le moment";
+    var cs = [], orages = 0, nuages = 0;
+    try { cs = chantiers().map(etatChantier); orages = cs.filter(function (c) { return c.meteo === "orage"; }).length; nuages = cs.filter(function (c) { return c.meteo === "nuages"; }).length; } catch (e) {}
+    var resume = cs.length ? cs.length + " chantier" + (cs.length > 1 ? "s" : "") + " en cours" + (orages ? " · <b class=\"orage\">" + orages + " en retard</b>" : "") + (nuages ? " · " + nuages + " sous vigilance" : "") + (!orages && !nuages ? " · tout est dans les délais" : "") : "Aucun chantier en cours pour le moment";
     return '<div class="head hello"><span class="date">' + X.esc(d) + "</span><h1>" + bonjour() + X.esc(prenom()) + ".</h1><p>" + resume + " · projet actif : <b>" + X.esc(p.info.nom) + "</b></p></div>";
   }
   function meteoHTML() {
-    var cs;
-    try { cs = chantiers().map(etatChantier); } catch (e) { return ""; }
-    if (!cs.length) return "";
+    var cs, et;
+    try {
+      cs = chantiers().map(etatChantier);
+      et = X.S().projects.filter(function (p) { return !p.archive && (p.statut || "etude") === "etude"; });
+    } catch (e) { return ""; }
+    if (!cs.length && !et.length) return "";
     var ordre = { orage: 0, nuages: 1, soleil: 2 };
     cs.sort(function (a, b) { return ordre[a.meteo] - ordre[b.meteo]; });
-    return '<section class="meteo" aria-label="Météo des chantiers"><div class="mt"><h2>Météo des chantiers</h2><span>Soleil = dans les délais · Nuages = vigilance · Orage = retard</span></div><div class="mgrid">' +
-      cs.map(function (c) {
-        return '<button type="button" class="mc ' + c.meteo + '" data-openp="' + c.p.id + '"><span class="mh">' + ICONES[c.meteo] + '<span class="mb">' + X.esc(c.statut) + '</span></span>' +
-          '<span><span class="mc-nom" style="display:block">' + X.esc(c.p.info.nom) + '</span><span class="mc-lieu">' + X.esc(c.p.info.ville || c.p.info.region || "") + (c.p.info.client ? " · " + X.esc(c.p.info.client) : "") + "</span></span>" +
-          '<span class="mc-bar"><i style="width:' + c.av + '%"></i></span><span class="mc-pied"><span><b>' + c.av + " %</b> réalisé</span><span>Fin prévue <b>" + PLAN.fr(c.fin) + "</b></span></span></button>";
-      }).join("") + "</div></section>";
+    var cartes = cs.map(function (c) {
+      return '<button type="button" class="mc ' + c.meteo + '" data-openp="' + c.p.id + '"><span class="mh">' + ICONES[c.meteo] + '<span class="mb">' + X.esc(c.statut) + '</span></span>' +
+        '<span><span class="mc-nom" style="display:block">' + X.esc(c.p.info.nom) + '</span><span class="mc-lieu">' + X.esc(c.p.info.ville || c.p.info.region || "") + (c.p.info.client ? " · " + X.esc(c.p.info.client) : "") + "</span></span>" +
+        '<span class="mc-bar"><i style="width:' + c.av + '%"></i></span><span class="mc-pied"><span><b>' + c.av + " %</b> réalisé</span><span>Fin prévue <b>" + PLAN.fr(c.fin) + "</b></span></span></button>";
+    }).concat(et.slice(0, 6).map(function (p) {
+      var ttc = 0, duree = 0;
+      try { var q = CALC.dqe(p, X.ST()); ttc = q.ttc; var F = PLAN.prevision(p, q, auj()); duree = PLAN.diff(auj(), F.fin) + 1; } catch (e) {}
+      return '<button type="button" class="mc etude" data-open="' + p.id + '"><span class="mh">' + ICONES.etude + '<span class="mb">En étude</span></span>' +
+        '<span><span class="mc-nom" style="display:block">' + X.esc(p.info.nom) + '</span><span class="mc-lieu">' + X.esc(p.info.ville || p.info.region || "") + (p.info.client ? " · " + X.esc(p.info.client) : "") + "</span></span>" +
+        '<span class="mc-pied"><span>Devis <b>' + X.fmt(ttc / 1e6, 1) + " M</b> FCFA TTC</span><span>Durée <b>" + (duree > 0 ? Math.round(duree / 30.4 * 10) / 10 + " mois" : "—") + "</b></span></span></button>";
+    }));
+    return '<section class="meteo" aria-label="Météo des chantiers"><div class="mt"><h2>Météo des chantiers</h2><span>Soleil = dans les délais · Nuages = vigilance · Orage = retard · Plan = en étude</span></div><div class="mgrid">' + cartes.join("") + "</div>" +
+      (!cs.length ? '<p class="hint">Aucun chantier en cours : passez un projet au statut « Chantier en cours » (Projets) pour voir sa météo.</p>' : "") + "</section>";
+  }
+
+  /* ---- Coupe du bâtiment (projet actif) ---- */
+  function coupeHTML(p) {
+    var q = CALC.dqe(p, X.ST()), F = PLAN.prevision(p, q, X.ui.jour || auj()), ph = [], idx = {};
+    F.taches.forEach(function (t) {
+      var k = t.phase || "Autres"; if (!idx[k]) { idx[k] = { nom: k, m: 0, f: 0, n: 0, fait: 0 }; ph.push(idx[k]); }
+      idx[k].m += t.montant || 0; idx[k].f += (t.montant || 0) * (t.pct || 0) / 100; idx[k].n++; idx[k].fait += (t.pct || 0) / 100;
+    });
+    ph.forEach(function (x) { x.pct = Math.round(x.m ? 100 * x.f / x.m : (x.n ? 100 * x.fait / x.n : 0)); });
+    var sous = ph.filter(function (x) { return /fondation|terrassement/i.test(x.nom); }), vrd = ph.filter(function (x) { return /vrd/i.test(x.nom); });
+    var fin = ph.filter(function (x) { return /second|finition|r[ée]ception/i.test(x.nom); }), toit = ph.filter(function (x) { return /toit/i.test(x.nom); });
+    var niv = ph.filter(function (x) { return sous.indexOf(x) < 0 && vrd.indexOf(x) < 0 && fin.indexOf(x) < 0 && toit.indexOf(x) < 0; });
+    function couche(x, w, h, petit) {
+      var cls = x.pct >= 100 ? "fait" : x.pct > 0 ? "cours" : "avenir", lab = x.nom.replace(/^Gros œuvre /, "Structure ");
+      return '<div class="cp-c ' + cls + (petit ? " petit" : "") + '" style="width:' + w + "%;height:" + h + 'px" title="' + X.esc(x.nom) + " : " + x.pct + ' %">' + (cls === "cours" ? '<i style="width:' + x.pct + '%"></i>' : "") + "<span>" + X.esc(lab) + "</span><b>" + (cls === "fait" ? "✓ " : "") + x.pct + " %</b></div>";
+    }
+    var h = "";
+    fin.forEach(function (x) { h += couche(x, 70, 30, true); });
+    toit.forEach(function (x) { h += couche(x, 80, 30, true); });
+    niv.slice().reverse().forEach(function (x) { h += couche(x, 74, 64); });
+    h += '<div class="cp-sol" aria-hidden="true"></div>';
+    sous.forEach(function (x) { h += couche(x, 90, 40, true).replace('class="cp-c', 'class="cp-c sous'); });
+    vrd.forEach(function (x) { h += couche(x, 100, 26, true).replace('class="cp-c', 'class="cp-c sous'); });
+    return '<section class="cp" aria-label="Le bâtiment étage par étage"><div class="cp-t"><h2>Le bâtiment, étage par étage</h2><span class="cp-pc">' + Math.round(F.avancement) + ' %</span></div><p class="cp-s">' + X.esc(p.info.nom) + ((p.statut || "etude") === "chantier" ? " · avancement réel des rapports" : " · en étude : rien de réalisé") + '</p><div class="cp-b">' + h + '</div><div class="cp-l"><span><i class="f"></i>Terminé</span><span><i class="c"></i>En cours</span><span><i class="a"></i>À venir</span></div></section>';
+  }
+
+  /* ---- Horizon d'anticipation 14 jours ---- */
+  function horizonHTML() {
+    var j0 = X.ui.jour || auj(), fin = PLAN.addDays(j0, 13), ps = chantiers(), apercu = false;
+    if (!ps.length) { ps = [X.P()]; apercu = true; }
+    var jours = []; for (var k = 0; k < 14; k++) jours.push(PLAN.addDays(j0, k));
+    var JS = ["D", "L", "M", "M", "J", "V", "S"];
+    var tete = '<div class="hz-g hz-h"><span></span>' + jours.map(function (d, i) { var w = PLAN.s2d(d).getDay(); return '<span class="' + (i === 0 ? "auj" : w === 0 ? "dim" : "") + '">' + JS[w] + " " + (+d.slice(8)) + "</span>"; }).join("") + "</div>";
+    var corps = ps.slice(0, 4).map(function (p) {
+      var q = CALC.dqe(p, X.ST()), F = PLAN.prevision(p, q, j0), it = [];
+      F.taches.forEach(function (t) {
+        if (t.pct >= 100) return;
+        if (t.pFin >= j0 && t.pDebut <= fin) it.push({ c: t.critique ? "crit" : "trav", nom: t.nom, d: t.pDebut < j0 ? j0 : t.pDebut, f: t.pFin > fin ? fin : t.pFin });
+        if (t.pct === 0 && t.appro) t.appro.forEach(function (c) {
+          if (((p.opc || {}).commandes || {})[t.id + "|" + c]) return;
+          var av = PLAN.addDays(t.pDebut, -((PLAN.APPRO || {})[c] || 7) - 2);
+          if (av > fin) return;
+          var d = av < j0 ? j0 : av;
+          it.push({ c: av < j0 ? "retard" : "cmd", nom: (av < j0 ? "En retard : commander " : "Commander ") + c, d: d, f: PLAN.addDays(d, 3) > fin ? fin : PLAN.addDays(d, 3) });
+        });
+      });
+      it.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+      var lanes = [];
+      it.forEach(function (x) { for (var l = 0; l < lanes.length; l++) if (lanes[l] < x.d) break; if (l > 3) { x.skip = true; return; } lanes[l] = x.f; x.l = l; });
+      var L = Math.max(1, lanes.length);
+      var bars = it.filter(function (x) { return !x.skip; }).map(function (x) {
+        var c0 = PLAN.diff(j0, x.d) + 2, sp = PLAN.diff(x.d, x.f) + 1;
+        return '<span class="hz-e ' + x.c + '" style="grid-column:' + c0 + " / span " + sp + ";grid-row:" + (x.l + 1) + '" title="' + X.esc(x.nom + " · " + PLAN.fr(x.d) + " → " + PLAN.fr(x.f)) + '">' + X.esc(x.nom) + "</span>";
+      }).join("");
+      return '<div class="hz-g hz-p" style="grid-template-rows:repeat(' + L + ',34px)"><span class="hz-n" style="grid-row:1 / span ' + L + '">' + X.esc(p.info.nom) + "</span>" + (bars || '<span class="hz-vide" style="grid-column:2 / span 14">Rien de prévu sur ces 14 jours</span>') + "</div>";
+    }).join("");
+    return '<section class="hz" aria-label="Horizon d\'anticipation"><div class="hz-t"><h2>Horizon d\'anticipation · 14 jours</h2><span>Ce qu\'il faut lancer aujourd\'hui pour ne pas subir demain</span></div>' +
+      (apercu ? '<p class="hint" style="margin:0 0 10px">Aucun chantier en cours : aperçu avec « ' + X.esc(ps[0].info.nom) + " » s'il démarrait aujourd'hui.</p>" : "") +
+      '<div class="hz-sc"><div class="hz-in">' + tete + corps + '</div></div><div class="hz-l"><span><i class="crit"></i>Tâche critique</span><span><i class="trav"></i>Travaux</span><span><i class="cmd"></i>Commande à passer</span><span><i class="retard"></i>Commande en retard</span></div></section>';
+  }
+  function vueHTML() {
+    try { var p = X.P(); return '<div class="dash2">' + coupeHTML(p) + horizonHTML() + "</div>"; } catch (e) { return ""; }
   }
 
   /* ---------------- Paramètres › Apparence ---------------- */
@@ -219,5 +323,5 @@ var THEME = (function () {
   }
 
   injecterCSS(); appliquer();
-  return { on: on, prefs: prefs, appliquer: appliquer, dashHead: dashHead, meteoHTML: meteoHTML, paramsHTML: paramsHTML, postParams: postParams };
+  return { on: on, prefs: prefs, appliquer: appliquer, dashHead: dashHead, meteoHTML: meteoHTML, vueHTML: vueHTML, paramsHTML: paramsHTML, postParams: postParams };
 })();
