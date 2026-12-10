@@ -180,7 +180,7 @@ var ANA = (function () {
   }
   function kpi(l, v, s, cls) { return '<div class="kpi' + (cls ? " " + cls : "") + '"><div class="l">' + l + '</div><div class="n">' + v + '</div><div class="s">' + s + "</div></div>"; }
   function vSynth(A) {
-    var h = '<div class="an-hero"><div><span class="an-k">Constat de la semaine</span><p>' + esc(constat(A)) + '</p></div><button class="btn an-ia" data-ia="diag">✦ Diagnostic par l\'IA</button></div>';
+    var h = '<div class="an-hero"><div><span class="an-k">Constat de la semaine</span><p>' + esc(constat(A)) + '</p></div><button class="btn an-ia" data-rq="Qu\'est-ce qui est urgent ?">🔎 Ce qui demande attention</button></div>';
     h += meteoHTML(A);
     h += '<div class="kpis">' +
       kpi("Avancement (au coût)", fmt(A.avc) + " %", "valeur acquise " + M(A.VA) + " sur " + M(A.BAC)) +
@@ -227,7 +227,7 @@ var ANA = (function () {
   ];
   function vRisques(A) {
     var g = A.g, R = g.risques, ouv = R.filter(function (r) { return r.statut !== "clos"; });
-    var h = '<div class="bar-btn"><button class="btn p" id="anRAdd">+ Nouveau risque</button><button class="btn" id="anRMod">Ajouter les risques types (BTP Sénégal)</button><button class="btn an-ia" data-ia="risques">✦ Proposer des risques avec l\'IA</button></div>';
+    var h = '<div class="bar-btn"><button class="btn p" id="anRAdd">+ Nouveau risque</button><button class="btn" id="anRMod">Ajouter les risques types (BTP Sénégal)</button></div>';
     h += '<div class="an-rgrid"><div class="card"><h2>Matrice <small>· gravité × probabilité</small></h2><div class="an-mx"><span class="an-mx-y">Gravité →</span>';
     for (var gg = 4; gg >= 1; gg--) for (var pp = 1; pp <= 4; pp++) {
       var c = ouv.filter(function (r) { return n(r.g) === gg && n(r.p) === pp; }), sc = gg * pp;
@@ -283,7 +283,7 @@ var ANA = (function () {
     return L.join("\n");
   }
   function vCopil(A) {
-    return '<div class="card"><h2>Note de pilotage (COPIL)</h2><p class="hint" style="margin-top:0">Générée à partir des chiffres du projet. Complétez la partie « Décisions attendues » puis copiez-la ou envoyez-la. L\'assistant IA peut aussi la rédiger en version direction.</p><textarea id="anCopil" rows="22" class="an-copil">' + esc(copilTexte(A)) + '</textarea><div class="bar-btn" style="margin-top:12px"><button class="btn p" id="anCopy">Copier</button><button class="btn" id="anWa">Envoyer par WhatsApp</button><button class="btn an-ia" data-ia="copil">✦ Rédiger avec l\'IA</button></div></div>';
+    return '<div class="card"><h2>Note de pilotage (COPIL)</h2><p class="hint" style="margin-top:0">Générée à partir des chiffres du projet. Complétez la partie « Décisions attendues » puis copiez-la ou envoyez-la.</p><textarea id="anCopil" rows="22" class="an-copil">' + esc(copilTexte(A)) + '</textarea><div class="bar-btn" style="margin-top:12px"><button class="btn p" id="anCopy">Copier</button><button class="btn" id="anWa">Envoyer par WhatsApp</button></div></div>';
   }
 
   /* ---------------- Interactions ---------------- */
@@ -295,7 +295,7 @@ var ANA = (function () {
   function post() {
     var p = P(), g = ensure(p);
     X.bindTabs("pilotage");
-    document.querySelectorAll("#content [data-ia]").forEach(function (b) { b.onclick = function () { if (window.ASSIST) ASSIST.demander(PROMPTS[b.dataset.ia], true); else X.toast("Assistant IA non disponible"); }; });
+    document.querySelectorAll("#content [data-rq]").forEach(function (b) { b.onclick = function () { if (window.RECH) RECH.demander(b.dataset.rq); }; });
     document.querySelectorAll("#content [data-go-sub]").forEach(function (b) { b.onclick = function () { X.ui.sub.pilotage = b.dataset.goSub; X.renderPage(); }; });
     document.querySelectorAll("#content [data-go]").forEach(function (b) { b.onclick = function () { X.go(b.dataset.go, b.dataset.go === "opc" ? "cr" : null); }; });
     document.querySelectorAll("#content [data-rae]").forEach(function (el) { el.onchange = function () { if (el.value === "") delete g.rae[el.dataset.rae]; else g.rae[el.dataset.rae] = +el.value; X.save(); X.renderPage(); }; });
