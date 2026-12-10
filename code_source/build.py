@@ -29,6 +29,9 @@ parts = {
     "/*HEBDO*/": rd("src/hebdo.js"),
     "/*GUIDE*/": rd("src/guide.js"),
     "/*THEME*/": rd("src/theme.js"),
+    "/*ANALYSE*/": rd("src/analyse.js"),
+    "/*ASSISTANT*/": rd("src/assistant.js"),
+    "/*DESIGN*/": rd("src/design.js"),
 }
 for k, v in parts.items():
     html = html.replace(k, v.replace("</script>", "<\\/script>"), 1)

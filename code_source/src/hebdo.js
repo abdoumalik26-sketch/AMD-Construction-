@@ -24,6 +24,7 @@ var HEBDO = (function () {
       CHT.alertesStock(p).forEach(function (x) { A.push({ niv: "orange", projet: p.info.nom, pid: p.id, type: "Stock", msg: x.nom + " : il reste " + fmt(Math.max(0, x.stock), 1) + " " + x.u + (x.jours != null ? " (≈ " + fmt(Math.max(0, x.jours)) + " jours)" : "") + ". Recommandez." }); });
       (p.tacherons || []).forEach(function (t) { var m = CHT.montantTach(t), pa = CHT.payeTach(p, t.id); if (m > 0 && 100 * pa / m > n(t.avancement) + 5) A.push({ niv: "orange", projet: p.info.nom, pid: p.id, type: "Tâcheron", msg: (t.nom || "Tâcheron") + " : payé " + fmt(100 * pa / m) + " % pour " + fmt(t.avancement) + " % de travail fait." }); });
       (p.materiel || []).forEach(function (m) { if (m.etat === "panne") A.push({ niv: "orange", projet: p.info.nom, pid: p.id, type: "Matériel", msg: (m.nom || "Matériel") + " en panne." }); });
+      if (window.ANA) A = A.concat(ANA.alertes(p, j));
     });
     var sv = s.sauvegarde || {}; if (s.projects.some(function (p) { return !/exemple/i.test(p.info.nom); }) && (!sv.derniere || PL.diff(sv.derniere.slice(0, 10), j) > 7)) A.push({ niv: "orange", projet: "Entreprise", type: "Sauvegarde", msg: sv.derniere ? "Dernière sauvegarde il y a " + PL.diff(sv.derniere.slice(0, 10), j) + " jours." : "Aucune sauvegarde de vos données n'a encore été faite." });
     return A;

@@ -397,6 +397,7 @@ var THEME = (function () {
     prix: ["Prix", I('<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h2M12 11h0M16 11h0M8 15h2M12 15h0M16 15v2"/>')],
     planning: ["Planning", I('<rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2v4M16 2v4M7 13h5M10 17h6"/>')],
     opc: ["OPC", I('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/><path d="M12 3v3M21 12h-3"/>')],
+    pilotage: ["Pilotage", I('<path d="M3 20h18"/><path d="M6 16v-4M10 16V8M14 16v-6M18 16V5"/><path d="m5 9 5-4 4 3 5-4"/>')],
     terrain: ["Terrain", I('<path d="M4 18a8 8 0 0 1 16 0"/><path d="M2 18h20M12 10V6M9 10.5 8 7M15 10.5 16 7"/>')],
     qhse: ["Sécurité", I('<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>')],
     appro: ["Appro", I('<path d="M2 6h11v10H2zM13 10h4l4 3v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>')],

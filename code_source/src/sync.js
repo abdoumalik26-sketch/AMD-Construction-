@@ -347,5 +347,6 @@ var SYNC = (function () {
   }
 
   return { init: init, estCollab: estCollab, estAdmin: estAdmin, synchroniser: synchroniser, apresEnregistrement: apresEnregistrement, rapportEnregistre: rapportEnregistre,
-    paramsHTML: paramsHTML, postParams: postParams, partageHTML: partageHTML, postPartage: postPartage, pageClient: pageClient, pourCollab: pourCollab, vueClient: vueClient, _E: E };
+    paramsHTML: paramsHTML, postParams: postParams, partageHTML: partageHTML, postPartage: postPartage, pageClient: pageClient, pourCollab: pourCollab, vueClient: vueClient, _E: E,
+    client: client, URL: URL_SB, CLE: CLE };
 })();

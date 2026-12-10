@@ -2,7 +2,7 @@
    PILOTE BTP — interface
    ============================================================ */
 var APP = (function () {
-  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.11.22-c";
+  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.12.10-a";
   var S, ui = { page: "dash", sub: { metres: "fond", prix: "dqe" }, niv: 0, ouv: null, phase: "Toutes", ouvEdit: "3.4" };
   var $ = function (id) { return document.getElementById(id); };
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -133,7 +133,7 @@ var APP = (function () {
   /* ---------------- Coquille ---------------- */
   var MENU = [
     ["dash", "Tableau de bord", "▦"], ["projets", "Projets", "▤"], ["metres", "Métrés / devis rapide", "⊞"], ["prix", "Études de prix", "₣"],
-    ["planning", "Planning", "▭"], ["opc", "OPC et anticipation", "◎"], ["terrain", "Suivi terrain", "⚑"], ["qhse", "Sécurité (QHSE)", "⛑"],
+    ["planning", "Planning", "▭"], ["opc", "OPC et anticipation", "◎"], ["pilotage", "Pilotage (coûts, risques, actions)", "◔"], ["terrain", "Suivi terrain", "⚑"], ["qhse", "Sécurité (QHSE)", "⛑"],
     ["appro", "Approvisionnements", "⛟"], ["factu", "Finances et comptabilité", "≡"], ["memoires", "Mémoires techniques", "✎"], ["archives", "Archives, REX et apprentissage", "▣"], ["params", "Paramètres", "⚙"]
   ];
   function menuVisible() { return (window.SYNC && SYNC.estCollab()) ? MENU.filter(function (m) { return ["terrain", "qhse", "planning", "params"].indexOf(m[0]) >= 0; }) : MENU; }
@@ -160,6 +160,7 @@ var APP = (function () {
     if (POST[ui.page]) POST[ui.page]();
     if (window.GUIDE) GUIDE.apresRendu(ui.page);
     if (window.HEBDO) HEBDO.apresRendu(ui.page);
+    if (window.ANA) ANA.apresRendu(ui.page);
   }
 
   /* ================= PAGES ================= */
@@ -176,6 +177,7 @@ var APP = (function () {
     if (window.THEME && THEME.on()) h += THEME.meteoHTML() + THEME.vueHTML();
     if (window.GUIDE) h += GUIDE.dashHTML();
     if (window.HEBDO) h += HEBDO.dashHTML();
+    if (window.ANA) h += ANA.dashHTML();
     if (window.PIL) h += PIL.dashHTML();
     if (window.COMPTA) h += COMPTA.alertesHTML();
     if (window.OUT) h += OUT.entrepriseHTML();
