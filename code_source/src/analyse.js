@@ -180,7 +180,7 @@ var ANA = (function () {
   }
   function kpi(l, v, s, cls) { return '<div class="kpi' + (cls ? " " + cls : "") + '"><div class="l">' + l + '</div><div class="n">' + v + '</div><div class="s">' + s + "</div></div>"; }
   function vSynth(A) {
-    var h = '<div class="an-hero"><div><span class="an-k">Constat de la semaine</span><p>' + esc(constat(A)) + '</p></div><button class="btn an-ia" data-rq="Qu\'est-ce qui est urgent ?">🔎 Ce qui demande attention</button></div>';
+    var h = '<div class="an-hero"><div><span class="an-k">Constat de la semaine</span><p>' + esc(constat(A)) + '</p></div><button class="btn an-ia" data-rq="Qu\'est-ce qui est urgent ?">Ce qui demande attention</button></div>';
     h += meteoHTML(A);
     h += '<div class="kpis">' +
       kpi("Avancement (au coût)", fmt(A.avc) + " %", "valeur acquise " + M(A.VA) + " sur " + M(A.BAC)) +

@@ -238,7 +238,7 @@ var RECH = (function () {
     if ($("iaPanel")) return;
     var st = document.createElement("style"); st.id = "rechCSS"; st.textContent = CSS; document.head.appendChild(st);
     var pan = document.createElement("aside"); pan.id = "iaPanel"; pan.setAttribute("aria-label", "Chercher dans TABAX");
-    pan.innerHTML = '<header><div><b>🔎 Chercher dans TABAX</b><small>Tous vos chantiers · fonctionne sans internet</small></div><button class="x" id="iaFerm" title="Fermer (Échap)" aria-label="Fermer">×</button></header>' +
+    pan.innerHTML = '<header><div><b>Chercher dans TABAX</b><small>Tous vos chantiers · fonctionne sans internet</small></div><button class="x" id="iaFerm" title="Fermer (Échap)" aria-label="Fermer">×</button></header>' +
       '<div class="rq-box"><input type="search" id="rqTxt" placeholder="Une question, un mot, un nom… ex. « retard », « ciment », « Diallo »" autocomplete="off"><div class="rq-chips" id="rqChips"></div></div>' +
       '<div id="rqRes"></div><div class="rq-info">Les réponses sont calculées à partir de vos données, sur cet appareil. Rien n\'est envoyé sur internet.</div>';
     document.body.appendChild(pan);
@@ -261,10 +261,24 @@ var RECH = (function () {
     marks.forEach(function (k) { if (k[0] < pos) return; out += esc(txt.slice(pos, k[0])) + "<mark>" + esc(txt.slice(k[0], k[1])) + "</mark>"; pos = k[1]; });
     return out + esc(txt.slice(pos));
   }
+  // Icônes au trait (même style que le menu) à la place des émojis
+  var SV = function (d) { return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
+  var ICO = {
+    "🏗": SV('<path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/>'), "▭": SV('<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 14h5"/>'),
+    "📋": SV('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>'), "💵": SV('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>'),
+    "🧾": SV('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'), "📄": SV('<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>'),
+    "✔": SV('<path d="m5 12 4.5 4.5L19 7"/>'), "🗒": SV('<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6"/>'), "⚑": SV('<path d="M5 21V4h11l-2 4 2 4H5"/>'),
+    "⚠": SV('<path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h0"/>'), "👷": SV('<path d="M5 14a7 7 0 0 1 14 0v1H5z"/><path d="M12 7v3M3 18h18"/>'),
+    "📦": SV('<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/>'), "🚜": SV('<circle cx="7" cy="17" r="3"/><circle cx="18" cy="18" r="2"/><path d="M4 14V8h7l2 6h7v4M11 8V5"/>'),
+    "⛑": SV('<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="M12 9v6M9 12h6"/>'), "🧱": SV('<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 12h18M9 5v7M15 12v7"/>'),
+    "📐": SV('<path d="M4 20V4l16 16z"/><path d="M8 16v-4l4 4z"/>'), "📉": SV('<path d="M3 5v15h18"/><path d="m7 9 4 4 3-3 5 5"/>'),
+    "⛈": SV('<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>'), "⛅": SV('<circle cx="12" cy="12" r="8"/><path d="M12 7v5"/>'), "☀": SV('<circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'),
+    "🔴": SV('<path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h0"/>'), "🟠": SV('<circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16h0"/>')
+  };
   var REG = [];
   function item(o, M2) {
     REG.push(o); var i = REG.length - 1;
-    return '<button type="button" class="rq-it ' + (o.niv || "") + '" data-ri="' + i + '"><span class="i">' + o.ic + "</span><span><b>" + surligner(o.titre, M2 || []) + "</b><small>" + surligner(o.sous, M2 || []) + "</small></span></button>";
+    return '<button type="button" class="rq-it ' + (o.niv || "") + '" data-ri="' + i + '"><span class="i">' + (ICO[o.ic] || o.ic) + "</span><span><b>" + surligner(o.titre, M2 || []) + "</b><small>" + surligner(o.sous, M2 || []) + "</small></span></button>";
   }
   function afficher() {
     var box = $("rqRes"); if (!box) return; REG = []; puces();
@@ -276,6 +290,12 @@ var RECH = (function () {
       h += '<p class="rq-vide">Tapez un mot (« ciment », un nom de fournisseur, de tâcheron, de chantier…) ou choisissez une question ci-dessus.</p>';
     } else {
       var nq = norm(q), P = projets(), pc = projetCite(q), Pf = pc ? [pc] : P;
+      // Pages de l'application dont le nom correspond (« planning », « factures »…)
+      var pages = Array.prototype.slice.call(document.querySelectorAll("#menu button[data-p]")).filter(function (b) {
+        var t = " " + norm((b.getAttribute("title") || b.textContent) + " " + b.dataset.p).replace(/[^a-z0-9]+/g, " ");
+        return mots(q).some(function (m) { return t.indexOf(" " + (m.length > 5 ? m.slice(0, m.length - 1) : m)) >= 0; });
+      }).slice(0, 3);
+      if (pages.length) h += '<div class="rq-g" style="margin-top:0">Pages</div>' + pages.map(function (b) { return item({ ic: "▭", titre: b.getAttribute("title") || b.textContent, sous: "Ouvrir la page", go: [b.dataset.p] }); }).join("");
       var qs = questionsVisibles().map(function (x, i) {
         if (norm(x.lib) === nq) return { x: x, s: 100 };
         var g = new RegExp(x.re.source, "g"), m = nq.match(g); return { x: x, s: m ? m.length * 10 - i * 0.1 : 0 };

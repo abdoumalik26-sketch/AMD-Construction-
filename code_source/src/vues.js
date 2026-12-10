@@ -70,13 +70,14 @@ var VUES = (function () {
 
   /* ---------------- Suivi terrain en tuiles (téléphone) ---------------- */
   var TUILES = [
-    { re: /^Effectif/, ic: "👷", nom: "Équipe présente" },
-    { re: /^Avancement/, ic: "📈", nom: "Avancement" },
-    { re: /^Matériaux/, ic: "🧱", nom: "Matériaux" },
-    { re: /^Dépenses/, ic: "💵", nom: "Dépenses" },
-    { re: /^Sécurité/, ic: "⛑", nom: "Sécurité" },
-    { re: /^Journal/, ic: "📷", nom: "Journal et photos" }
+    { re: /^Effectif/, ic: ICT('<circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M16 11a3 3 0 1 0 0-6M17 20h3.5a5 5 0 0 0-4-4.9"/>'), nom: "Équipe présente" },
+    { re: /^Avancement/, ic: ICT('<path d="M3 4v16h18"/><path d="m7 15 4-4 3 3 6-7"/>'), nom: "Avancement" },
+    { re: /^Matériaux/, ic: ICT('<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 12h18M9 5v7M15 12v7"/>'), nom: "Matériaux" },
+    { re: /^Dépenses/, ic: ICT('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>'), nom: "Dépenses" },
+    { re: /^Sécurité/, ic: ICT('<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'), nom: "Sécurité" },
+    { re: /^Journal/, ic: ICT('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'), nom: "Journal et photos" }
   ];
+  function ICT(d) { return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
   function mobile() { return window.matchMedia("(max-width: 980px)").matches; }
   function resume(nom, b) {
     if (!b) return "";
