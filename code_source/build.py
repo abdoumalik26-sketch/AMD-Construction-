@@ -30,6 +30,7 @@ parts = {
     "/*GUIDE*/": rd("src/guide.js"),
     "/*THEME*/": rd("src/theme.js"),
     "/*ANALYSE*/": rd("src/analyse.js"),
+    "/*VUES*/": rd("src/vues.js"),
     "/*ASSISTANT*/": rd("src/assistant.js"),
     "/*DESIGN*/": rd("src/design.js"),
 }

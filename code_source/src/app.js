@@ -2,7 +2,7 @@
    PILOTE BTP — interface
    ============================================================ */
 var APP = (function () {
-  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.12.10-a";
+  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.12.10-b";
   var S, ui = { page: "dash", sub: { metres: "fond", prix: "dqe" }, niv: 0, ouv: null, phase: "Toutes", ouvEdit: "3.4" };
   var $ = function (id) { return document.getElementById(id); };
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -161,6 +161,7 @@ var APP = (function () {
     if (window.GUIDE) GUIDE.apresRendu(ui.page);
     if (window.HEBDO) HEBDO.apresRendu(ui.page);
     if (window.ANA) ANA.apresRendu(ui.page);
+    if (window.VUES) VUES.apresRendu(ui.page);
   }
 
   /* ================= PAGES ================= */
