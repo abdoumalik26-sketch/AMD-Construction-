@@ -65,7 +65,7 @@ var DESIGN = (function () {
 
     /* ---- surfaces ---- */
     "html.ui2 .card,html.ui2 .hz,html.ui2 .mc{border-radius:var(--r2);border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,40,.04);background:var(--card)}",
-    "html.ui2 .card{padding:22px 24px;margin-bottom:18px}",
+    "html.ui2 .card{padding:22px 24px;margin-bottom:18px;overflow-x:auto}",
     "html.ui2 #content .card{border-radius:var(--r2)!important}",
     /* tuiles de chiffres teintées */
     "html.ui2 .kpis{gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:18px}",
@@ -99,6 +99,7 @@ var DESIGN = (function () {
     "html.ui2 input,html.ui2 select,html.ui2 textarea{border-radius:var(--r);border:1px solid var(--line2);background:#fff;box-shadow:none}",
     "html.ui2 input:hover,html.ui2 select:hover,html.ui2 textarea:hover{border-color:#b3bccb}",
     "html.ui2 input:focus,html.ui2 select:focus,html.ui2 textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--accl)}",
+    "html.ui2 select{max-width:100%}html.ui2 .bar-btn>label{max-width:100%;min-width:0}",
     "html.ui2 input.forced{background:var(--orl);border-color:#ffb27a}",
     "html.ui2 .f>span{color:var(--ink2);font-weight:600;font-size:12.8px}",
     "html.ui2 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}",

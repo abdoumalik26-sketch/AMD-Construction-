@@ -2,7 +2,7 @@
    PILOTE BTP — interface
    ============================================================ */
 var APP = (function () {
-  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.12.10-e";
+  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.12.12-a";
   var S, ui = { page: "dash", sub: { metres: "fond", prix: "dqe" }, niv: 0, ouv: null, phase: "Toutes", ouvEdit: "3.4" };
   var $ = function (id) { return document.getElementById(id); };
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -808,6 +808,6 @@ var APP = (function () {
   function reg(page, render, post) { PAGES[page] = render; if (post) POST[page] = post; }
   return { init: init, reg: reg, _state: function () { return S; }, _pdf: function () { return PDF; },
     X: { P: P, ST: ST, Q: Q, S: function () { return S; }, setS: function (s) { S = migrate(s); }, migrate: migrate, save: save, renderPage: renderPage, renderTop: renderTop, renderMenu: renderMenu, go: go, fmt: fmt, fq: fq, esc: esc, inp: inp, fld: fld, bindAll: bindAll,
-      tabs: tabs, bindTabs: bindTabs, toast: toast, saveFile: saveFile, slug: slug, clone: clone, ui: ui, kpi: kpi, photoPut: photoPut, photoGet: photoGet, photoDel: photoDel, photoAll: photoAll, kvGet: kvGet, kvPut: kvPut, setStateRaw: function (s) { S = migrate(s); }, VERSION: VERSION, echeancier: echeancier, linkGo: linkGo } };
+      tabs: tabs, bindTabs: bindTabs, toast: toast, saveFile: saveFile, slug: slug, clone: clone, ui: ui, kpi: kpi, photoPut: photoPut, photoGet: photoGet, photoDel: photoDel, photoAll: photoAll, kvGet: kvGet, kvPut: kvPut, kvDel: function (k) { return idbDel("kv", k); }, setStateRaw: function (s) { S = migrate(s); }, VERSION: VERSION, echeancier: echeancier, linkGo: linkGo } };
 })();
 document.addEventListener("DOMContentLoaded", APP.init);

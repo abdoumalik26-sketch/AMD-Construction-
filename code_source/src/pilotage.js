@@ -28,7 +28,56 @@ var PIL = (function () {
     return X.photoAll().then(function (ph) { return { type: "sauvegarde2AM", version: X.VERSION, date: new Date().toISOString(), state: S(), photos: ph }; });
   }
   function nomFichier() { return "2AM_sauvegarde_" + today() + ".json"; }
+  /* ---- protection du stockage + copies de secours internes (7 derniers jours) ---- */
+  var STO = { persiste: null, utilise: 0, total: 0, snaps: [] };
+  function proteger() {
+    var n = navigator.storage;
+    if (!n) return Promise.resolve();
+    var p1 = n.persisted ? n.persisted().then(function (ok) { return ok || (n.persist ? n.persist() : false); }) : Promise.resolve(false);
+    return p1.then(function (ok) { STO.persiste = !!ok; return n.estimate ? n.estimate() : {}; })
+      .then(function (e) { STO.utilise = e.usage || 0; STO.total = e.quota || 0; }).catch(function () {})
+      .then(function () { return X.kvGet("snaps"); }).then(function (l) { STO.snaps = l || []; });
+  }
+  function saturation() { return STO.total ? STO.utilise / STO.total : 0; }
+  function mo(o) { return (o / 1048576).toLocaleString("fr-FR", { maximumFractionDigits: o < 1048576 * 10 ? 1 : 0 }) + " Mo"; }
+  function instantane() {   // une copie de l'état par jour, gardée dans l'appareil
+    var j = today();
+    if (STO.snaps[0] === j || STO.enCours) return;
+    STO.enCours = true;
+    X.kvPut("snap_" + j, JSON.stringify(S())).then(function (ok) {
+      if (!ok) return;
+      var l = [j].concat(STO.snaps.filter(function (d) { return d !== j; })), trop = l.slice(7);
+      STO.snaps = l.slice(0, 7);
+      return X.kvPut("snaps", STO.snaps).then(function () { return Promise.all(trop.map(function (d) { return X.kvDel("snap_" + d); })); });
+    }).then(function () { STO.enCours = false; }, function () { STO.enCours = false; });
+  }
+  function revenirA(d) {
+    return X.kvGet("snap_" + d).then(function (t) {
+      if (!t) throw "absent";
+      var st = JSON.parse(t); if (!st || !st.projects) throw "format";
+      X.setStateRaw(st); X.save(); X.renderTop(); X.renderPage(); return st.projects.length;
+    });
+  }
+  function stockageHTML() {
+    var pc = Math.round(saturation() * 100);
+    var h = '<div class="card"><h2>Protection des données</h2>';
+    h += "<p>Stockage : " + (STO.total ? mo(STO.utilise) + " utilisés sur " + mo(STO.total) + " (" + pc + " %)" : "inconnu") + " · " +
+      (STO.persiste ? badge("vert", "Protégé") + " le navigateur ne supprimera pas vos données de lui-même" : badge("orange", "Non protégé") + " le navigateur peut effacer les données s'il manque de place") + "</p>";
+    h += '<p class="hint">Copies de secours dans cet appareil (une par jour, 7 jours) : elles servent à revenir en arrière après une erreur. Elles ne remplacent pas la sauvegarde dans un dossier ou le compte en ligne, car elles disparaissent si on efface les données du navigateur.</p>';
+    if (STO.snaps.length) h += '<div class="bar-btn">' + STO.snaps.map(function (d) { return '<button class="btn sm" data-snap="' + d + '">Revenir au ' + PL.fr(d) + "</button>"; }).join("") + "</div>";
+    else h += '<p class="hint">Aucune copie pour l\'instant : la première sera faite au prochain enregistrement.</p>';
+    return h + "</div>";
+  }
+  function postStockage() {
+    document.querySelectorAll("[data-snap]").forEach(function (b) {
+      b.onclick = function () {
+        if (b.dataset.c !== "1") { b.dataset.c = "1"; b.textContent = "Confirmer : remplacer les données actuelles"; b.classList.add("danger"); return; }
+        revenirA(b.dataset.snap).then(function (n) { X.toast("Données du " + PL.fr(b.dataset.snap) + " restaurées : " + n + " projet(s)"); }, function () { X.toast("Copie illisible"); });
+      };
+    });
+  }
   function initSauvegarde() {
+    proteger().then(function () { if (saturation() > 0.8) rafraichir(); });
     if (!supporte) return;
     X.kvGet("dirHandle").then(function (h) {
       if (!h) return;
@@ -53,7 +102,7 @@ var PIL = (function () {
     }).catch(function () {});
   }
   function apresEnregistrement() {
-    BK.sale = true;
+    BK.sale = true; instantane();
     if (BK.etat !== "actif") return;
     clearTimeout(BK.t);
     var attente = Math.max(20000, 10 * 60 * 1000 - (Date.now() - BK.dernier));   // au plus une écriture toutes les 10 min
@@ -92,12 +141,12 @@ var PIL = (function () {
     return '<div class="card"><h2>Sauvegardes</h2><p>Sauvegarde automatique : ' + etat + "</p><p class=\"hint\">Dernière sauvegarde complète : " + (d ? d.toLocaleString("fr-FR") : "jamais") + ". Elle contient tous vos projets, archives, paramètres <b>et les photos</b>. Une sauvegarde par jour est gardée, les 21 dernières sont conservées.</p>" +
       '<p class="hint"><b>Conseil :</b> choisissez un dossier synchronisé avec OneDrive ou Google Drive. Vous aurez ainsi une copie en ligne, même si l\'ordinateur est perdu ou en panne.</p>' +
       '<div class="bar-btn">' + (supporte ? '<button class="btn p" id="bkChoisir">' + (BK.handle ? "Changer de dossier" : "Choisir le dossier de sauvegarde automatique") + "</button>" + (BK.etat === "a-reactiver" ? '<button class="btn p" id="bkActiver">Réactiver</button>' : "") + (BK.etat === "actif" ? '<button class="btn" id="bkMaint">Sauvegarder maintenant</button>' : "") : "") +
-      '<button class="btn" id="expJ">Télécharger une sauvegarde complète</button><label class="btn">Restaurer une sauvegarde<input type="file" id="impJ" accept=".json,application/json" hidden></label><button class="btn danger" id="rstAll">Tout réinitialiser</button></div></div>';
+      '<button class="btn" id="expJ">Télécharger une sauvegarde complète</button><label class="btn">Restaurer une sauvegarde<input type="file" id="impJ" accept=".json,application/json" hidden></label><button class="btn danger" id="rstAll">Tout réinitialiser</button></div></div>' + stockageHTML();
   }
   function postSauvegarde() {
     var b;
     if ((b = $("bkMaint"))) b.onclick = function () { ecrire(true).then(function (ok) { X.toast(ok ? "Sauvegarde enregistrée" : "Sauvegarde impossible : réactivez-la"); X.renderPage(); }); };
-    $("expJ").onclick = exporter;
+    $("expJ").onclick = exporter; postStockage();
     $("impJ").onchange = function () {
       var f = this.files[0]; if (!f) return;
       f.text().then(function (t) { return importer(JSON.parse(t)); }).then(function (nb) { X.toast("Sauvegarde restaurée : " + nb + " projet(s)"); }, function () { X.toast("Fichier invalide"); });
@@ -105,6 +154,7 @@ var PIL = (function () {
   }
   function dashHTML() {
     var sv = S().sauvegarde, h = "";
+    if (saturation() > 0.8) h += '<div class="note rouge"><b>Stockage presque plein (' + Math.round(saturation() * 100) + ' %).</b> Téléchargez une sauvegarde complète puis archivez les anciens projets. <a href="#" data-go="params">Ouvrir les sauvegardes</a></div>';
     if (BK.etat === "a-reactiver") h += '<div class="note">La sauvegarde automatique est en pause (le navigateur redemande l\'autorisation). <button class="btn sm p" id="bkActiver">Réactiver la sauvegarde</button></div>';
     else if (BK.etat !== "actif") {
       var age = sv.derniere ? PL.diff(sv.derniere.slice(0, 10), today()) : null;
@@ -469,7 +519,7 @@ var PIL = (function () {
   APP.reg("archives", pageArchives, postArchives);
   setTimeout(initSauvegarde, 0);
 
-  return { apresEnregistrement: apresEnregistrement, sauvegardeHTML: sauvegardeHTML, postSauvegarde: postSauvegarde, dashHTML: dashHTML, importer: importer, exporter: exporter,
+  return { stockage: function () { return STO; }, instantane: instantane, revenirA: revenirA, apresEnregistrement: apresEnregistrement, sauvegardeHTML: sauvegardeHTML, postSauvegarde: postSauvegarde, dashHTML: dashHTML, importer: importer, exporter: exporter,
     envoyer: envoyer, partagerFichier: partagerFichier, messageFacture: messageFacture, numeroWA: numeroWA,
     calculerREX: calculerREX, cloturer: cloturer, suggestions: suggestions, appliquer: appliquer, annuler: annuler, dispersion: dispersion,
     simuler: simuler, risqueHTML: risqueHTML, fournisseursHTML: fournisseursHTML, _bk: BK };
