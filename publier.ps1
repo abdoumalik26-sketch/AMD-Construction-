@@ -50,9 +50,9 @@ if ($LASTEXITCODE -ne 0) {
 Copy-Item (Join-Path $code "code_source\dist\pilote_btp.html") (Join-Path $code "index.html") -Force
 
 # 3. copie dans le dépôt + commit local
-foreach ($f in "index.html", "sw.js", "tester.ps1", "publier.ps1", "code_source\build.py") { Copy-Item (Join-Path $code $f) (Join-Path $depot $f) -Force }
+foreach ($f in "index.html", "sw.js", "tester.ps1", "publier.ps1", "CHARTE_DESIGN.md", "code_source\build.py") { Copy-Item (Join-Path $code $f) (Join-Path $depot $f) -Force }
 foreach ($d in "code_source\src", "code_source\tests") { robocopy (Join-Path $code $d) (Join-Path $depot $d) /E /NJH /NJS /NFL /NDL /NP | Out-Null }
-& $git -C $depot add index.html sw.js tester.ps1 publier.ps1 code_source/build.py code_source/src code_source/tests
+& $git -C $depot add index.html sw.js tester.ps1 publier.ps1 CHARTE_DESIGN.md code_source/build.py code_source/src code_source/tests
 if (-not $Message) { $Message = "Mise à jour" }
 & $git -C $depot -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -q -m "$Message ($nouvelle)"
 Write-Host ("Commit local : " + (& $git -C $depot log --oneline -1))

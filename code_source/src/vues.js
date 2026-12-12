@@ -126,9 +126,8 @@ var VUES = (function () {
   }
   var dernierMobile = null;
   window.addEventListener("resize", function () { var m = mobile(); if (m !== dernierMobile) { dernierMobile = m; if (X.ui.page === "terrain") tuilesTerrain(); } });
-  // Sur téléphone : texte d'introduction replié sur 2 lignes, « Lire la suite » pour le déplier
+  // Texte d'introduction replié (1 ligne sur ordinateur, 2 sur téléphone), « Lire la suite » pour le déplier
   function introsCourtes() {
-    if (!mobile()) return;
     var p = document.querySelector("#content > .head > p"); if (!p || p.dataset.court) return;
     p.dataset.court = "1"; p.classList.add("intro-court");
     if (p.scrollHeight <= p.clientHeight + 2) { p.classList.remove("intro-court"); return; }
@@ -162,7 +161,7 @@ var VUES = (function () {
     ".ter-dot.on{border-color:var(--acc);box-shadow:0 0 0 3px rgba(42,70,144,.18)}.ter-dot.ok:after,.ter-dot.alerte:after{content:'';position:absolute;right:-3px;top:-3px;width:11px;height:11px;border-radius:50%;background:#1fa071;border:2px solid #fff}.ter-dot.alerte:after{background:#d92d20}",
     ".ter-next{width:100%;margin-top:14px;padding:13px}",
     "#content.ter-mode .card{border-radius:20px}",
-    ".intro-court{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
+    ".intro-court{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}@media(min-width:981px){.intro-court{-webkit-line-clamp:1}}",
     ".intro-plus{border:0;background:none;padding:2px 0 8px;font:inherit;font-size:13.5px;font-weight:700;color:var(--acc);cursor:pointer}",
     "@media(max-width:980px){html.ui2 .tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}}",
     "#content.ter-mode .bar-btn.sticky{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:none;box-shadow:none;border:0;padding:0;margin-bottom:90px}",

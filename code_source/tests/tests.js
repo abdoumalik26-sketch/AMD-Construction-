@@ -32,7 +32,7 @@
     verif("planning : avancement fini", fini(pr.avancement));
     verif("dates : addDays/diff cohérents", PL.diff("2026-01-01", PL.addDays("2026-01-01", 45)) === 45);
     if (window.ANA) { var a = ANA.analyse(p); verif("pilotage : analyse calculée", a && fini(a.BAC) && fini(a.EAC), a && a.BAC); }
-    verif("format des montants", X.fmt(1479723) === (1479723).toLocaleString("fr-FR") && X.fmt(NaN) === "—");
+    verif("format des montants", X.fmt(1479723) === "1\u00a0479\u00a0723" && X.fmt(NaN) === "—");
     var b = Cc.besoins(q, X.ST());
     verif("besoins matériaux calculés", b && b.total && Object.keys(b.total).length > 0 && Object.keys(b.total).every(function (k) { return fini(+b.total[k]) || typeof b.total[k] === "object"; }));
 
@@ -71,7 +71,29 @@
       });
     });
     return chaine.then(function () {
-      /* 6. copies de secours internes */
+      /* 6. cases de montant : affichage « 1 234 567 », valeur brute pour le code, saisie conservée */
+      X.go("prix", "dqe");
+      return attendre(50).then(function () {
+        var cases = document.querySelectorAll("#content input[data-ov]");
+        var brutes = Array.prototype.filter.call(cases, function (i) { return i.type === "number" && Math.abs(+i.value) >= 1000; }).length;
+        verif("montants : aucune case affichée sans espaces", brutes === 0, brutes + " case(s)");
+        var el = Array.prototype.filter.call(cases, function (i) { return i.dataset.mt === "f"; })[0];
+        verif("montants : au moins une case mise en forme", !!el);
+        if (el) {
+          verif("montants : valeur lue brute", /^-?\d+(\.\d+)?$/.test(el.value), el.value);
+          var cle = el.dataset.ov.split("|"), p = X.P();
+          el.focus(); el.dispatchEvent(new FocusEvent("focus")); verif("montants : chiffres bruts pendant la saisie", el.type === "number");
+          el.value = "123456"; el.dispatchEvent(new Event("change")); el.blur(); el.dispatchEvent(new FocusEvent("blur"));
+          return attendre(30).then(function () {
+            var e2 = document.querySelector('#content input[data-ov="' + cle.join("|") + '"]');
+            verif("montants : saisie enregistrée en nombre", p.overrides[cle[0]] && p.overrides[cle[0]][cle[1]] === 123456, JSON.stringify(p.overrides[cle[0]]));
+            verif("montants : case réaffichée avec espaces", e2 && e2.type === "text" && /123\s456/.test(e2.ownerDocument.defaultView.HTMLInputElement.prototype.__lookupGetter__("value").call(e2)));
+            delete p.overrides[cle[0]][cle[1]];
+          });
+        }
+      });
+    }).then(function () {
+      /* 7. copies de secours internes */
       if (window.PIL && PIL.stockage) {
         PIL.instantane();
         return attendre(300).then(function () {

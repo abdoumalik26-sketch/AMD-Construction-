@@ -2,12 +2,12 @@
    PILOTE BTP — interface
    ============================================================ */
 var APP = (function () {
-  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.12.12-a";
+  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.12.12-b";
   var S, ui = { page: "dash", sub: { metres: "fond", prix: "dqe" }, niv: 0, ouv: null, phase: "Toutes", ouvEdit: "3.4" };
   var $ = function (id) { return document.getElementById(id); };
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function fmt(v, d) { d = d || 0; if (v == null || !isFinite(v)) return "—"; if (Math.abs(v) < 0.5 * Math.pow(10, -d)) v = 0; return Number(v).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function fmt(v, d) { d = d || 0; if (v == null || !isFinite(v)) return "—"; if (Math.abs(v) < 0.5 * Math.pow(10, -d)) v = 0; return Number(v).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/\u202f/g, "\u00a0"); }
   function fq(v) { return fmt(v, Math.abs(v - Math.round(v)) < 1e-9 ? 0 : 2); }
   function toast(t) { var e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove("on"); }, 2600); }
 
@@ -115,7 +115,7 @@ var APP = (function () {
     root.querySelectorAll("[data-b]").forEach(function (el) {
       el.addEventListener("change", function () {
         var b = el.dataset.b, ent = b.indexOf("ent:") === 0, path = ent ? b.slice(4) : b, tgt = ent ? S.ent : P();
-        var v = el.type === "checkbox" ? el.checked : (el.type === "number" ? (el.value === "" ? 0 : parseFloat(el.value)) : el.value);
+        var v = el.type === "checkbox" ? el.checked : ((el.type === "number" || el.dataset.mt) ? (el.value === "" ? 0 : parseFloat(el.value)) : el.value);
         set(tgt, path, v); S.demo = false; save(); afterChange(path);
       });
     });

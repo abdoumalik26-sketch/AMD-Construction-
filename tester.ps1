@@ -9,10 +9,13 @@ if (-not $edge) { Write-Host "Edge introuvable" -ForegroundColor Red; exit 2 }
 $page = "file:///" + ((Join-Path $racine "code_source\dist\tests.html") -replace '\\', '/')
 $echec = 0
 foreach ($taille in @("1280,800", "375,812")) {
-  $profil = Join-Path $env:TEMP ("tabax_tests_" + [guid]::NewGuid().ToString("N"))
-  $dom = & $edge --headless=new --disable-gpu --no-first-run --user-data-dir="$profil" --window-size=$taille --virtual-time-budget=60000 --dump-dom $page 2>$null | Out-String
-  Remove-Item -Recurse -Force $profil -ErrorAction SilentlyContinue
-  $m = [regex]::Match($dom, '<pre id="tbxTests">(\{.*?\})</pre>', 'Singleline, RightToLeft')
+  for ($essai = 1; $essai -le 3; $essai++) {   # Edge rend parfois la page avant la fin des tests : on réessaie
+    $profil = Join-Path $env:TEMP ("tabax_tests_" + [guid]::NewGuid().ToString("N"))
+    $dom = & $edge --headless=new --disable-gpu --no-first-run --user-data-dir="$profil" --window-size=$taille --virtual-time-budget=180000 --dump-dom $page 2>$null | Out-String
+    Remove-Item -Recurse -Force $profil -ErrorAction SilentlyContinue
+    $m = [regex]::Match($dom, '<pre id="tbxTests">(\{.*?\})</pre>', 'Singleline, RightToLeft')
+    if ($m.Success) { break }
+  }
   if (-not $m.Success) { Write-Host "[$taille] aucun résultat : l'application n'a pas répondu" -ForegroundColor Red; $echec++; continue }
   try { $r = [System.Net.WebUtility]::HtmlDecode($m.Groups[1].Value) | ConvertFrom-Json } catch { $r = $null }
   if ($null -eq $r -or $null -eq $r.ok) { Write-Host "[$taille] résultat illisible" -ForegroundColor Red; $echec++; continue }

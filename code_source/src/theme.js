@@ -10,7 +10,7 @@ var THEME = (function () {
 
   function lire() { try { return JSON.parse(localStorage.getItem(CLE) || "{}") || {}; } catch (e) { return {}; } }
   function ecrire(u) { try { localStorage.setItem(CLE, JSON.stringify(u)); } catch (e) {} }
-  function prefs() { var u = lire(); return { theme: u.theme === "classique" ? "classique" : "nouvelle", texte: u.texte === "grand" ? "grand" : "normal", menu: u.menu === "compact" ? "compact" : "etendu" }; }
+  function prefs() { var u = lire(); return { theme: "nouvelle", texte: u.texte === "grand" ? "grand" : "normal", menu: u.menu === "compact" ? "compact" : "etendu" }; }
   function appliquer() {
     var u = prefs(), c = document.documentElement.classList;
     c.toggle("ui2", u.theme === "nouvelle");
@@ -294,7 +294,7 @@ var THEME = (function () {
       try { var q = CALC.dqe(p, X.ST()); ttc = q.ttc; var F = PLAN.prevision(p, q, auj()); duree = PLAN.diff(auj(), F.fin) + 1; } catch (e) {}
       return '<button type="button" class="mc etude" data-open="' + p.id + '"><span class="mh">' + ICONES.etude + '<span class="mb">En étude</span></span>' +
         '<span><span class="mc-nom" style="display:block">' + X.esc(p.info.nom) + '</span><span class="mc-lieu">' + X.esc(p.info.ville || p.info.region || "") + (p.info.client ? " · " + X.esc(p.info.client) : "") + "</span></span>" +
-        '<span class="mc-pied"><span>Devis <b>' + X.fmt(ttc / 1e6, 1) + " M</b> FCFA TTC</span><span>Durée <b>" + (duree > 0 ? Math.round(duree / 30.4 * 10) / 10 + " mois" : "—") + "</b></span></span></button>";
+        '<span class="mc-pied"><span>Devis <b>' + X.fmt(ttc / 1e6, 1) + " M</b> FCFA TTC</span><span>Durée <b>" + (duree > 0 ? X.fmt(duree / 30.4, 1) + " mois" : "—") + "</b></span></span></button>";
     }));
     return '<section class="meteo" aria-label="Météo des chantiers"><div class="mt"><h2>Météo des chantiers</h2><span>Soleil = dans les délais · Nuages = vigilance · Orage = retard · Plan = en étude</span></div><div class="mgrid">' + cartes.join("") + "</div>" +
       (!cs.length ? '<p class="hint">Aucun chantier en cours : passez un projet au statut « Chantier en cours » (Projets) pour voir sa météo.</p>' : "") + "</section>";
@@ -369,10 +369,7 @@ var THEME = (function () {
   }
   function paramsHTML() {
     var u = prefs();
-    var mini = function (k) { return '<div class="app-mini ' + k + '" aria-hidden="true"><div class="s"><i></i><i></i><i></i><i></i><i></i></div><div class="c"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>'; };
-    return '<div class="card" id="apparence"><h2>Apparence de l\'application</h2><div class="app-choix" role="radiogroup" aria-label="Interface">' +
-      '<label class="app-opt' + (u.theme === "nouvelle" ? " on" : "") + '"><input type="radio" name="uiTheme" value="nouvelle"' + (u.theme === "nouvelle" ? " checked" : "") + ">" + mini("n") + "<b>Nouvelle interface TABAX</b><span>Rail d\u2019icônes, recherche Ctrl K, cockpit, météo des chantiers, onglets en bas sur téléphone.</span></label>" +
-      '<label class="app-opt' + (u.theme === "classique" ? " on" : "") + '"><input type="radio" name="uiTheme" value="classique"' + (u.theme === "classique" ? " checked" : "") + ">" + mini("k") + "<b>Interface classique</b><span>L'affichage d'origine, plus dense.</span></label></div>" +
+    return '<div class="card" id="apparence"><h2>Apparence de l\'application</h2>' +
       '<div class="app-ligne"><span>Taille du texte</span>' + seg("uiTexte", u.texte, [["normal", "Normale"], ["grand", "Grande (tablette, chantier)"]]) + "</div>" +
       '<div class="app-ligne"><span>Menu latéral</span>' + seg("uiMenu", u.menu, [["etendu", "Icônes et libellés"], ["compact", "Icônes seules"]]) + "</div>" +
       '<p class="hint">Ce réglage ne concerne que cet appareil. Vos données ne changent pas.</p></div>';
@@ -450,7 +447,6 @@ var THEME = (function () {
     } catch (e) {}
     var est = !!(window.SYNC && SYNC.estCollab && SYNC.estCollab());
     if (!est) L.push({ g: "Actions", t: "Créer un nouveau projet", ic: PLUS, run: function () { var b = $("newProj"); if (b) b.click(); } });
-    L.push({ g: "Actions", t: on() ? "Passer à l'interface classique" : "Passer à la nouvelle interface", ic: PAGE.params[1], run: function () { var u = lire(); u.theme = on() ? "classique" : "nouvelle"; ecrire(u); appliquer(); X.renderMenu(); X.renderPage(); } });
     L.push({ g: "Actions", t: "Texte " + (prefs().texte === "grand" ? "normal" : "plus grand"), ic: PAGE.params[1], run: function () { var u = lire(); u.texte = prefs().texte === "grand" ? "normal" : "grand"; ecrire(u); appliquer(); } });
     return L;
   }

@@ -410,7 +410,7 @@ var MOD = (function () {
   function postRapport() {
     var p = P(), b = brouillon(p);
     function setPath(o, path, v) { var ks = path.split("."), last = ks.pop(); ks.forEach(function (k) { o = o[k] = o[k] || {}; }); o[last] = v; }
-    document.querySelectorAll("[data-br]").forEach(function (el) { el.onchange = function () { setPath(b, el.dataset.br, el.type === "number" ? (el.value === "" ? 0 : +el.value) : el.value); X.save(); if (el.dataset.br === "date") X.renderPage(); }; });
+    document.querySelectorAll("[data-br]").forEach(function (el) { el.onchange = function () { setPath(b, el.dataset.br, (el.type === "number" || el.dataset.mt) ? (el.value === "" ? 0 : +el.value) : el.value); X.save(); if (el.dataset.br === "date") X.renderPage(); }; });
     $("moi").onchange = function () { S().terrain.moi = this.value; X.save(); };
     if (window.QHSE) QHSE.postRapport(b);
     document.querySelectorAll("[data-avr]").forEach(function (el) { el.oninput = function () { $("o-" + el.dataset.avr).textContent = el.value + " %"; }; el.onchange = function () { b.av[el.dataset.avr] = +el.value; X.save(); }; });

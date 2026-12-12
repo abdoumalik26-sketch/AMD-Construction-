@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#1b2c5c">
 <meta name="application-name" content="TABAX">
 <meta name="apple-mobile-web-app-title" content="TABAX">
-<script>try{var u=JSON.parse(localStorage.getItem("tabax_ui")||"{}")||{},c=document.documentElement.classList;if(u.theme!=="classique"){c.add("ui2");if(u.menu==="compact")c.add("menuc");}if(u.texte==="grand")c.add("grand");}catch(e){document.documentElement.classList.add("ui2");}</script>
+<script>try{var u=JSON.parse(localStorage.getItem("tabax_ui")||"{}")||{},c=document.documentElement.classList;c.add("ui2");if(u.menu==="compact")c.add("menuc");if(u.texte==="grand")c.add("grand");}catch(e){document.documentElement.classList.add("ui2");}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
 <style>
@@ -1624,12 +1624,12 @@ if (typeof module !== "undefined") module.exports = PLAN;
    PILOTE BTP — interface
    ============================================================ */
 var APP = (function () {
-  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.12.12-a";
+  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.12.12-b";
   var S, ui = { page: "dash", sub: { metres: "fond", prix: "dqe" }, niv: 0, ouv: null, phase: "Toutes", ouvEdit: "3.4" };
   var $ = function (id) { return document.getElementById(id); };
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function fmt(v, d) { d = d || 0; if (v == null || !isFinite(v)) return "—"; if (Math.abs(v) < 0.5 * Math.pow(10, -d)) v = 0; return Number(v).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function fmt(v, d) { d = d || 0; if (v == null || !isFinite(v)) return "—"; if (Math.abs(v) < 0.5 * Math.pow(10, -d)) v = 0; return Number(v).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/\u202f/g, "\u00a0"); }
   function fq(v) { return fmt(v, Math.abs(v - Math.round(v)) < 1e-9 ? 0 : 2); }
   function toast(t) { var e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove("on"); }, 2600); }
 
@@ -1737,7 +1737,7 @@ var APP = (function () {
     root.querySelectorAll("[data-b]").forEach(function (el) {
       el.addEventListener("change", function () {
         var b = el.dataset.b, ent = b.indexOf("ent:") === 0, path = ent ? b.slice(4) : b, tgt = ent ? S.ent : P();
-        var v = el.type === "checkbox" ? el.checked : (el.type === "number" ? (el.value === "" ? 0 : parseFloat(el.value)) : el.value);
+        var v = el.type === "checkbox" ? el.checked : ((el.type === "number" || el.dataset.mt) ? (el.value === "" ? 0 : parseFloat(el.value)) : el.value);
         set(tgt, path, v); S.demo = false; save(); afterChange(path);
       });
     });
@@ -2846,7 +2846,7 @@ var MOD = (function () {
   function postRapport() {
     var p = P(), b = brouillon(p);
     function setPath(o, path, v) { var ks = path.split("."), last = ks.pop(); ks.forEach(function (k) { o = o[k] = o[k] || {}; }); o[last] = v; }
-    document.querySelectorAll("[data-br]").forEach(function (el) { el.onchange = function () { setPath(b, el.dataset.br, el.type === "number" ? (el.value === "" ? 0 : +el.value) : el.value); X.save(); if (el.dataset.br === "date") X.renderPage(); }; });
+    document.querySelectorAll("[data-br]").forEach(function (el) { el.onchange = function () { setPath(b, el.dataset.br, (el.type === "number" || el.dataset.mt) ? (el.value === "" ? 0 : +el.value) : el.value); X.save(); if (el.dataset.br === "date") X.renderPage(); }; });
     $("moi").onchange = function () { S().terrain.moi = this.value; X.save(); };
     if (window.QHSE) QHSE.postRapport(b);
     document.querySelectorAll("[data-avr]").forEach(function (el) { el.oninput = function () { $("o-" + el.dataset.avr).textContent = el.value + " %"; }; el.onchange = function () { b.av[el.dataset.avr] = +el.value; X.save(); }; });
@@ -5765,7 +5765,7 @@ var THEME = (function () {
 
   function lire() { try { return JSON.parse(localStorage.getItem(CLE) || "{}") || {}; } catch (e) { return {}; } }
   function ecrire(u) { try { localStorage.setItem(CLE, JSON.stringify(u)); } catch (e) {} }
-  function prefs() { var u = lire(); return { theme: u.theme === "classique" ? "classique" : "nouvelle", texte: u.texte === "grand" ? "grand" : "normal", menu: u.menu === "compact" ? "compact" : "etendu" }; }
+  function prefs() { var u = lire(); return { theme: "nouvelle", texte: u.texte === "grand" ? "grand" : "normal", menu: u.menu === "compact" ? "compact" : "etendu" }; }
   function appliquer() {
     var u = prefs(), c = document.documentElement.classList;
     c.toggle("ui2", u.theme === "nouvelle");
@@ -6049,7 +6049,7 @@ var THEME = (function () {
       try { var q = CALC.dqe(p, X.ST()); ttc = q.ttc; var F = PLAN.prevision(p, q, auj()); duree = PLAN.diff(auj(), F.fin) + 1; } catch (e) {}
       return '<button type="button" class="mc etude" data-open="' + p.id + '"><span class="mh">' + ICONES.etude + '<span class="mb">En étude</span></span>' +
         '<span><span class="mc-nom" style="display:block">' + X.esc(p.info.nom) + '</span><span class="mc-lieu">' + X.esc(p.info.ville || p.info.region || "") + (p.info.client ? " · " + X.esc(p.info.client) : "") + "</span></span>" +
-        '<span class="mc-pied"><span>Devis <b>' + X.fmt(ttc / 1e6, 1) + " M</b> FCFA TTC</span><span>Durée <b>" + (duree > 0 ? Math.round(duree / 30.4 * 10) / 10 + " mois" : "—") + "</b></span></span></button>";
+        '<span class="mc-pied"><span>Devis <b>' + X.fmt(ttc / 1e6, 1) + " M</b> FCFA TTC</span><span>Durée <b>" + (duree > 0 ? X.fmt(duree / 30.4, 1) + " mois" : "—") + "</b></span></span></button>";
     }));
     return '<section class="meteo" aria-label="Météo des chantiers"><div class="mt"><h2>Météo des chantiers</h2><span>Soleil = dans les délais · Nuages = vigilance · Orage = retard · Plan = en étude</span></div><div class="mgrid">' + cartes.join("") + "</div>" +
       (!cs.length ? '<p class="hint">Aucun chantier en cours : passez un projet au statut « Chantier en cours » (Projets) pour voir sa météo.</p>' : "") + "</section>";
@@ -6124,10 +6124,7 @@ var THEME = (function () {
   }
   function paramsHTML() {
     var u = prefs();
-    var mini = function (k) { return '<div class="app-mini ' + k + '" aria-hidden="true"><div class="s"><i></i><i></i><i></i><i></i><i></i></div><div class="c"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>'; };
-    return '<div class="card" id="apparence"><h2>Apparence de l\'application</h2><div class="app-choix" role="radiogroup" aria-label="Interface">' +
-      '<label class="app-opt' + (u.theme === "nouvelle" ? " on" : "") + '"><input type="radio" name="uiTheme" value="nouvelle"' + (u.theme === "nouvelle" ? " checked" : "") + ">" + mini("n") + "<b>Nouvelle interface TABAX</b><span>Rail d\u2019icônes, recherche Ctrl K, cockpit, météo des chantiers, onglets en bas sur téléphone.</span></label>" +
-      '<label class="app-opt' + (u.theme === "classique" ? " on" : "") + '"><input type="radio" name="uiTheme" value="classique"' + (u.theme === "classique" ? " checked" : "") + ">" + mini("k") + "<b>Interface classique</b><span>L'affichage d'origine, plus dense.</span></label></div>" +
+    return '<div class="card" id="apparence"><h2>Apparence de l\'application</h2>' +
       '<div class="app-ligne"><span>Taille du texte</span>' + seg("uiTexte", u.texte, [["normal", "Normale"], ["grand", "Grande (tablette, chantier)"]]) + "</div>" +
       '<div class="app-ligne"><span>Menu latéral</span>' + seg("uiMenu", u.menu, [["etendu", "Icônes et libellés"], ["compact", "Icônes seules"]]) + "</div>" +
       '<p class="hint">Ce réglage ne concerne que cet appareil. Vos données ne changent pas.</p></div>';
@@ -6205,7 +6202,6 @@ var THEME = (function () {
     } catch (e) {}
     var est = !!(window.SYNC && SYNC.estCollab && SYNC.estCollab());
     if (!est) L.push({ g: "Actions", t: "Créer un nouveau projet", ic: PLUS, run: function () { var b = $("newProj"); if (b) b.click(); } });
-    L.push({ g: "Actions", t: on() ? "Passer à l'interface classique" : "Passer à la nouvelle interface", ic: PAGE.params[1], run: function () { var u = lire(); u.theme = on() ? "classique" : "nouvelle"; ecrire(u); appliquer(); X.renderMenu(); X.renderPage(); } });
     L.push({ g: "Actions", t: "Texte " + (prefs().texte === "grand" ? "normal" : "plus grand"), ic: PAGE.params[1], run: function () { var u = lire(); u.texte = prefs().texte === "grand" ? "normal" : "grand"; ecrire(u); appliquer(); } });
     return L;
   }
@@ -6756,9 +6752,8 @@ var VUES = (function () {
   }
   var dernierMobile = null;
   window.addEventListener("resize", function () { var m = mobile(); if (m !== dernierMobile) { dernierMobile = m; if (X.ui.page === "terrain") tuilesTerrain(); } });
-  // Sur téléphone : texte d'introduction replié sur 2 lignes, « Lire la suite » pour le déplier
+  // Texte d'introduction replié (1 ligne sur ordinateur, 2 sur téléphone), « Lire la suite » pour le déplier
   function introsCourtes() {
-    if (!mobile()) return;
     var p = document.querySelector("#content > .head > p"); if (!p || p.dataset.court) return;
     p.dataset.court = "1"; p.classList.add("intro-court");
     if (p.scrollHeight <= p.clientHeight + 2) { p.classList.remove("intro-court"); return; }
@@ -6792,7 +6787,7 @@ var VUES = (function () {
     ".ter-dot.on{border-color:var(--acc);box-shadow:0 0 0 3px rgba(42,70,144,.18)}.ter-dot.ok:after,.ter-dot.alerte:after{content:'';position:absolute;right:-3px;top:-3px;width:11px;height:11px;border-radius:50%;background:#1fa071;border:2px solid #fff}.ter-dot.alerte:after{background:#d92d20}",
     ".ter-next{width:100%;margin-top:14px;padding:13px}",
     "#content.ter-mode .card{border-radius:20px}",
-    ".intro-court{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
+    ".intro-court{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}@media(min-width:981px){.intro-court{-webkit-line-clamp:1}}",
     ".intro-plus{border:0;background:none;padding:2px 0 8px;font:inherit;font-size:13.5px;font-weight:700;color:var(--acc);cursor:pointer}",
     "@media(max-width:980px){html.ui2 .tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}}",
     "#content.ter-mode .bar-btn.sticky{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:none;box-shadow:none;border:0;padding:0;margin-bottom:90px}",
@@ -7171,8 +7166,10 @@ var RECH = (function () {
    blanches bien arrondies, tuiles de chiffres teintées, bleu vif, police
    Manrope. Couleurs à plat (pas de dégradés ni d'effets de verre).
    · Une seule recherche dans la barre du haut (« Chercher dans TABAX »)
-   · Couche appliquée par-dessus la nouvelle interface (html.ui2) ;
-     l'interface classique (Réglages › Apparence) n'est pas touchée.
+   · Couche appliquée par-dessus la nouvelle interface (html.ui2), seule
+     interface depuis 2026.12.12-b (l'interface classique est retirée).
+   · Les cases de montant affichent les espaces des milliers hors saisie.
+   · Charte : CHARTE_DESIGN.md (à respecter pour toute retouche).
    ========================================================================= */
 var DESIGN = (function () {
   "use strict";
@@ -7265,7 +7262,7 @@ var DESIGN = (function () {
     "html.ui2 input,html.ui2 select,html.ui2 textarea{border-radius:var(--r);border:1px solid var(--line2);background:#fff;box-shadow:none}",
     "html.ui2 input:hover,html.ui2 select:hover,html.ui2 textarea:hover{border-color:#b3bccb}",
     "html.ui2 input:focus,html.ui2 select:focus,html.ui2 textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--accl)}",
-    "html.ui2 select{max-width:100%}html.ui2 .bar-btn>label{max-width:100%;min-width:0}",
+    "html.ui2 input[data-mt]{text-align:right;font-variant-numeric:tabular-nums}html.ui2 select{max-width:100%}html.ui2 .bar-btn>label{max-width:100%;min-width:0}",
     "html.ui2 input.forced{background:var(--orl);border-color:#ffb27a}",
     "html.ui2 .f>span{color:var(--ink2);font-weight:600;font-size:12.8px}",
     "html.ui2 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}",
@@ -7393,6 +7390,10 @@ var DESIGN = (function () {
     "html.ui2 #iaPanel{width:100vw;border-radius:0}html.ui2 #iaPanel header{border-radius:0}",
     "html.ui2 .split>*,html.ui2 .grid2>*{min-width:0}html.ui2 .form{grid-template-columns:1fr!important}html.ui2 .form input,html.ui2 .form select{min-width:0;max-width:100%}",
     "html.ui2 #toast{bottom:96px}",
+    /* grands tableaux : première colonne figée pendant le défilement, texte un peu plus serré */
+    "html.ui2 .card .t{font-size:13px}html.ui2 .card .t td,html.ui2 .card .t th{padding:8px}",
+    "html.ui2 .card .t .fix{position:sticky;left:-16px;z-index:1;background:var(--card);box-shadow:1px 0 0 var(--line);min-width:130px;max-width:46vw;white-space:normal}",
+    "html.ui2 .card .t th.fix{background:var(--soft)}html.ui2 .card .t tr.tot .fix{background:var(--accl)}html.ui2 .card .t tr.grp .fix{background:var(--soft)}",
     "}",
     "@media (prefers-reduced-motion:reduce){html.ui2 *{transition:none!important;animation:none!important}}"
   ].join("\n");
@@ -7420,6 +7421,44 @@ var DESIGN = (function () {
     b.setAttribute("aria-label", "Chercher dans TABAX (Ctrl I)");
     b.onclick = function (e) { e.preventDefault(); e.stopImmediatePropagation(); RECH.ouvrir(); };
   }
+  /* ---- cases de montant : « 1 479 723 » hors saisie, chiffres bruts pendant la saisie ----
+     La valeur lue par le code reste brute (« 1479723 ») : seule la case affichée change. */
+  var NATIF = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+  function brut(el) { return NATIF.get.call(el); }
+  function joli(el) {
+    if (el.dataset.mt === "f" || document.activeElement === el) return;
+    var v = brut(el);
+    if (!/^-?\d+(\.\d+)?$/.test(v) || Math.abs(+v) < 1000) return;
+    el.dataset.mtv = v; el.dataset.mt = "f"; el.type = "text";
+    NATIF.set.call(el, Number(v).toLocaleString("fr-FR", { maximumFractionDigits: 2 }).replace(/\u202f/g, "\u00a0"));
+  }
+  function nu(el) {
+    if (el.dataset.mt !== "f") return;
+    var v = el.dataset.mtv; el.dataset.mt = "1"; el.type = "number"; NATIF.set.call(el, v);
+  }
+  function montants(root) {
+    (root || document).querySelectorAll('#content input[type=number]:not([data-mt])').forEach(function (el) {
+      el.dataset.mt = "1";
+      Object.defineProperty(el, "value", { configurable: true,
+        get: function () { return el.dataset.mt === "f" ? el.dataset.mtv : brut(el); },
+        set: function (x) { if (el.dataset.mt === "f") { el.dataset.mt = "1"; el.type = "number"; } NATIF.set.call(el, x); joli(el); } });
+      el.addEventListener("focus", function () { nu(el); });
+      el.addEventListener("blur", function () { setTimeout(function () { joli(el); }, 0); });
+      joli(el);
+    });
+  }
+  /* ---- tableaux sur téléphone : la colonne « nom » (désignation, tâche…) reste visible ---- */
+  var NOMCOL = /d[ée]signation|t[âa]che|libell[ée]|article|mat[ée]riau|ouvrage|poste|intitul[ée]|nom|description|objet/i;
+  function reperes() {
+    document.querySelectorAll("#content table.t:not([data-fix])").forEach(function (tb) {
+      tb.dataset.fix = "1";
+      var tete = tb.querySelector("tr"); if (!tete) return;
+      var ths = Array.prototype.slice.call(tete.children), idx = -1;
+      for (var i = 0; i < ths.length && i < 3; i++) if (NOMCOL.test(ths[i].textContent)) { idx = i; break; }
+      if (idx < 0) return;
+      tb.querySelectorAll("tr").forEach(function (tr) { if (tr.children.length === ths.length && tr.children[idx]) tr.children[idx].classList.add("fix"); });
+    });
+  }
   function poser() {
     var st = document.getElementById("designCSS");
     if (!st) { st = document.createElement("style"); st.id = "designCSS"; st.textContent = C; }
@@ -7429,6 +7468,8 @@ var DESIGN = (function () {
     sections(); rechercheUnique();
     var m = document.getElementById("menu");
     if (m && !m.dataset.obs) { m.dataset.obs = "1"; new MutationObserver(function () { sections(); }).observe(m, { childList: true }); }
+    var ct = document.getElementById("content");
+    if (ct && !ct.dataset.obsMt) { ct.dataset.obsMt = "1"; montants(); reperes(); new MutationObserver(function () { montants(); reperes(); }).observe(ct, { childList: true, subtree: true }); }
     var top = document.getElementById("top");
     if (top && !top.dataset.obs) { top.dataset.obs = "1"; new MutationObserver(function () { rechercheUnique(); }).observe(top, { childList: true }); }
   }
@@ -7436,7 +7477,7 @@ var DESIGN = (function () {
   if (document.readyState !== "complete") window.addEventListener("load", function () { poser(); surveiller(); });
   setTimeout(function () { poser(); surveiller(); }, 0);
   setTimeout(surveiller, 400);
-  return { poser: poser, sections: sections };
+  return { poser: poser, sections: sections, montants: montants };
 })();
 </script>
 </body>
