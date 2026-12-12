@@ -10,7 +10,7 @@ var THEME = (function () {
 
   function lire() { try { return JSON.parse(localStorage.getItem(CLE) || "{}") || {}; } catch (e) { return {}; } }
   function ecrire(u) { try { localStorage.setItem(CLE, JSON.stringify(u)); } catch (e) {} }
-  function prefs() { var u = lire(); return { theme: "classique", texte: u.texte === "grand" ? "grand" : "normal", menu: u.menu === "compact" ? "compact" : "etendu" }; }
+  function prefs() { var u = lire(); return { theme: "nouvelle", texte: u.texte === "grand" ? "grand" : "normal", menu: u.menu === "compact" ? "compact" : "etendu" }; }
   function appliquer() {
     var u = prefs(), c = document.documentElement.classList;
     c.toggle("ui2", u.theme === "nouvelle");
@@ -371,13 +371,13 @@ var THEME = (function () {
     var u = prefs();
     return '<div class="card" id="apparence"><h2>Apparence de l\'application</h2>' +
       '<div class="app-ligne"><span>Taille du texte</span>' + seg("uiTexte", u.texte, [["normal", "Normale"], ["grand", "Grande (tablette, chantier)"]]) + "</div>" +
+      '<div class="app-ligne"><span>Menu latéral</span>' + seg("uiMenu", u.menu, [["etendu", "Icônes et libellés"], ["compact", "Icônes seules"]]) + "</div>" +
       '<p class="hint">Ce réglage ne concerne que cet appareil. Vos données ne changent pas.</p></div>';
   }
   function postParams() {
     document.querySelectorAll('#apparence input[type=radio]').forEach(function (r) {
       r.onchange = function () {
         var u = lire(), k = { uiTheme: "theme", uiTexte: "texte", uiMenu: "menu" }[r.name];
-        if (!k) return;   // le choix du design est géré par DESIGN.changer
         u[k] = r.value; ecrire(u); appliquer(); X.renderMenu(); X.renderPage();
         X.toast(r.name === "uiTheme" ? (r.value === "nouvelle" ? "Nouvelle interface activée" : "Interface classique activée") : "Apparence mise à jour");
         var a = $("apparence"); if (a && a.scrollIntoView) a.scrollIntoView({ block: "center" });
@@ -412,7 +412,7 @@ var THEME = (function () {
       if (b.dataset.deco) return;
       var d = PAGE[b.dataset.p]; if (!d) return;
       var em = b.querySelector("em"), full = b.getAttribute("title") || b.textContent;
-      b.innerHTML = '<span class="ic">' + d[1] + '</span><span class="lb">' + (b.classList.contains("membre") ? d[0] : full) + "</span>" + (em ? em.outerHTML : "");
+      b.innerHTML = '<span class="ic">' + d[1] + '</span><span class="lb">' + d[0] + "</span>" + (em ? em.outerHTML : "");
       b.setAttribute("title", full); b.setAttribute("aria-label", full); b.dataset.deco = "1";
     });
     barreMobile();
@@ -420,11 +420,11 @@ var THEME = (function () {
   function barreMobile() {
     var bar = $("tabbar"); if (!bar) { bar = document.createElement("nav"); bar.id = "tabbar"; bar.setAttribute("aria-label", "Navigation principale"); document.body.appendChild(bar); }
     var bs = Array.prototype.slice.call(document.querySelectorAll("#menu button[data-p]"));
-    var pref = ["dash", "terrain", "planning", "factu", "projets", "qhse", "params"];
-    var pris = pref.filter(function (k) { return bs.some(function (b) { return b.dataset.p === k && !b.hidden; }); }).slice(0, 4), rc = X.rubDe(X.ui.page)[0];
-    bar.innerHTML = pris.map(function (k) { var r = X.rubDe(k); return '<button type="button" data-tp="' + k + '" class="' + (r[0] === rc ? "on" : "") + '">' + PAGE[k][1] + "<span>" + r[1] + "</span></button>"; }).join("") +
+    var pref = ["dash", "projets", "planning", "terrain", "qhse", "params"];
+    var pris = pref.filter(function (k) { return bs.some(function (b) { return b.dataset.p === k; }); }).slice(0, 4);
+    bar.innerHTML = pris.map(function (k) { var b = bs.filter(function (x) { return x.dataset.p === k; })[0]; return '<button type="button" data-tp="' + k + '" class="' + (b.classList.contains("on") ? "on" : "") + '">' + PAGE[k][1] + "<span>" + PAGE[k][0] + "</span></button>"; }).join("") +
       '<button type="button" data-tp="__plus">' + PLUS + "<span>Plus</span></button>";
-    bar.querySelectorAll("button").forEach(function (b) { b.onclick = function () { if (b.dataset.tp === "__plus") ouvrirPalette(); else { var mb = document.querySelector('#menu button[data-p="' + b.dataset.tp + '"]'); if (mb) mb.click(); else X.go(b.dataset.tp); } }; });
+    bar.querySelectorAll("button").forEach(function (b) { b.onclick = function () { if (b.dataset.tp === "__plus") ouvrirPalette(); else X.go(b.dataset.tp); }; });
   }
   function barreHaut() {
     var top = $("top"); if (!top || $("cmdBtn")) return;

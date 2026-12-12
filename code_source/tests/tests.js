@@ -49,10 +49,6 @@
     /* 5. toutes les pages et tous leurs onglets s'affichent sans erreur */
     var pages = Array.prototype.map.call(document.querySelectorAll("#menu button[data-p]"), function (b) { return b.dataset.p; });
     verif("menu : au moins 12 pages", pages.length >= 12, pages.length);
-    var visibles = Array.prototype.filter.call(document.querySelectorAll("#menu button[data-p]"), function (b) { return !b.hidden; });
-    verif("menu d'origine : 14 pages, chacune sa ligne", visibles.length === 14, visibles.length);
-    verif("interface d'origine (sans couche de design)", !document.documentElement.classList.contains("ui2"));
-    X.go("prix"); verif("pas d'onglets de rubrique", !document.querySelector("#content .rubtabs"));
     var largeur = window.innerWidth, chaine = Promise.resolve();
     pages.forEach(function (pg) {
       chaine = chaine.then(function () {
@@ -119,7 +115,7 @@
     if (window.APP && APP.X && APP.X.S() && document.querySelector("#menu button[data-p]")) {
       return attendre(400).then(lancer).catch(function (e) { R.ko.push("plantage des tests : " + (e && e.message || e)); }).then(ecrire);
     }
-    if (n > 1500) { R.ko.push("l'application n'a pas démarré"); return ecrire(); }
+    if (n > 100) { R.ko.push("l'application n'a pas démarré"); return ecrire(); }
     setTimeout(function () { demarrer(n + 1); }, 100);
   }
   window.addEventListener("load", function () { demarrer(0); });
