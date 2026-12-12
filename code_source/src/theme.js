@@ -10,7 +10,7 @@ var THEME = (function () {
 
   function lire() { try { return JSON.parse(localStorage.getItem(CLE) || "{}") || {}; } catch (e) { return {}; } }
   function ecrire(u) { try { localStorage.setItem(CLE, JSON.stringify(u)); } catch (e) {} }
-  function prefs() { var u = lire(); return { theme: "nouvelle", texte: u.texte === "grand" ? "grand" : "normal", menu: u.menu === "compact" ? "compact" : "etendu" }; }
+  function prefs() { var u = lire(); return { theme: "classique", texte: u.texte === "grand" ? "grand" : "normal", menu: u.menu === "compact" ? "compact" : "etendu" }; }
   function appliquer() {
     var u = prefs(), c = document.documentElement.classList;
     c.toggle("ui2", u.theme === "nouvelle");
@@ -369,9 +369,8 @@ var THEME = (function () {
   }
   function paramsHTML() {
     var u = prefs();
-    return '<div class="card" id="apparence"><h2>Apparence de l\'application</h2>' + (window.DESIGN && DESIGN.choixHTML ? DESIGN.choixHTML() : "") +
+    return '<div class="card" id="apparence"><h2>Apparence de l\'application</h2>' +
       '<div class="app-ligne"><span>Taille du texte</span>' + seg("uiTexte", u.texte, [["normal", "Normale"], ["grand", "Grande (tablette, chantier)"]]) + "</div>" +
-      '<div class="app-ligne"><span>Menu latéral</span>' + seg("uiMenu", u.menu, [["etendu", "Icônes et libellés"], ["compact", "Icônes seules"]]) + "</div>" +
       '<p class="hint">Ce réglage ne concerne que cet appareil. Vos données ne changent pas.</p></div>';
   }
   function postParams() {

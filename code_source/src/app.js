@@ -2,7 +2,7 @@
    PILOTE BTP — interface
    ============================================================ */
 var APP = (function () {
-  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.12.12-d";
+  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.12.12-e";
   var S, ui = { page: "dash", sub: { metres: "fond", prix: "dqe" }, niv: 0, ouv: null, phase: "Toutes", ouvEdit: "3.4" };
   var $ = function (id) { return document.getElementById(id); };
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -132,24 +132,12 @@ var APP = (function () {
 
   /* ---------------- Coquille ---------------- */
   var MENU = [
-    ["dash", "Tableau de bord", "▦"], ["projets", "Projets", "▤"], ["archives", "Archives, REX et apprentissage", "▣"],
-    ["metres", "Métrés / devis rapide", "⊞"], ["prix", "Études de prix", "₣"], ["memoires", "Mémoires techniques", "✎"],
-    ["planning", "Planning", "▭"], ["opc", "OPC et anticipation", "◎"],
-    ["terrain", "Suivi terrain", "⚑"], ["appro", "Approvisionnements", "⛟"], ["qhse", "Sécurité (QHSE)", "⛑"],
-    ["pilotage", "Pilotage (coûts, risques, actions)", "◔"], ["factu", "Finances et comptabilité", "≡"], ["params", "Paramètres", "⚙"]
+    ["dash", "Tableau de bord", "▦"], ["projets", "Projets", "▤"], ["metres", "Métrés / devis rapide", "⊞"], ["prix", "Études de prix", "₣"],
+    ["planning", "Planning", "▭"], ["opc", "OPC et anticipation", "◎"], ["pilotage", "Pilotage (coûts, risques, actions)", "◔"], ["terrain", "Suivi terrain", "⚑"], ["qhse", "Sécurité (QHSE)", "⛑"],
+    ["appro", "Approvisionnements", "⛟"], ["factu", "Finances et comptabilité", "≡"], ["memoires", "Mémoires techniques", "✎"], ["archives", "Archives, REX et apprentissage", "▣"], ["params", "Paramètres", "⚙"]
   ];
-  /* 7 rubriques (+ Paramètres) : chaque rubrique montre ses pages en onglets.
-     [clé, libellé, [pages membres], [libellés des onglets]] */
-  var RUB = [
-    ["dash", "Accueil", ["dash"]],
-    ["projets", "Projets", ["projets", "archives"], ["Projets", "Archives et REX"]],
-    ["etude", "Étude", ["metres", "prix", "memoires"], ["Métré", "Prix et devis", "Mémoire technique"]],
-    ["planning", "Planning", ["planning", "opc"], ["Planning", "OPC et réunions"]],
-    ["chantier", "Chantier", ["terrain", "appro", "qhse"], ["Journal de chantier", "Matériaux et stock", "Sécurité"]],
-    ["pilotage", "Pilotage", ["pilotage"]],
-    ["finances", "Finances", ["factu"]],
-    ["params", "Paramètres", ["params"]]
-  ];
+  /* Rubriques : RUB garde le mécanisme de regroupement (onglets de rubrique) ; aujourd'hui chaque page est seule. */
+  var RUB = MENU.map(function (m) { return [m[0], m[1], [m[0]]]; });   // une page = une ligne du menu (pas de regroupement)
   var derniere = {};   // dernière page ouverte dans chaque rubrique
   function rubDe(page) { for (var i = 0; i < RUB.length; i++) if (RUB[i][2].indexOf(page) >= 0) return RUB[i]; return RUB[0]; }
   function rubTabs() {

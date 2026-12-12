@@ -32,7 +32,6 @@ parts = {
     "/*ANALYSE*/": rd("src/analyse.js"),
     "/*VUES*/": rd("src/vues.js"),
     "/*RECHERCHE*/": rd("src/recherche.js"),
-    "/*DESIGNS*/": rd("src/designs.js"),
     "/*DESIGN*/": rd("src/design.js"),
 }
 for k, v in parts.items():
@@ -43,5 +42,9 @@ open(out, "w", encoding="utf-8").write(html)
 print("OK", out, round(len(html) / 1024), "Ko")
 # version de test : l'application + tests/tests.js (jamais publiée)
 t = rd("tests/tests.js").replace("</script>", "<\\/script>")
-i = html.rfind("</body>")
-open(os.path.join(R, "dist", "tests.html"), "w", encoding="utf-8").write(html[:i] + "<script>\n" + t + "\n</script>\n" + html[i:])
+# ouverture anticipée d'IndexedDB : sous Edge sans fenêtre (temps virtuel), la première ouverture
+# de la base sur un profil neuf peut sinon rester bloquée et l'application ne démarre pas
+pre = '<script>try{indexedDB.open("tbx_attente",1)}catch(e){}</script>'
+th = html.replace("<head>", "<head>" + pre, 1)
+i = th.rfind("</body>")
+open(os.path.join(R, "dist", "tests.html"), "w", encoding="utf-8").write(th[:i] + "<script>\n" + t + "\n</script>\n" + th[i:])

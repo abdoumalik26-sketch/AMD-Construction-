@@ -49,16 +49,10 @@
     /* 5. toutes les pages et tous leurs onglets s'affichent sans erreur */
     var pages = Array.prototype.map.call(document.querySelectorAll("#menu button[data-p]"), function (b) { return b.dataset.p; });
     verif("menu : au moins 12 pages", pages.length >= 12, pages.length);
-    if (window.innerWidth <= 980) verif("téléphone : menu latéral masqué (barre du bas à la place)", getComputedStyle(document.getElementById("nav")).display === "none" && getComputedStyle(document.getElementById("tabbar")).display !== "none");
     var visibles = Array.prototype.filter.call(document.querySelectorAll("#menu button[data-p]"), function (b) { return !b.hidden; });
-    verif("menu : 8 rubriques visibles (7 + Paramètres)", visibles.length === 8, visibles.map(function (b) { return b.textContent.trim(); }).join(", "));
-    X.go("prix");
-    var rt = document.querySelectorAll("#content .rubtabs [data-rp]");
-    verif("rubrique Étude : 3 onglets (Métré, Prix, Mémoire)", rt.length === 3, rt.length);
-    verif("rubrique Étude active dans le menu", !!document.querySelector('#menu button.on[data-rub="etude"]'));
-    if (rt.length) { rt[0].click(); verif("onglet de rubrique ouvre Métré", X.ui.page === "metres", X.ui.page); }
-    X.go("qhse"); document.querySelector('#menu button[data-rub="etude"]').click();
-    verif("le menu rouvre la dernière page de la rubrique", X.ui.page === "metres", X.ui.page);
+    verif("menu d'origine : 14 pages, chacune sa ligne", visibles.length === 14, visibles.length);
+    verif("interface d'origine (sans couche de design)", !document.documentElement.classList.contains("ui2"));
+    X.go("prix"); verif("pas d'onglets de rubrique", !document.querySelector("#content .rubtabs"));
     var largeur = window.innerWidth, chaine = Promise.resolve();
     pages.forEach(function (pg) {
       chaine = chaine.then(function () {
@@ -112,30 +106,6 @@
           return sto.snaps.length ? PIL.revenirA(sto.snaps[0]).then(function (n) { verif("restauration d'une copie", n === S.projects.length); }) : null;
         });
       }
-    }).then(function () {
-      /* 8. les 4 designs : chacun s'applique, les pages s'affichent sans débordement */
-      if (!window.DESIGN || !DESIGN.LISTE) return;
-      X.go("params");
-      verif("choix du design présent dans Paramètres", document.querySelectorAll('#content input[name="uiDesign"]').length === DESIGN.LISTE.length);
-      var ch = Promise.resolve(), largeur = window.innerWidth;
-      DESIGN.LISTE.forEach(function (d) {
-        ch = ch.then(function () {
-          DESIGN.changer(d[0]);
-          verif("design « " + d[1] + " » appliqué", DESIGN.choisi() === d[0] && document.getElementById("designCSS").dataset.d === d[0]);
-          return ["dash", "prix", "terrain", "factu"].reduce(function (pp, pg) {
-            return pp.then(function () {
-              X.go(pg);
-              return attendre(30).then(function () {
-                var dep = document.documentElement.scrollWidth - largeur;
-                verif("design « " + d[1] + " » : rien ne dépasse sur " + pg, dep <= 1, dep + " px");
-                verif("design « " + d[1] + " » : 8 rubriques", Array.prototype.filter.call(document.querySelectorAll("#menu button[data-p]"), function (b) { return b.offsetParent !== null || largeur <= 980; }).length >= 8 || largeur <= 980);
-                if (largeur <= 980) verif("design « " + d[1] + " » : menu latéral masqué sur téléphone", getComputedStyle(document.getElementById("nav")).display === "none");
-              });
-            });
-          }, Promise.resolve());
-        });
-      });
-      return ch.then(function () { DESIGN.changer("studio"); verif("retour au design Studio", DESIGN.choisi() === "studio"); });
     }).then(function () { X.go("dash"); });
   }
 
@@ -149,7 +119,7 @@
     if (window.APP && APP.X && APP.X.S() && document.querySelector("#menu button[data-p]")) {
       return attendre(400).then(lancer).catch(function (e) { R.ko.push("plantage des tests : " + (e && e.message || e)); }).then(ecrire);
     }
-    if (n > 100) { R.ko.push("l'application n'a pas démarré"); return ecrire(); }
+    if (n > 1500) { R.ko.push("l'application n'a pas démarré"); return ecrire(); }
     setTimeout(function () { demarrer(n + 1); }, 100);
   }
   window.addEventListener("load", function () { demarrer(0); });

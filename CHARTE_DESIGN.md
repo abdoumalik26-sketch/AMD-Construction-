@@ -1,48 +1,19 @@
-# Charte de design TABAX — « Studio »
+# Charte de design TABAX
 
-Règles à respecter pour toute retouche de l'interface. Code : `code_source/src/design.js`.
-Maquette de référence : `maquettes/studio.html`. Jamais de valeur « en dur » : on passe par les jetons.
+**Décision d'Abdou (12/12/2026) : TABAX garde son design d'origine.**
+Le style est celui de `code_source/src/index.tpl.html` (bleu marine #1b2c5c, or #f2a51e, police système),
+avec le menu de 14 pages, chacune sur sa ligne (sur téléphone : liste déroulante en haut).
 
-## Principes
-1. **Retenue** : gris pierre et blanc, une seule couleur de marque (latérite), réservée aux repères importants.
-2. **Hiérarchie par la typographie** (taille, graisse), pas par des fonds colorés.
-3. **Statuts discrets** : un point de couleur + un texte clair (« 12 jours de retard »).
-4. **Simple** : 7 rubriques, une action principale par écran, urgences en haut.
-Interdits : dégradés, effets de verre, tuiles colorées, émojis, texte en majuscules.
+Ne pas changer l'apparence sans l'accord d'Abdou, et toujours d'abord sur une maquette séparée.
 
-## Couleurs
-| Rôle | Jeton | Valeur |
-|---|---|---|
-| Fond | `--bg` | #fafaf9 |
-| Carte | `--card` | #ffffff |
-| Menu, zones calmes | `--side`, `--soft` | #f5f5f4 |
-| Texte / secondaire / discret | `--ink` / `--ink2` / `--mute` / `--faint` | #1c1917 / #44403c / #78716c / #a8a29e |
-| Filets | `--line` / `--line2` | #e7e5e4 / #d6d3d1 |
-| Marque (latérite) | `--acc` (+ `--accl`) | #c2410c |
-| Bon / vigilance / alerte | `--ok` / `--warn` / `--bad` | #15803d / #b45309 / #b91c1c |
+## Ce qui s'ajoute au design d'origine (technique uniquement, `src/design.js`)
+- Montants avec espaces des milliers dans les cases (hors saisie).
+- Sur téléphone, la colonne du nom reste visible dans les tableaux.
+- Rien ne déborde de l'écran (cartes défilantes, listes bornées).
 
-Bouton principal : **noir** (`--ink`). La latérite marque l'élément actif (icône du menu, barre du bas), le chemin critique et les valeurs saisies à la main.
-
-## Typographie
-- **Inter** (400, 500, 600), chiffres tabulaires.
-- Titre de page 24 px / 600 · titre de carte 14,5 px / 600 · texte 14 px · aide 12,5 à 13 px.
-- Montants : toujours `X.fmt()` (espace des milliers). Les cases de saisie s'en chargent seules.
-
-## Formes
-- Rayons : boutons et champs 7 px · cartes 12 px · fenêtres 14 px.
-- Hauteur des boutons 32 px (28 px pour les petits). Cartes : marges 20 × 22 px (16 px sur téléphone), écart 16 px.
-- Pas d'ombre sur les cartes (un filet suffit) ; ombre forte seulement pour les fenêtres (`--ov`).
-
-## Navigation
-- **7 rubriques** + Paramètres : Accueil · Projets · Étude · Planning · Chantier · Pilotage · Finances (`RUB` dans `app.js`).
-- Pages d'une rubrique : **onglets soulignés** (`.rubtabs`). Onglets d'une page : **contrôle segmenté** (`.tabs`).
-- Téléphone : barre du bas blanche, Accueil · Chantier · Planning · Finances · Plus.
-
-## Composants
-- Chiffres clés (`.kpi`) : une bande unique séparée par des filets.
-- Alertes (`.al`) : carte blanche avec point de couleur. Notes (`.note`) : filet de couleur à gauche.
-- Tableaux (`.t`) : en-têtes discrets, lignes séparées par des filets ; la colonne du nom reste visible sur téléphone.
-- Introduction de page : une phrase, le détail est dans l'aide (?).
+## Anciens essais de design (dans l'historique git, non utilisés)
+Horizon (2026.12.10-a), Atelier (2026.12.10-d), Lumière (2026.12.10-e), Studio (2026.12.12-c).
+Maquette Studio : `maquettes/studio.html`.
 
 ## Contrôle
-`tester.ps1` vérifie à chaque publication : pas d'erreur, pas de NaN, rien ne dépasse, 8 entrées de menu, onglets de rubrique.
+`tester.ps1` vérifie à chaque publication : pas d'erreur, pas de NaN, rien ne dépasse, 14 pages au menu, interface d'origine.
