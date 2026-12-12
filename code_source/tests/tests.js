@@ -49,6 +49,16 @@
     /* 5. toutes les pages et tous leurs onglets s'affichent sans erreur */
     var pages = Array.prototype.map.call(document.querySelectorAll("#menu button[data-p]"), function (b) { return b.dataset.p; });
     verif("menu : au moins 12 pages", pages.length >= 12, pages.length);
+    if (window.innerWidth <= 980) verif("téléphone : menu latéral masqué (barre du bas à la place)", getComputedStyle(document.getElementById("nav")).display === "none" && getComputedStyle(document.getElementById("tabbar")).display !== "none");
+    var visibles = Array.prototype.filter.call(document.querySelectorAll("#menu button[data-p]"), function (b) { return !b.hidden; });
+    verif("menu : 8 rubriques visibles (7 + Paramètres)", visibles.length === 8, visibles.map(function (b) { return b.textContent.trim(); }).join(", "));
+    X.go("prix");
+    var rt = document.querySelectorAll("#content .rubtabs [data-rp]");
+    verif("rubrique Étude : 3 onglets (Métré, Prix, Mémoire)", rt.length === 3, rt.length);
+    verif("rubrique Étude active dans le menu", !!document.querySelector('#menu button.on[data-rub="etude"]'));
+    if (rt.length) { rt[0].click(); verif("onglet de rubrique ouvre Métré", X.ui.page === "metres", X.ui.page); }
+    X.go("qhse"); document.querySelector('#menu button[data-rub="etude"]').click();
+    verif("le menu rouvre la dernière page de la rubrique", X.ui.page === "metres", X.ui.page);
     var largeur = window.innerWidth, chaine = Promise.resolve();
     pages.forEach(function (pg) {
       chaine = chaine.then(function () {

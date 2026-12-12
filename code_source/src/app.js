@@ -2,7 +2,7 @@
    PILOTE BTP — interface
    ============================================================ */
 var APP = (function () {
-  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.12.12-b";
+  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.12.12-c";
   var S, ui = { page: "dash", sub: { metres: "fond", prix: "dqe" }, niv: 0, ouv: null, phase: "Toutes", ouvEdit: "3.4" };
   var $ = function (id) { return document.getElementById(id); };
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -132,15 +132,42 @@ var APP = (function () {
 
   /* ---------------- Coquille ---------------- */
   var MENU = [
-    ["dash", "Tableau de bord", "▦"], ["projets", "Projets", "▤"], ["metres", "Métrés / devis rapide", "⊞"], ["prix", "Études de prix", "₣"],
-    ["planning", "Planning", "▭"], ["opc", "OPC et anticipation", "◎"], ["pilotage", "Pilotage (coûts, risques, actions)", "◔"], ["terrain", "Suivi terrain", "⚑"], ["qhse", "Sécurité (QHSE)", "⛑"],
-    ["appro", "Approvisionnements", "⛟"], ["factu", "Finances et comptabilité", "≡"], ["memoires", "Mémoires techniques", "✎"], ["archives", "Archives, REX et apprentissage", "▣"], ["params", "Paramètres", "⚙"]
+    ["dash", "Tableau de bord", "▦"], ["projets", "Projets", "▤"], ["archives", "Archives, REX et apprentissage", "▣"],
+    ["metres", "Métrés / devis rapide", "⊞"], ["prix", "Études de prix", "₣"], ["memoires", "Mémoires techniques", "✎"],
+    ["planning", "Planning", "▭"], ["opc", "OPC et anticipation", "◎"],
+    ["terrain", "Suivi terrain", "⚑"], ["appro", "Approvisionnements", "⛟"], ["qhse", "Sécurité (QHSE)", "⛑"],
+    ["pilotage", "Pilotage (coûts, risques, actions)", "◔"], ["factu", "Finances et comptabilité", "≡"], ["params", "Paramètres", "⚙"]
   ];
+  /* 7 rubriques (+ Paramètres) : chaque rubrique montre ses pages en onglets.
+     [clé, libellé, [pages membres], [libellés des onglets]] */
+  var RUB = [
+    ["dash", "Accueil", ["dash"]],
+    ["projets", "Projets", ["projets", "archives"], ["Projets", "Archives et REX"]],
+    ["etude", "Étude", ["metres", "prix", "memoires"], ["Métré", "Prix et devis", "Mémoire technique"]],
+    ["planning", "Planning", ["planning", "opc"], ["Planning", "OPC et réunions"]],
+    ["chantier", "Chantier", ["terrain", "appro", "qhse"], ["Journal de chantier", "Matériaux et stock", "Sécurité"]],
+    ["pilotage", "Pilotage", ["pilotage"]],
+    ["finances", "Finances", ["factu"]],
+    ["params", "Paramètres", ["params"]]
+  ];
+  var derniere = {};   // dernière page ouverte dans chaque rubrique
+  function rubDe(page) { for (var i = 0; i < RUB.length; i++) if (RUB[i][2].indexOf(page) >= 0) return RUB[i]; return RUB[0]; }
+  function rubTabs() {
+    var r = rubDe(ui.page), vis = menuVisible().map(function (m) { return m[0]; });
+    var mb = r[2].filter(function (k) { return vis.indexOf(k) >= 0; });
+    if (mb.length < 2) return "";
+    return '<nav class="rubtabs" aria-label="' + esc(r[1]) + '">' + mb.map(function (k) { return '<button type="button" data-rp="' + k + '" class="' + (k === ui.page ? "on" : "") + '">' + esc(r[3][r[2].indexOf(k)]) + "</button>"; }).join("") + "</nav>";
+  }
   function menuVisible() { return (window.SYNC && SYNC.estCollab()) ? MENU.filter(function (m) { return ["terrain", "qhse", "planning", "params"].indexOf(m[0]) >= 0; }) : MENU; }
   function renderMenu() {
     if (window.SYNC && SYNC.estCollab() && ["terrain", "qhse", "planning", "params"].indexOf(ui.page) < 0) ui.page = "terrain";
-    $("menu").innerHTML = menuVisible().map(function (m) { return '<button data-p="' + m[0] + '" title="' + m[1] + '" class="' + (ui.page === m[0] ? "on" : "") + '"><span class="ic">' + m[2] + "</span>" + m[1] + (m[3] ? '<em>' + m[3] + "</em>" : "") + "</button>"; }).join("");
-    $("menu").querySelectorAll("button").forEach(function (b) { b.onclick = function () { go(b.dataset.p); }; });
+    var vis = menuVisible().map(function (m) { return m[0]; }), rc = rubDe(ui.page);
+    derniere[rc[0]] = ui.page;
+    $("menu").innerHTML = menuVisible().map(function (m) {
+      var r = rubDe(m[0]), tete = r[2].filter(function (k) { return vis.indexOf(k) >= 0; })[0] === m[0];
+      return '<button data-p="' + m[0] + '" data-rub="' + r[0] + '" title="' + (tete ? r[1] : m[1]) + '" class="' + (tete ? (r === rc ? "on" : "") : "membre") + '"' + (tete ? "" : ' hidden') + '><span class="ic">' + m[2] + "</span>" + (tete ? r[1] : m[1]) + (m[3] ? '<em>' + m[3] + "</em>" : "") + "</button>";
+    }).join("");
+    $("menu").querySelectorAll("button").forEach(function (b) { b.onclick = function () { var d = derniere[b.dataset.rub]; go(d && vis.indexOf(d) >= 0 ? d : b.dataset.p); }; });
     $("menuSel").innerHTML = menuVisible().map(function (m) { return '<option value="' + m[0] + '"' + (ui.page === m[0] ? " selected" : "") + ">" + m[1] + "</option>"; }).join("");
   }
   function renderTop() {
@@ -156,6 +183,8 @@ var APP = (function () {
   function renderPage() {
     var c = $("content"), f = PAGES[ui.page] || PAGES.dash;
     c.innerHTML = f();
+    var rt = rubTabs();
+    if (rt) { var hd = c.querySelector(".head"); if (hd) hd.insertAdjacentHTML("afterend", rt); else c.insertAdjacentHTML("afterbegin", rt); c.querySelectorAll(".rubtabs [data-rp]").forEach(function (b) { b.onclick = function () { go(b.dataset.rp); }; }); }
     bindAll(c);
     if (POST[ui.page]) POST[ui.page]();
     if (window.GUIDE) GUIDE.apresRendu(ui.page);
@@ -807,7 +836,7 @@ var APP = (function () {
   }
   function reg(page, render, post) { PAGES[page] = render; if (post) POST[page] = post; }
   return { init: init, reg: reg, _state: function () { return S; }, _pdf: function () { return PDF; },
-    X: { P: P, ST: ST, Q: Q, S: function () { return S; }, setS: function (s) { S = migrate(s); }, migrate: migrate, save: save, renderPage: renderPage, renderTop: renderTop, renderMenu: renderMenu, go: go, fmt: fmt, fq: fq, esc: esc, inp: inp, fld: fld, bindAll: bindAll,
+    X: { MENU: MENU, RUB: RUB, rubDe: rubDe, P: P, ST: ST, Q: Q, S: function () { return S; }, setS: function (s) { S = migrate(s); }, migrate: migrate, save: save, renderPage: renderPage, renderTop: renderTop, renderMenu: renderMenu, go: go, fmt: fmt, fq: fq, esc: esc, inp: inp, fld: fld, bindAll: bindAll,
       tabs: tabs, bindTabs: bindTabs, toast: toast, saveFile: saveFile, slug: slug, clone: clone, ui: ui, kpi: kpi, photoPut: photoPut, photoGet: photoGet, photoDel: photoDel, photoAll: photoAll, kvGet: kvGet, kvPut: kvPut, kvDel: function (k) { return idbDel("kv", k); }, setStateRaw: function (s) { S = migrate(s); }, VERSION: VERSION, echeancier: echeancier, linkGo: linkGo } };
 })();
 document.addEventListener("DOMContentLoaded", APP.init);

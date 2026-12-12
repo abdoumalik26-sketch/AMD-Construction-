@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TABAX — maquette « Studio »</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Jetons ===== */
+:root{
+  --bg:#fafaf9; --panel:#fff; --side:#f5f5f4; --line:#e7e5e4; --line2:#d6d3d1;
+  --ink:#1c1917; --ink2:#44403c; --mute:#78716c; --faint:#a8a29e;
+  --acc:#c2410c; --acc-h:#9a3412; --acc-l:#fff4ed;      /* latérite : la couleur de la marque, utilisée avec parcimonie */
+  --ok:#15803d; --warn:#b45309; --bad:#b91c1c;
+  --r:8px; --r2:12px;
+  font-family:Inter,system-ui,sans-serif; font-feature-settings:"cv11","ss01","tnum"; -webkit-font-smoothing:antialiased;
+}
+*{box-sizing:border-box;margin:0}
+body{background:#e9e7e4;color:var(--ink);font-size:14px;line-height:1.45;padding:40px 32px 80px}
+h1,h2,h3{letter-spacing:-.018em}
+.legend{max-width:1440px;margin:0 auto 18px;display:flex;justify-content:space-between;align-items:baseline;color:#57534e}
+.legend b{font-size:15px;color:var(--ink)}
+.frame{max-width:1440px;margin:0 auto 56px;border-radius:14px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04),0 30px 60px -30px rgba(28,25,23,.35);border:1px solid #d6d3d1;background:var(--bg)}
+svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ===== Structure ===== */
+.app{display:grid;grid-template-columns:232px 1fr;min-height:860px}
+.side{background:var(--side);border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+.ws{display:flex;align-items:center;gap:10px;padding:6px 8px 14px}
+.ws .lg{width:28px;height:28px;border-radius:7px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.ws b{font-size:13.5px;font-weight:600;display:block;white-space:nowrap}.ws>div:nth-child(2){min-width:0}.ws small{color:var(--mute);font-size:12px}
+.ws .ch{margin-left:auto;color:var(--faint)}
+.nav a{display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:6px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:13.5px}
+.nav a:hover{background:#eceae8}
+.nav a.on{background:var(--panel);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.04)}
+.nav a.on svg{color:var(--acc)}
+.nav a .n{margin-left:auto;font-size:11.5px;color:var(--mute);font-weight:500}
+.nav a .n.hot{color:var(--acc);font-weight:600}
+.sep{height:1px;background:var(--line);margin:10px 6px}
+.side .bas{margin-top:auto}
+.me{display:flex;align-items:center;gap:10px;padding:8px}
+.av{width:26px;height:26px;border-radius:50%;background:#d6d3d1;color:var(--ink2);display:grid;place-items:center;font-size:11px;font-weight:600;flex:none}
+.me b{font-size:13px;font-weight:500}.me small{display:block;color:var(--mute);font-size:11.5px}
+
+.main{display:flex;flex-direction:column;min-width:0}
+.top{height:52px;display:flex;align-items:center;gap:12px;padding:0 28px;border-bottom:1px solid var(--line);background:var(--panel)}
+.crumb{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13.5px}.crumb b{color:var(--ink);font-weight:500}
+.search{white-space:nowrap;overflow:hidden;margin-left:auto;display:flex;align-items:center;gap:8px;width:300px;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:7px;color:var(--faint);font-size:13px;background:var(--bg)}
+.search kbd{margin-left:auto;font:500 11px Inter;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:1px 5px;background:#fff}
+.ib{width:32px;height:32px;border-radius:7px;display:grid;place-items:center;color:var(--ink2);border:1px solid transparent;position:relative}
+.ib:hover{background:var(--bg);border-color:var(--line)}
+.ib .dot{position:absolute;top:7px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px #fff}
+
+.page{padding:28px 32px 40px;max-width:1240px;width:100%}
+.ph{display:flex;align-items:flex-end;gap:16px;margin-bottom:24px}
+.ph h1{font-size:24px;font-weight:600}
+.ph p{color:var(--mute);margin-top:4px}
+.ph .act{margin-left:auto;display:flex;gap:8px}
+.btn{height:32px;padding:0 12px;border-radius:7px;border:1px solid var(--line2);background:#fff;color:var(--ink);font:500 13px Inter;display:inline-flex;align-items:center;gap:6px;cursor:pointer;box-shadow:0 1px 1px rgba(0,0,0,.03)}
+.btn:hover{background:var(--bg)}
+.btn.p{background:var(--ink);border-color:var(--ink);color:#fff}.btn.p:hover{background:#292524}
+.btn.a{background:var(--acc);border-color:var(--acc);color:#fff}
+
+/* chiffres clés : une bande, pas des tuiles colorées */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r2);background:var(--panel);margin-bottom:20px}
+.st{padding:16px 18px}.st+.st{border-left:1px solid var(--line)}
+.st .l{color:var(--mute);font-size:12.5px;font-weight:500;display:flex;align-items:center;gap:6px}
+.st .v{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-top:6px}
+.st .v small{font-size:13px;color:var(--mute);font-weight:500;margin-left:3px}
+.st .d{font-size:12.5px;margin-top:4px;color:var(--mute)}
+.up{color:var(--ok)}.dn{color:var(--bad)}.wa{color:var(--warn)}
+
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r2)}
+.ch{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.ch h2{font-size:14px;font-weight:600}.ch .s{color:var(--mute);font-size:12.5px}
+.ch .r{margin-left:auto;display:flex;gap:6px;align-items:center}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:2px}
+.seg span{padding:3px 9px;border-radius:5px;font-size:12px;color:var(--mute);font-weight:500}.seg span.on{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+
+/* liste des chantiers */
+table{width:100%;border-collapse:collapse}
+th{white-space:nowrap;font-size:12px;font-weight:500;color:var(--mute);text-align:left;padding:9px 18px;border-bottom:1px solid var(--line)}
+td{padding:12px 18px;border-bottom:1px solid #f0efed;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#fcfcfb}
+.num{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.pj b{font-weight:500;display:block;white-space:nowrap}.pj small{white-space:nowrap}.pj small{color:var(--mute);font-size:12.5px}
+.stt{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2);font-weight:500}
+.stt i{width:7px;height:7px;border-radius:50%;background:var(--ok)}.stt.w i{background:#d97706}.stt.b i{background:var(--bad)}.stt.e i{background:var(--faint)}
+.prog{display:flex;align-items:center;gap:10px}
+.prog .t{width:72px;height:4px;border-radius:2px;background:#eeedeb;overflow:hidden;position:relative}
+.prog .t i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:2px}
+.prog .t u{position:absolute;top:-3px;width:1.5px;height:10px;background:var(--acc)}
+.prog span{font-size:12.5px;color:var(--ink2);width:34px}
+.avs{display:flex}.avs .av{width:24px;height:24px;font-size:10px;box-shadow:0 0 0 2px #fff}.avs .av+.av{margin-left:-6px}
+
+/* à faire */
+.todo{padding:6px 0}
+.it{display:flex;gap:12px;padding:11px 18px;align-items:flex-start}
+.it+.it{border-top:1px solid #f0efed}
+.ck{width:16px;height:16px;border-radius:5px;border:1.5px solid var(--line2);margin-top:2px;flex:none}
+.it b{font-weight:500;display:block}.it small{color:var(--mute);font-size:12.5px}
+.it .tg{margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap}
+.it .tg.hot{color:var(--bad);font-weight:500}
+
+/* courbe */
+.chart{padding:18px 18px 10px}
+.leg{display:flex;gap:16px;font-size:12px;color:var(--mute);margin-bottom:10px}.leg i{display:inline-block;width:10px;height:2px;margin-right:6px;vertical-align:middle;background:var(--ink)}.leg .pr i{background:var(--line2)}
+
+/* ===== Écran 2 : devis ===== */
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:-6px 0 22px}
+.tabs a{padding:10px 0;color:var(--mute);font-weight:500;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px;font-size:13.5px}
+.tabs a.on{color:var(--ink);border-color:var(--ink)}
+.dv{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.lot td{background:#fafaf9;font-weight:600;font-size:13px}
+.code{color:var(--faint);font-size:12.5px;width:48px}
+.in{display:inline-block;min-width:92px;padding:5px 8px;border:1px solid transparent;border-radius:6px;text-align:right}
+tr:hover .in{border-color:var(--line)}
+.in.f{background:var(--acc-l);border-color:#fed7aa;color:var(--acc-h)}
+.u{color:var(--mute)}
+.sum{position:sticky;top:20px}
+.sum .row{display:flex;justify-content:space-between;padding:9px 18px;color:var(--ink2)}
+.sum .row b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.sum .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:14px;padding-bottom:16px}
+.sum .tot span{font-weight:600;color:var(--ink)}.sum .tot b{font-size:20px;font-weight:600}
+.lots{padding:4px 18px 16px}
+.lb{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink2);padding:5px 0}
+.lb .bar{flex:1;height:4px;background:#eeedeb;border-radius:2px;overflow:hidden}.lb .bar i{display:block;height:100%;background:var(--ink2)}
+.lb span:last-child{width:34px;text-align:right;color:var(--mute)}
+
+/* ===== Écran 3 : téléphone ===== */
+.phones{display:flex;gap:40px;justify-content:center;padding:40px;background:var(--bg)}
+.ph-f{width:375px;height:780px;border-radius:44px;border:10px solid #1c1917;background:var(--bg);overflow:hidden;position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.35)}
+.sb{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-weight:600;font-size:14px}
+.mh{padding:6px 20px 14px}
+.mh small{color:var(--mute);font-size:12.5px}.mh h1{font-size:22px;font-weight:600;margin-top:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13px;font-weight:500;margin-top:12px}
+.mc{margin:0 16px 12px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.mc .hd{display:flex;align-items:center;padding:13px 16px;border-bottom:1px solid #f0efed;font-weight:600;font-size:13.5px}
+.mc .hd span{margin-left:auto;color:var(--mute);font-weight:500;font-size:12.5px}
+.mrow{display:flex;align-items:center;gap:12px;padding:12px 16px}.mrow+.mrow{border-top:1px solid #f0efed}
+.mrow .ico{width:34px;height:34px;border-radius:9px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink2)}
+.mrow b{font-weight:500;display:block;font-size:14px}.mrow small{color:var(--mute);font-size:12.5px}
+.mrow .go{margin-left:auto;color:var(--faint)}
+.ok-b{color:var(--ok);font-size:12.5px;font-weight:500;margin-left:auto}
+.mbig{display:flex;gap:10px;padding:0 16px 12px}
+.mbig .bb{flex:1;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px}
+.mbig .bb.p{background:var(--ink);color:#fff}.mbig .bb.s{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.tbar{position:absolute;left:0;right:0;bottom:0;height:82px;background:#fff;border-top:1px solid var(--line);display:flex;padding:8px 6px 0}
+.tbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--faint);font-weight:500;text-decoration:none}
+.tbar a svg{width:22px;height:22px}
+.tbar a.on{color:var(--ink)}.tbar a.on svg{color:var(--acc)}
+.meteo{display:flex;align-items:center;gap:10px;margin:0 16px 12px;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.meteo b{color:var(--ink);font-weight:600}
+.notes{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.notes div{background:#fff;border:1px solid var(--line2);border-radius:12px;padding:16px 18px;color:#44403c;font-size:13.5px}
+.notes b{display:block;color:var(--ink);margin-bottom:4px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="ruler" viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></symbol>
+    <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="hat" viewBox="0 0 24 24"><path d="M4 17h16M6 17v-3a6 6 0 0 1 12 0v3M10 8V5h4v3"/><path d="M3 20h18"/></symbol>
+    <symbol id="gauge" viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/></symbol>
+    <symbol id="wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M16 13h2M3 10h18M6 6V4h11v2"/></symbol>
+    <symbol id="cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.6 15H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9.7 4.6V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1.3z"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="updown" viewBox="0 0 24 24"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></symbol>
+    <symbol id="dl" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+    <symbol id="cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===================== ÉCRAN 1 : ACCUEIL ===================== -->
+<div class="legend"><b>1 · Accueil — ordinateur</b><span>Ce qui compte aujourd'hui, sans décoration</span></div>
+<div class="frame"><div class="app">
+  <aside class="side">
+    <div class="ws"><div class="lg">2A</div><div><b>2AM Construction</b><small>Thiès · 4 chantiers</small></div><svg class="i ch"><use href="#updown"/></svg></div>
+    <nav class="nav">
+      <a class="on"><svg class="i"><use href="#home"/></svg>Accueil</a>
+      <a><svg class="i"><use href="#folder"/></svg>Projets<span class="n">6</span></a>
+      <a><svg class="i"><use href="#ruler"/></svg>Étude</a>
+      <a><svg class="i"><use href="#cal"/></svg>Planning</a>
+      <a><svg class="i"><use href="#hat"/></svg>Chantier<span class="n hot">3</span></a>
+      <a><svg class="i"><use href="#gauge"/></svg>Pilotage</a>
+      <a><svg class="i"><use href="#wallet"/></svg>Finances</a>
+    </nav>
+    <div class="bas">
+      <nav class="nav"><a><svg class="i"><use href="#cog"/></svg>Paramètres</a></nav>
+      <div class="sep"></div>
+      <div class="me"><div class="av">MA</div><div><b>Malick A.</b><small>Chef de projet</small></div></div>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div class="crumb"><b>Accueil</b></div>
+      <div class="search"><svg class="i"><use href="#search"/></svg>Rechercher un chantier, un article…<kbd>Ctrl K</kbd></div>
+      <div class="ib"><svg class="i"><use href="#bell"/></svg><span class="dot"></span></div>
+      <button class="btn p"><svg class="i"><use href="#plus"/></svg>Nouveau projet</button>
+    </div>
+    <div class="page">
+      <div class="ph"><div><h1>Bonjour Malick</h1><p>Samedi 12 décembre · 3 points demandent votre attention aujourd'hui.</p></div>
+        <div class="act"><div class="seg"><span class="on">Cette semaine</span><span>Ce mois</span><span>Année</span></div></div></div>
+
+      <div class="stats">
+        <div class="st"><div class="l">Chantiers en cours</div><div class="v">4</div><div class="d">2 en étude · 1 en réception</div></div>
+        <div class="st"><div class="l">Avancement moyen</div><div class="v">46<small>%</small></div><div class="d"><span class="dn">−4 pts</span> par rapport au prévu</div></div>
+        <div class="st"><div class="l">À encaisser</div><div class="v">18,4<small>M FCFA</small></div><div class="d"><span class="wa">6,2 M</span> en retard de +30 jours</div></div>
+        <div class="st"><div class="l">Marge prévue</div><div class="v">21,3<small>%</small></div><div class="d"><span class="up">+1,1 pt</span> depuis le mois dernier</div></div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="ch"><h2>Chantiers</h2><span class="s">4 en cours</span><div class="r"><button class="btn">Tous les projets</button></div></div>
+          <table>
+            <thead><tr><th>Projet</th><th>État</th><th>Avancement</th><th>Équipe</th><th class="num">Reste à facturer</th></tr></thead>
+            <tbody>
+              <tr><td class="pj"><b>Immeuble R+3 Sacré-Cœur</b><small>Dakar · livraison 30 juin 2027</small></td><td><span class="stt"><i></i>Dans les délais</span></td><td><div class="prog"><span>62 %</span><div class="t"><i style="width:62%"></i><u style="left:60%"></u></div></div></td><td><div class="avs"><div class="av">AD</div><div class="av">MS</div><div class="av">+3</div></div></td><td class="num">42 800 000</td></tr>
+              <tr><td class="pj"><b>Villa R+1 Thiès Nord</b><small>Thiès · livraison 19 juillet 2027</small></td><td><span class="stt b"><i></i>12 jours de retard</span></td><td><div class="prog"><span>15 %</span><div class="t"><i style="width:15%"></i><u style="left:31%"></u></div></div></td><td><div class="avs"><div class="av">IB</div><div class="av">+2</div></div></td><td class="num">38 150 000</td></tr>
+              <tr><td class="pj"><b>Groupe scolaire Keur Massar</b><small>Rufisque · marché public</small></td><td><span class="stt w"><i></i>À surveiller</span></td><td><div class="prog"><span>48 %</span><div class="t"><i style="width:48%"></i><u style="left:52%"></u></div></div></td><td><div class="avs"><div class="av">OF</div><div class="av">+4</div></div></td><td class="num">61 300 000</td></tr>
+              <tr><td class="pj"><b>Clôture et loge, Mbour</b><small>Mbour · livraison 15 janv. 2027</small></td><td><span class="stt"><i></i>Dans les délais</span></td><td><div class="prog"><span>91 %</span><div class="t"><i style="width:91%"></i><u style="left:88%"></u></div></div></td><td><div class="avs"><div class="av">PN</div></div></td><td class="num">2 400 000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="ch"><h2>À faire aujourd'hui</h2><div class="r"><span class="s">3 urgents</span></div></div>
+          <div class="todo">
+            <div class="it"><span class="ck"></span><div><b>Commander le fer HA12 (2,4 t)</b><small>Villa Thiès Nord · le coulage du R+1 en dépend</small></div><span class="tg hot">Aujourd'hui</span></div>
+            <div class="it"><span class="ck"></span><div><b>Relancer la facture n° 2026-041</b><small>Groupe scolaire · 6,2 M FCFA · 38 jours</small></div><span class="tg hot">En retard</span></div>
+            <div class="it"><span class="ck"></span><div><b>Valider le rapport du jour</b><small>Immeuble Sacré-Cœur · envoyé par A. Diop</small></div><span class="tg">10:40</span></div>
+            <div class="it"><span class="ck"></span><div><b>Causerie sécurité hebdomadaire</b><small>Tous les chantiers · travail en hauteur</small></div><span class="tg">Lundi</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <div class="ch"><h2>Avancement cumulé</h2><span class="s">Tous chantiers · réalisé et prévu</span><div class="r"><div class="seg"><span class="on">Montant</span><span>%</span></div></div></div>
+        <div class="chart">
+          <div class="leg"><span><i></i>Réalisé</span><span class="pr"><i></i>Prévu</span></div>
+          <svg viewBox="0 0 1100 170" width="100%" height="170" preserveAspectRatio="none">
+            <g stroke="#f0efed"><line x1="0" y1="40" x2="1100" y2="40"/><line x1="0" y1="90" x2="1100" y2="90"/><line x1="0" y1="140" x2="1100" y2="140"/></g>
+            <path d="M0 150 C120 146 220 138 330 124 S560 92 700 72 920 40 1100 20" fill="none" stroke="#d6d3d1" stroke-width="2" stroke-dasharray="5 5"/>
+            <path d="M0 150 C120 147 220 141 330 130 S540 104 690 88" fill="none" stroke="#1c1917" stroke-width="2"/>
+            <circle cx="690" cy="88" r="4" fill="#fff" stroke="#c2410c" stroke-width="2"/>
+            <g font-family="Inter" font-size="11" fill="#a8a29e"><text x="0" y="166">juil.</text><text x="180" y="166">août</text><text x="360" y="166">sept.</text><text x="540" y="166">oct.</text><text x="720" y="166">nov.</text><text x="900" y="166">déc.</text></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </main>
+</div></div>
+
+<!-- ===================== ÉCRAN 2 : ÉTUDE / DEVIS ===================== -->
+<div class="legend"><b>2 · Étude › Prix — ordinateur</b><span>Un tableau dense mais calme, le total toujours visible</span></div>
+<div class="frame"><div class="app" style="min-height:760px">
+  <aside class="side">
+    <div class="ws"><div class="lg">2A</div><div><b>2AM Construction</b><small>Thiès · 4 chantiers</small></div><svg class="i ch"><use href="#updown"/></svg></div>
+    <nav class="nav">
+      <a><svg class="i"><use href="#home"/></svg>Accueil</a>
+      <a><svg class="i"><use href="#folder"/></svg>Projets<span class="n">6</span></a>
+      <a class="on"><svg class="i"><use href="#ruler"/></svg>Étude</a>
+      <a><svg class="i"><use href="#cal"/></svg>Planning</a>
+      <a><svg class="i"><use href="#hat"/></svg>Chantier<span class="n hot">3</span></a>
+      <a><svg class="i"><use href="#gauge"/></svg>Pilotage</a>
+      <a><svg class="i"><use href="#wallet"/></svg>Finances</a>
+    </nav>
+    <div class="bas"><nav class="nav"><a><svg class="i"><use href="#cog"/></svg>Paramètres</a></nav><div class="sep"></div><div class="me"><div class="av">MA</div><div><b>Malick A.</b><small>Chef de projet</small></div></div></div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div class="crumb">Étude <svg class="i"><use href="#chev"/></svg><b>Villa R+1 Thiès Nord</b></div>
+      <div class="search"><svg class="i"><use href="#search"/></svg>Rechercher un article…<kbd>Ctrl K</kbd></div>
+      <div class="ib"><svg class="i"><use href="#bell"/></svg></div>
+      <button class="btn"><svg class="i"><use href="#dl"/></svg>Exporter</button>
+      <button class="btn a">Créer le devis client</button>
+    </div>
+    <div class="page">
+      <div class="ph"><div><h1>Prix</h1><p>Quantités issues du métré · prix calculés depuis vos sous-détails (coefficient K = 1,284)</p></div></div>
+      <div class="tabs"><a>Métré</a><a class="on">Prix</a><a>Devis client</a><a>Appel d'offres</a><a>Bibliothèque</a></div>
+      <div class="dv">
+        <div class="card">
+          <div class="ch"><div class="seg"><span class="on">DQE</span><span>BPU</span><span>Sous-détails</span></div><div class="r"><span class="s">2 prix modifiés à la main</span></div></div>
+          <table>
+            <thead><tr><th></th><th>Désignation</th><th>U</th><th class="num">Quantité</th><th class="num">P.U. HT</th><th class="num">Montant HT</th></tr></thead>
+            <tbody>
+              <tr class="lot"><td colspan="5">1 · Installation et terrassements</td><td class="num">3 635 933</td></tr>
+              <tr><td class="code">1.1</td><td>Installation et repli de chantier</td><td class="u">ff</td><td class="num">1</td><td class="num"><span class="in">830 920</span></td><td class="num">830 920</td></tr>
+              <tr><td class="code">1.2</td><td>Implantation de l'ouvrage</td><td class="u">ff</td><td class="num">1</td><td class="num"><span class="in">73 090</span></td><td class="num">73 090</td></tr>
+              <tr><td class="code">1.3</td><td>Décapage de la terre végétale (ép. 15 cm)</td><td class="u">m²</td><td class="num">135</td><td class="num"><span class="in">270</span></td><td class="num">36 450</td></tr>
+              <tr><td class="code">1.4</td><td>Fouilles en rigoles et en puits</td><td class="u">m³</td><td class="num">25,12</td><td class="num"><span class="in f">2 690</span></td><td class="num">67 573</td></tr>
+              <tr><td class="code">1.5</td><td>Remblai compacté d'apport (latérite)</td><td class="u">m³</td><td class="num">37,50</td><td class="num"><span class="in">8 560</span></td><td class="num">321 000</td></tr>
+              <tr class="lot"><td colspan="5">2 · Béton armé — fondations</td><td class="num">9 482 610</td></tr>
+              <tr><td class="code">2.1</td><td>Béton de propreté dosé à 150 kg/m³</td><td class="u">m³</td><td class="num">1,06</td><td class="num"><span class="in">45 965</span></td><td class="num">48 723</td></tr>
+              <tr><td class="code">2.2</td><td>Semelles isolées en béton armé</td><td class="u">m³</td><td class="num">14,40</td><td class="num"><span class="in">168 400</span></td><td class="num">2 424 960</td></tr>
+              <tr><td class="code">2.3</td><td>Longrines 20 × 40</td><td class="u">m³</td><td class="num">8,92</td><td class="num"><span class="in f">176 500</span></td><td class="num">1 574 380</td></tr>
+              <tr><td class="code">2.4</td><td>Dallage sur terre-plein (ép. 10 cm)</td><td class="u">m²</td><td class="num">130</td><td class="num"><span class="in">12 850</span></td><td class="num">1 670 500</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card sum">
+          <div class="ch"><h2>Récapitulatif</h2></div>
+          <div class="row" style="padding-top:14px"><span>Total HT</span><b>41 916 400</b></div>
+          <div class="row"><span>TVA 18 %</span><b>7 544 952</b></div>
+          <div class="row tot"><span>Total TTC</span><b>49 461 352</b></div>
+          <div style="border-top:1px solid var(--line);padding:14px 18px 6px;font-size:12.5px;color:var(--mute);font-weight:500">Répartition par lot</div>
+          <div class="lots">
+            <div class="lb"><span style="width:96px">Gros œuvre</span><div class="bar"><i style="width:58%"></i></div><span>58 %</span></div>
+            <div class="lb"><span style="width:96px">Fondations</span><div class="bar"><i style="width:23%"></i></div><span>23 %</span></div>
+            <div class="lb"><span style="width:96px">Second œuvre</span><div class="bar"><i style="width:11%"></i></div><span>11 %</span></div>
+            <div class="lb"><span style="width:96px">Terrassements</span><div class="bar"><i style="width:8%"></i></div><span>8 %</span></div>
+          </div>
+          <div style="padding:0 18px 18px;display:flex;gap:8px"><button class="btn" style="flex:1;justify-content:center">PDF du DQE</button><button class="btn p" style="flex:1;justify-content:center">Devis client</button></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div></div>
+
+<!-- ===================== ÉCRAN 3 : CHANTIER (TÉLÉPHONE) ===================== -->
+<div class="legend"><b>3 · Chantier — téléphone</b><span>Pensé pour une main, en plein soleil, avec de gros boutons</span></div>
+<div class="frame"><div class="phones">
+  <div class="ph-f">
+    <div class="sb"><span>9:41</span><span>●●● 4G</span></div>
+    <div class="mh"><small>Chantier · aujourd'hui</small><h1>Villa R+1 Thiès Nord</h1><span class="chip">Changer de chantier<svg class="i"><use href="#updown"/></svg></span></div>
+    <div class="meteo"><svg class="i" style="color:#b45309"><use href="#sun"/></svg><span><b>34 °C, sec</b> · bon jour pour couler la dalle</span></div>
+    <div class="mbig"><div class="bb p"><svg class="i"><use href="#cam"/></svg>Rapport du jour</div><div class="bb s"><svg class="i"><use href="#plus"/></svg>Dépense</div></div>
+    <div class="mc">
+      <div class="hd">Aujourd'hui<span>3 sur 5 faits</span></div>
+      <div class="mrow"><div class="ico"><svg class="i"><use href="#users"/></svg></div><div><b>Pointage des ouvriers</b><small>14 présents · 2 absents</small></div><span class="ok-b">Fait</span></div>
+      <div class="mrow"><div class="ico"><svg class="i"><use href="#truck"/></svg></div><div><b>Livraison de ciment</b><small>120 sacs CPJ 42,5 · Sococim</small></div><span class="ok-b">Reçu</span></div>
+      <div class="mrow"><div class="ico"><svg class="i"><use href="#shield"/></svg></div><div><b>Contrôle sécurité</b><small>Harnais, garde-corps R+1</small></div><svg class="i go"><use href="#chev"/></svg></div>
+      <div class="mrow"><div class="ico"><svg class="i"><use href="#cal"/></svg></div><div><b>Coffrage poteaux R+1</b><small>Prévu jusqu'à jeudi · 40 %</small></div><svg class="i go"><use href="#chev"/></svg></div>
+    </div>
+    <div class="tbar">
+      <a><svg class="i"><use href="#home"/></svg>Accueil</a>
+      <a class="on"><svg class="i"><use href="#hat"/></svg>Chantier</a>
+      <a><svg class="i"><use href="#cal"/></svg>Planning</a>
+      <a><svg class="i"><use href="#wallet"/></svg>Finances</a>
+      <a><svg class="i"><use href="#dots"/></svg>Plus</a>
+    </div>
+  </div>
+  <div class="ph-f">
+    <div class="sb"><span>9:41</span><span>●●● 4G</span></div>
+    <div class="mh"><small>Accueil</small><h1>Bonjour Malick</h1></div>
+    <div class="mc">
+      <div class="mrow"><div><small>À encaisser</small><b style="font-size:22px;font-weight:600;margin-top:2px">18,4 M FCFA</b></div><span class="tg" style="margin-left:auto;font-size:12.5px;color:var(--warn);font-weight:500">6,2 M en retard</span></div>
+    </div>
+    <div class="mc">
+      <div class="hd">Chantiers<span>4 en cours</span></div>
+      <div class="mrow"><div style="flex:1"><b>Immeuble Sacré-Cœur</b><div class="prog" style="margin-top:6px"><span>62 %</span><div class="t" style="flex:1"><i style="width:62%"></i></div></div></div><svg class="i go"><use href="#chev"/></svg></div>
+      <div class="mrow"><div style="flex:1"><b>Villa Thiès Nord</b><div class="prog" style="margin-top:6px"><span>15 %</span><div class="t" style="flex:1"><i style="width:15%"></i></div></div><small style="color:var(--bad)">12 jours de retard</small></div><svg class="i go"><use href="#chev"/></svg></div>
+      <div class="mrow"><div style="flex:1"><b>Groupe scolaire</b><div class="prog" style="margin-top:6px"><span>48 %</span><div class="t" style="flex:1"><i style="width:48%"></i></div></div></div><svg class="i go"><use href="#chev"/></svg></div>
+    </div>
+    <div class="mc">
+      <div class="hd">Urgent<span>2</span></div>
+      <div class="mrow"><span class="ck"></span><div><b>Commander le fer HA12</b><small>Villa Thiès Nord</small></div></div>
+      <div class="mrow"><span class="ck"></span><div><b>Relancer la facture 2026-041</b><small>6,2 M FCFA · 38 jours</small></div></div>
+    </div>
+    <div class="tbar">
+      <a class="on"><svg class="i"><use href="#home"/></svg>Accueil</a>
+      <a><svg class="i"><use href="#hat"/></svg>Chantier</a>
+      <a><svg class="i"><use href="#cal"/></svg>Planning</a>
+      <a><svg class="i"><use href="#wallet"/></svg>Finances</a>
+      <a><svg class="i"><use href="#dots"/></svg>Plus</a>
+    </div>
+  </div>
+</div></div>
+
+<div class="notes">
+  <div><b>Neutre et chaleureux</b>Gris pierre, blanc et une seule couleur de marque, la latérite. Elle sert uniquement aux actions et aux repères importants.</div>
+  <div><b>La hiérarchie par la typographie</b>Police Inter. Les titres, chiffres et libellés se distinguent par la taille et la graisse, pas par des fonds colorés.</div>
+  <div><b>Simple à utiliser</b>7 pages au lieu de 14. Une action principale par écran. Les urgences sont en haut et les gros boutons sur téléphone.</div>
+</div>
+</body>
+</html>
