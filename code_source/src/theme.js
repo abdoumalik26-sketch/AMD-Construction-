@@ -392,6 +392,7 @@ var THEME = (function () {
     projets: ["Projets", I('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>')],
     metres: ["Métrés", I('<path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>')],
     prix: ["Prix", I('<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h2M12 11h0M16 11h0M8 15h2M12 15h0M16 15v2"/>')],
+    calcul: ["Calcul", I('<path d="M3 5h18v4H3z"/><path d="M6 9v12M18 9v12M4 21h4M16 21h4"/>')],
     planning: ["Planning", I('<rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2v4M16 2v4M7 13h5M10 17h6"/>')],
     opc: ["OPC", I('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/><path d="M12 3v3M21 12h-3"/>')],
     pilotage: ["Pilotage", I('<path d="M3 20h18"/><path d="M6 16v-4M10 16V8M14 16v-6M18 16V5"/><path d="m5 9 5-4 4 3 5-4"/>')],

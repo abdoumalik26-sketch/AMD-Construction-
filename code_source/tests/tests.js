@@ -49,6 +49,8 @@
     /* 5. toutes les pages et tous leurs onglets s'affichent sans erreur */
     var pages = Array.prototype.map.call(document.querySelectorAll("#menu button[data-p]"), function (b) { return b.dataset.p; });
     verif("menu : au moins 12 pages", pages.length >= 12, pages.length);
+    verif("menu : page « Calcul de structure »", pages.indexOf("calcul") >= 0);
+    try { X.go("calcul"); var fr = document.getElementById("calculFrame"); verif("calcul : cadre du module (calcul.html)", !!fr && /calcul\.html$/.test(fr.getAttribute("src"))); } catch (e) { R.ko.push("page calcul : " + e.message); }
     var largeur = window.innerWidth, chaine = Promise.resolve();
     pages.forEach(function (pg) {
       chaine = chaine.then(function () {

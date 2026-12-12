@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TABAX — maquette « Descente de charges » (Eurocodes)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#121826;--ink2:#344054;--mute:#667085;--line:#e6e9f0;--line2:#d5dae3;--soft:#f7f8fb;
+--acc:#2457e6;--acc2:#1b46c2;--accl:#e8eefe;--or:#ff7a1a;--orl:#fff1e6;--vi:#7c5cff;--vil:#f0ecff;--ok:#12a46b;--okl:#e4f7ee;--warn:#c76a00;--bad:#e5383b;--badl:#fdeaea;--side:#0f1524}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 Manrope,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+header{background:var(--side);color:#fff;padding:18px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header .t{font-weight:800;font-size:18px}header .s{color:#a9b4cc;font-size:13px}
+header .tag{margin-left:auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:5px 12px;border-radius:999px;font-size:12.5px;color:#dbe3f5}
+main{max-width:1400px;margin:0 auto;padding:22px 28px 60px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+main>*{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+h1{font-size:24px;margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:15.5px;margin:0 0 12px;font-weight:700;display:flex;align-items:center;gap:8px}
+h2 .n{background:var(--accl);color:var(--acc);border-radius:8px;padding:1px 8px;font-size:12.5px}
+p.hint{color:var(--mute);margin:4px 0 12px;font-size:13px}
+.intro{grid-column:1/-1}
+table{border-collapse:collapse;width:100%}
+th{font-size:12px;font-weight:600;color:var(--mute);text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.r,th.r{text-align:right}
+input,select{font:inherit;font-size:13.5px;border:1px solid var(--line2);border-radius:8px;padding:5px 7px;background:#fff;color:var(--ink);width:100%;min-width:0}
+input[type=number]{text-align:right}
+input:focus,select:focus{outline:2px solid var(--accl);border-color:var(--acc)}
+input[type=checkbox]{width:auto}
+.w60{width:62px}.w80{width:70px}.niv select{min-width:100px}.niv td{padding:5px 4px}.niv th{padding:6px 4px}
+.btn{font:inherit;font-weight:600;font-size:13px;border:1px solid var(--line2);background:#fff;border-radius:9px;padding:6px 12px;cursor:pointer;color:var(--ink2)}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}.btn.p:hover{background:var(--acc2);color:#fff}
+.x{border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer;padding:0 4px}.x:hover{color:var(--bad)}
+.niv{border-left:4px solid var(--acc)}
+.niv.terrasse{border-left-color:var(--or)}.niv.longrine{border-left-color:var(--vi)}
+.niv-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.niv-h input.nom{font-weight:700;font-size:15px;border-color:transparent;max-width:260px;padding-left:0}
+.niv-h input.nom:hover{border-color:var(--line2)}
+.niv-h .tot{margin-left:auto;font-size:13px;color:var(--mute)}.niv-h .tot b{color:var(--ink)}
+.scroll{overflow-x:auto}
+.cal{font-size:12px;color:var(--mute);white-space:nowrap}
+.res{position:sticky;top:16px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.big>div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.big .lbl{font-size:12px;color:var(--mute)}.big .v{font-size:22px;font-weight:800}.big .u{font-size:12px;color:var(--mute);font-weight:600}
+.big .elu{background:var(--accl)}.big .elu .v{color:var(--acc2)}
+.pile{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px}
+.pile .l{display:grid;grid-template-columns:110px 1fr 70px;gap:8px;align-items:center;font-size:12.5px}
+.pile .bar{height:14px;border-radius:5px;background:var(--line);overflow:hidden;display:flex}
+.pile .bar i{display:block;height:100%}.pile .g{background:var(--acc)}.pile .q{background:var(--or)}
+.leg{font-size:12px;color:var(--mute);display:flex;gap:14px;margin-top:4px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ok{background:var(--okl);color:#0b7a4f;border-radius:10px;padding:8px 12px;font-size:13px;margin:6px 0}
+.ko{background:var(--badl);color:#b3261e;border-radius:10px;padding:8px 12px;font-size:13px;margin:6px 0}
+.note{background:var(--orl);border-radius:10px;padding:10px 12px;font-size:12.5px;color:#7a3d00}
+.ref{font-size:12px;color:var(--mute)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}.form label{font-size:12.5px;color:var(--ink2)}
+.sem{display:flex;gap:16px;align-items:center;margin-top:10px}
+.sem svg{flex:none}
+.f4{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.kv>div{background:var(--soft);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column}
+.kv .lbl{font-size:12px;color:var(--mute)}.kv b{font-size:16px}
+.potf{display:flex;gap:18px;align-items:center;margin-bottom:8px}.potf svg{flex:none}.arm{font-size:14.5px}
+@media(max-width:700px){.f4,.kv{grid-template-columns:1fr 1fr}.potf{flex-direction:column;align-items:flex-start}}
+details summary{cursor:pointer;font-weight:600;font-size:13.5px;color:var(--ink2)}
+@media(max-width:1100px){main{grid-template-columns:1fr;padding:14px}.res{position:static}header{padding:14px}}
+</style>
+</head>
+<body>
+<header><span class="t">TABAX</span><span class="s">Calcul de structure · Descente de charges</span><span class="tag">Maquette · rien n'est relié au logiciel</span></header>
+<main>
+  <div class="intro">
+    <h1>Descente de charges sur un poteau</h1>
+    <p class="hint">Méthode de ton cours (Béton armé BTS 2, chap. III) : dalle → poutres → poteau, niveau par niveau, de la terrasse aux longrines.
+      Coefficients et charges selon les Eurocodes (EN 1990, EN 1991-1-1 + Annexe nationale française). Unités : kN, m. Préchargé : poteau P1 de l'exercice R+2 du cours (p. 52-59).</p>
+  </div>
+
+  <section>
+    <div class="card">
+      <h2><span class="n">1</span> Planchers (charges surfaciques)</h2>
+      <p class="hint">g = dalle + enduit + revêtement + forme de pente + étanchéité. q selon EN 1991-1-1, tableau 6.2 et Annexe nationale.</p>
+      <div class="scroll"><table id="tPl"></table></div>
+      <button class="btn" id="addPl" style="margin-top:8px">+ Plancher</button>
+    </div>
+    <div class="card">
+      <h2><span class="n">2</span> Murs et acrotères (charges linéaires)</h2>
+      <p class="hint">Mur : (γ brique × épaisseur + γ enduit × 2 × 1,5 cm) × hauteur. Acrotère : 2,64 kN/m par mètre de hauteur.</p>
+      <div class="scroll"><table id="tMu"></table></div>
+      <button class="btn" id="addMu" style="margin-top:8px">+ Mur</button>
+    </div>
+    <div id="niveaux"></div>
+    <button class="btn" id="addNiv">+ Niveau</button>
+    <div class="card" style="margin-top:16px">
+      <h2><span class="n">3</span> Poteau : section et armatures (EN 1992-1-1)</h2>
+      <p class="hint">Poteau rectangulaire en compression centrée sous NEd (résultat ELU ci-contre). Démarche de Roux, <i>Pratique de l'Eurocode 2</i>, chap. 6 : longueur de flambement, élancement, armatures longitudinales et transversales.</p>
+      <div class="form f4">
+        <label>Côté a (m)<input type="number" step="0.05" id="pa"></label>
+        <label>Côté b (m)<input type="number" step="0.05" id="pb"></label>
+        <label>Longueur libre l (m)<input type="number" step="0.05" id="pl"></label>
+        <label>Liaisons aux extrémités<select id="plia"><option value="enc">Encastré dans les poutres (k = 0,1)</option><option value="art">Articulé (l0 = l)</option></select></label>
+        <label>Béton<select id="pfck"><option value="20">C20/25</option><option value="25">C25/30</option><option value="30">C30/37</option><option value="35">C35/45</option></select></label>
+        <label>Acier<select id="pfyk"><option value="400">FeE400 (fyk 400)</option><option value="500">B500 (fyk 500)</option></select></label>
+        <label>Enrobage (cm)<input type="number" step="0.5" id="pc"></label>
+      </div>
+      <div id="potRes"></div>
+    </div>
+    <div class="card">
+      <h2><span class="n">4</span> Semelle isolée : dimensions, sol et armatures</h2>
+      <p class="hint">Démarche de ton cours (p. 4-12) : coffrage avec 1,05·Nser, hauteur de semelle rigide, armatures par les bielles. Adaptée aux Eurocodes : Nu = NEd (EN 1990), σs = fyd (EN 1992-1-1), enrobage EN 1992-1-1 § 4.4.1.3, portance vérifiée avec le poids réel de la semelle et des terres, à l'ELS et à l'ELU (EN 1997-1).</p>
+      <div class="form f4">
+        <label>Méthode<select id="smet"><option value="homo">Homothétique (bielles)</option><option value="deb">Débords constants</option></select></label>
+        <label>σ sol ELS (MPa)<input type="number" step="0.01" id="sig"></label>
+        <label>σ sol ELU (MPa, 0 = non donnée)<input type="number" step="0.01" id="sigu"></label>
+        <label>Majoration du cours<input type="number" step="0.01" id="maj"></label>
+        <label>Hauteur de terres sur la semelle (m)<input type="number" step="0.05" id="ht"></label>
+        <label>γ terres (kN/m³)<input type="number" step="1" id="gt"></label>
+        <label>Enrobage semelle (cm)<input type="number" step="0.5" id="cs"></label>
+      </div>
+      <div id="semRes"></div>
+      <p class="ref">σ sol : contraintes données par le rapport géotechnique (au Sénégal, fondation superficielle si σ ≥ 0,15 MPa d'après ton cours). Enrobage 4 cm sur béton de propreté ; 7,5 cm si le béton est coulé directement contre le sol. Poinçonnement non vérifié ici (semelle rigide).</p>
+    </div>
+  </section>
+
+  <aside class="res">
+    <div class="card">
+      <h2>Résultats au pied du poteau</h2>
+      <div class="big">
+        <div><div class="lbl">Charges permanentes ΣG</div><div class="v" id="rG">–</div><div class="u" id="rGt"></div></div>
+        <div><div class="lbl">Charges d'exploitation ΣQ</div><div class="v" id="rQ">–</div><div class="u" id="rQt"></div></div>
+        <div><div class="lbl">ELS caractéristique · G + Q</div><div class="v" id="rS">–</div><div class="u">EN 1990 (6.14b)</div></div>
+        <div class="elu"><div class="lbl">ELU · 1,35 G + 1,5 Q</div><div class="v" id="rU">–</div><div class="u">EN 1990 (6.10) + A1</div></div>
+      </div>
+      <div class="scroll"><table id="tRes"></table></div>
+      <div class="pile" id="pile"></div>
+      <div class="leg"><span><i style="background:var(--acc)"></i>G</span><span><i style="background:var(--or)"></i>Q</span></div>
+      <div id="ctrl"></div>
+    </div>
+    <div class="card">
+      <h2>Options</h2>
+      <label style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="checkbox" id="optDeg"> Dégression des charges d'exploitation (EN 1991-1-1, 6.3.1.2 (11) : αn)</label>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="optPot"> Poids propre du poteau</label>
+      <div class="form" style="margin-top:8px">
+        <label>Hauteur d'étage (m)<input type="number" step="0.05" id="ph"></label>
+        <label>γ béton armé (kN/m³)<input type="number" step="0.5" id="gba"></label>
+      </div>
+      <p class="ref" style="margin-top:8px">Le cours ne compte pas le poids du poteau : décoche pour retrouver ses résultats. Section du poteau : voir la partie 3.</p>
+    </div>
+    <div class="note"><b>Aide au prédimensionnement.</b> Résultats à faire vérifier et valider par un ingénieur ou un bureau d'études avant exécution. Vent et séisme non pris en compte ici.</div>
+  </aside>
+</main>
+<script>
+(function () {
+  "use strict";
+  /* ---------- données : exercice R+2 du cours, poteau P1 (unités kN, m) ---------- */
+  var DALLES = { "12+4": 2.65, "16+4": 2.85, "20+4": 3.20, "Dalle pleine 15 cm": 3.75, "Dalle pleine 20 cm": 5.00 };
+  var CATQ = [ // EN 1991-1-1 tab. 6.2 + AN France ; ψ0 selon EN 1990 tab. A1.1
+    ["H", "Toiture inaccessible (H)", 1.0, 0], ["A", "Habitation (A)", 1.5, 0.7], ["Aesc", "Escalier d'habitation (A)", 2.5, 0.7],
+    ["Abal", "Balcon (A)", 3.5, 0.7], ["B", "Bureaux (B)", 2.5, 0.7], ["C1", "Salles avec tables, écoles (C1)", 2.5, 0.7], ["D1", "Commerces (D1)", 5.0, 0.7]
+  ];
+  var S = {
+    pl: [
+      { id: "T16", nom: "Terrasse 16+4", dalle: "16+4", end: 0.36, rev: 0, fp: 7, eta: 0.11, cat: "H" },
+      { id: "T12", nom: "Terrasse 12+4", dalle: "12+4", end: 0.36, rev: 0, fp: 7, eta: 0.11, cat: "H" },
+      { id: "E16", nom: "Étage 16+4", dalle: "16+4", end: 0.36, rev: 1.00, fp: 0, eta: 0, cat: "A" },
+      { id: "E12", nom: "Étage 12+4", dalle: "12+4", end: 0.36, rev: 1.00, fp: 0, eta: 0, cat: "A" }
+    ],
+    mu: [
+      { id: "M15", nom: "Mur agglos 15 cm, h 3,00 m", type: "mur", e: 0.15, h: 3.00 },
+      { id: "AC", nom: "Acrotère h 0,40 m", type: "acro", e: 0, h: 0.40 }
+    ],
+    niv: [
+      { nom: "Terrasse", type: "terrasse", pt: [
+        { nom: "C1", b: .15, h: .45, L: 2.25, p1: "T16", l1: 1.90, p2: "", l2: 0, mu: "AC" },
+        { nom: "C8", b: .15, h: .35, L: 1.90, p1: "T16", l1: 0.30, p2: "", l2: 0, mu: "AC" } ] },
+      { nom: "Plancher haut 1er étage", type: "etage", pt: [
+        { nom: "A1", b: .15, h: .45, L: 2.25, p1: "E16", l1: 1.90, p2: "", l2: 0, mu: "M15" },
+        { nom: "A8", b: .15, h: .35, L: 1.90, p1: "E16", l1: 0.30, p2: "", l2: 0, mu: "M15" } ] },
+      { nom: "Plancher haut RDC", type: "etage", pt: [
+        { nom: "A1", b: .15, h: .45, L: 2.25, p1: "E16", l1: 1.90, p2: "", l2: 0, mu: "M15" },
+        { nom: "A8", b: .15, h: .35, L: 1.90, p1: "E16", l1: 0.30, p2: "", l2: 0, mu: "M15" } ] },
+      { nom: "Longrines", type: "longrine", pt: [
+        { nom: "L1", b: .15, h: .45, L: 2.25, p1: "", l1: 0, p2: "", l2: 0, mu: "M15" },
+        { nom: "L8", b: .15, h: .35, L: 1.90, p1: "", l1: 0, p2: "", l2: 0, mu: "M15" } ] }
+    ],
+    opt: { deg: false, pot: false, a: 0.15, b: 0.30, hp: 3.20, gba: 25, sig: 0.18, maj: 1.05, l: 2.80, lia: "enc", fck: 25, fyk: 500, cnom: 3, smet: "homo", sigu: 0, ht: 0.60, gt: 18, cs: 4 }
+  };
+  var CHAMPS = [["pa", "a"], ["pb", "b"], ["ph", "hp"], ["gba", "gba"], ["sig", "sig"], ["maj", "maj"], ["pl", "l"], ["plia", "lia"], ["pfck", "fck"], ["pfyk", "fyk"], ["pc", "cnom"], ["smet", "smet"], ["sigu", "sigu"], ["ht", "ht"], ["gt", "gt"], ["cs", "cs"]];
+  var GAMMA_FP = 22, GAMMA_BRIQUE = 14, GAMMA_ENDUIT = 18;
+
+  /* ---------- calculs ---------- */
+  function cat(k) { for (var i = 0; i < CATQ.length; i++) if (CATQ[i][0] === k) return CATQ[i]; return CATQ[0]; }
+  function plancher(id) { for (var i = 0; i < S.pl.length; i++) if (S.pl[i].id === id) return S.pl[i]; return null; }
+  function mur(id) { for (var i = 0; i < S.mu.length; i++) if (S.mu[i].id === id) return S.mu[i]; return null; }
+  function gPl(p) { return (DALLES[p.dalle] || 0) + (+p.end || 0) + (+p.rev || 0) + GAMMA_FP * (+p.fp || 0) / 100 + (+p.eta || 0); }
+  function qPl(p) { return cat(p.cat)[2]; }
+  function gMu(m) { return m.type === "acro" ? 2.64 * m.h : (GAMMA_BRIQUE * m.e + GAMMA_ENDUIT * 0.03) * m.h; }
+  function poutre(p) {
+    var pp = S.opt.gba * p.b * p.h, g = pp, q = 0, cats = {}, det = ["pp " + f2(pp)];
+    [[p.p1, p.l1], [p.p2, p.l2]].forEach(function (c) {
+      var P = plancher(c[0]); if (!P || !(+c[1])) return;
+      g += gPl(P) * c[1]; q += qPl(P) * c[1];
+      cats[P.cat] = (cats[P.cat] || 0) + qPl(P) * c[1] * p.L;
+      det.push(f2(gPl(P)) + "×" + f2(c[1]));
+    });
+    var M = mur(p.mu); if (M) { g += gMu(M); det.push("mur " + f2(gMu(M))); }
+    return { g: g, q: q, G: g * p.L, Q: q * p.L, cats: cats, det: det.join(" + ") };
+  }
+  function calcul() {
+    var o = S.opt, lignes = [], cumG = 0, nAQ = {}, cumQ = 0;
+    var ppPot = o.pot ? o.gba * o.a * o.b * o.hp : 0;
+    S.niv.forEach(function (n, i) {
+      var G = 0, Q = 0, parCat = {};
+      n.pt.forEach(function (p) { var r = poutre(p); G += r.G; Q += r.Q; for (var k in r.cats) parCat[k] = (parCat[k] || 0) + r.cats[k]; });
+      if (n.type !== "terrasse" && i > 0) G += ppPot;   // poteau sous le niveau supérieur
+      cumG += G;
+      // charges d'exploitation cumulées, avec dégression éventuelle (catégories A à D, n étages > 2)
+      for (var k in parCat) { nAQ[k] = nAQ[k] || { n: 0, q: 0 }; nAQ[k].q += parCat[k]; if (k !== "H") nAQ[k].n++; }
+      cumQ = 0; var alpha = 1;
+      for (var c in nAQ) {
+        var a = 1, nn = nAQ[c].n;
+        if (o.deg && c !== "H" && nn > 2) a = (2 + (nn - 2) * cat(c)[3]) / nn;
+        if (c !== "H") alpha = Math.min(alpha, a);
+        cumQ += a * nAQ[c].q;
+      }
+      lignes.push({ nom: n.nom, G: G, Q: Q, cumG: cumG, cumQ: cumQ, alpha: alpha });
+    });
+    var d = lignes[lignes.length - 1] || { cumG: 0, cumQ: 0 };
+    return { lignes: lignes, G: d.cumG, Q: d.cumQ, ser: d.cumG + d.cumQ, elu: 1.35 * d.cumG + 1.5 * d.cumQ };
+  }
+  /* poteau rectangulaire en compression centrée, EN 1992-1-1 (unités : MN, m, MPa ; aciers en cm²) */
+  var HA = [8, 10, 12, 14, 16, 20, 25, 32];
+  function aire(n, phi) { return n * Math.PI * phi * phi / 400; }
+  function choixBarres(As) { // 4 barres d'angle d'abord (Roux), puis 6 et 8 si le diamètre dépasse 25 mm
+    var ns = [4, 6, 8];
+    for (var i = 0; i < ns.length; i++) for (var j = 0; j < HA.length; j++)
+      if (HA[j] <= 25 && aire(ns[i], HA[j]) >= As - 1e-9) return { n: ns[i], phi: HA[j], A: aire(ns[i], HA[j]) };
+    return { n: 8, phi: 32, A: aire(8, 32) };
+  }
+  function poteau(NEdkN) {
+    var o = S.opt, a = Math.min(o.a, o.b), b = Math.max(o.a, o.b), Ac = a * b, N = NEdkN / 1000;
+    var fcd = o.fck / 1.5, fyd = o.fyk / 1.15, sigs = Math.min(fyd, 200000 * 0.002);   // αcc = 1 ; σs = Es·εc2 si fyd/Es > εc2
+    var k = 0.1, l0 = o.lia === "art" ? o.l : 0.5 * o.l * (1 + k / (0.45 + k));       // EC2 (5.15) avec k1 = k2 = 0,1
+    var lam = l0 * Math.sqrt(12) / a, n = N / (Ac * fcd);
+    var r = { a: a, b: b, Ac: Ac, N: N, fcd: fcd, fyd: fyd, sigs: sigs, l0: l0, lam: lam, n: n };
+    r.AcMin = N / (fcd + sigs / 100);                                                   // Roux [6.18], ρ = 1 %
+    r.AsMin = Math.max(0.10 * N / fyd, 0.002 * Ac) * 1e4;                               // EC2 9.5.2 (2)
+    r.AsMax = 0.04 * Ac * 1e4;                                                          // EC2 9.5.2 (3)
+    // 1) compression centrée, sans effets du second ordre (Roux)
+    r.AsCalc = Math.max(0, (N - Ac * fcd) / sigs * 1e4);
+    var ch = choixBarres(Math.max(r.AsCalc, r.AsMin));
+    var w = ch.A * 1e-4 * fyd / (Ac * fcd);
+    r.lamlim = 20 * 0.7 * Math.sqrt(1 + 2 * w) * 0.7 / Math.sqrt(n);                    // EC2 (5.13N), A = C = 0,7
+    r.methode = "roux"; r.NRd = Ac * fcd + ch.A * 1e-4 * sigs;
+    if (lam > r.lamlim) {
+      // 2) méthode simplifiée des Recommandations professionnelles (application française de l'EC2)
+      r.methode = "rp";
+      if (lam > 120) { r.trop = true; r.ch = ch; return r; }
+      r.alpha = lam <= 60 ? 0.86 / (1 + Math.pow(lam / 62, 2)) : Math.pow(32 / lam, 1.3);
+      r.ks = (o.fyk > 500 && lam > 40) ? 1.6 - 0.6 * o.fyk / 500 : 1;
+      r.dp = o.cnom / 100 + 0.006 + 0.006; r.delta = r.dp / a;
+      var kh = function (As) { return a < 0.5 ? (0.75 + 0.5 * a) * (1 - 6 * (As * 1e-4 / Ac) * r.delta) : 1; };
+      var As = 0;
+      for (var i = 0; i < 50; i++) { var x = Math.max(0, (N / (kh(As) * r.ks * r.alpha) - Ac * fcd) / fyd * 1e4); if (Math.abs(x - As) < 1e-6) { As = x; break; } As = x; }
+      r.AsCalc = As; ch = choixBarres(Math.max(As, r.AsMin));
+      r.kh = kh(ch.A); r.NRd = r.kh * r.ks * r.alpha * (Ac * fcd + ch.A * 1e-4 * fyd);
+    }
+    r.ch = ch; r.As = Math.max(r.AsCalc, r.AsMin);
+    r.ok = r.NRd >= N - 1e-9 && ch.A <= r.AsMax + 1e-9;
+    // armatures transversales : EC2 9.5.3 + AN France
+    var phit = Math.max(6, ch.phi / 4); r.phit = [6, 8, 10, 12].filter(function (d) { return d >= phit - 1e-9; })[0];
+    r.st = Math.floor(Math.min(20 * ch.phi / 1000, a, 0.40) * 100 + 1e-9) / 100;
+    r.st6 = Math.floor(0.6 * r.st * 100 + 1e-9) / 100;
+    return r;
+  }
+  /* semelle isolée : méthode du cours BTS (p. 4-12), adaptée aux Eurocodes. Unités : MN, m, MPa ; A côté du petit côté a du poteau */
+  function sup5(x) { return Math.ceil(x * 20 - 1e-9) / 20; }
+  function hauteur(A, B, a, b) { return sup5(Math.max((A - a) / 4, (B - b) / 4) + 0.05); }   // semelle rigide
+  function nappe(As, Lrep, c) {   // barres réparties sur Lrep (m) : 8 cm ≤ e ≤ 25 cm (cours p. 9), φ ≥ 8 mm (EC2 9.8.2.1)
+    var Lc = Lrep * 100 - 2 * c;
+    for (var j = 0; j < HA.length; j++) {
+      var phi = HA[j], u = aire(1, phi), L = Lc - phi / 10;
+      var n = Math.max(2, Math.ceil(As / u - 1e-9), Math.ceil(L / 25 - 1e-9) + 1), e = L / (n - 1);
+      if (e >= 8 - 1e-9) return { n: n, phi: phi, A: n * u, e: e };
+    }
+    return null;
+  }
+  function semelle(NserkN, NukN) {
+    var o = S.opt, a = Math.min(o.a, o.b), b = Math.max(o.a, o.b), N = NserkN / 1000, Nu = NukN / 1000, k = o.maj * N / o.sig, A, B;
+    if (o.smet === "deb") {   // débords constants : B² + (a − b)·B − 1,05·Nser/σ = 0 ; A = B − b + a
+      B = sup5((-(a - b) + Math.sqrt((a - b) * (a - b) + 4 * k)) / 2); A = sup5(B - b + a);
+    } else { B = sup5(Math.sqrt(k * b / a)); A = sup5(Math.sqrt(k * a / b)); }
+    var r = { a: a, b: b, aire: k, A0: A, B0: B, h0: hauteur(A, B, a, b), N: N, Nu: Nu, agr: false };
+    // portance avec le poids réel : G0 = γb·A·B·h + γterres·(A·B − a·b)·hterres (cours p. 4-5)
+    var G0 = function (A, B, h) { return (o.gba * A * B * h + o.gt * (A * B - a * b) * o.ht) / 1000; };
+    for (var i = 0; i < 200; i++) {
+      var h = hauteur(A, B, a, b), g0 = G0(A, B, h), sEls = (N + g0) / (A * B), sElu = (Nu + 1.35 * g0) / (A * B);
+      if (sEls <= o.sig + 1e-9 && (!(o.sigu > 0) || sElu <= o.sigu + 1e-9)) break;
+      r.agr = true; B = sup5(B + 0.05); A = o.smet === "deb" ? sup5(B - b + a) : sup5(B * a / b);
+    }
+    r.A = A; r.B = B; r.h = h; r.G0 = g0; r.sEls = sEls; r.sElu = sElu;
+    // armatures par les bielles : As = Nu·(A − a) / (8·d·σs), d = hauteur utile de la semelle rigide (cours p. 8)
+    r.d = Math.max((B - b) / 4, (A - a) / 4); r.fyd = o.fyk / 1.15;
+    r.AsA = Nu * (A - a) / (8 * r.d * r.fyd) * 1e4; r.AsB = Nu * (B - b) / (8 * r.d * r.fyd) * 1e4;
+    r.nA = nappe(r.AsA, B, o.cs);   // barres parallèles à A, réparties sur B
+    r.nB = nappe(r.AsB, A, o.cs);   // barres parallèles à B, réparties sur A
+    return r;
+  }
+
+  /* ---------- affichage ---------- */
+  function f2(x) { return (Math.round(x * 100) / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function f1(x) { return (Math.round(x * 10) / 10).toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function opts(list, val, vide) { return (vide ? '<option value="">—</option>' : "") + list.map(function (x) { return '<option value="' + esc(x[0]) + '"' + (x[0] === val ? " selected" : "") + ">" + esc(x[1]) + "</option>"; }).join(""); }
+  function num(path, v, step, cls) { return '<input type="number" step="' + (step || 0.01) + '" data-k="' + path + '" value="' + v + '"' + (cls ? ' class="' + cls + '"' : "") + ">"; }
+
+  function rendrePl() {
+    document.getElementById("tPl").innerHTML = "<tr><th>Nom</th><th>Dalle</th><th class=r>Enduit</th><th class=r>Revêt.</th><th class=r>Pente (cm)</th><th class=r>Étanch.</th><th>Catégorie</th><th class=r>g</th><th class=r>q</th><th></th></tr>" +
+      S.pl.map(function (p, i) {
+        return "<tr><td><input data-k='pl." + i + ".nom' value='" + esc(p.nom) + "'></td><td><select data-k='pl." + i + ".dalle'>" + opts(Object.keys(DALLES).map(function (k) { return [k, k]; }), p.dalle) + "</select></td>" +
+          "<td>" + num("pl." + i + ".end", p.end, 0.01, "w60") + "</td><td>" + num("pl." + i + ".rev", p.rev, 0.05, "w60") + "</td><td>" + num("pl." + i + ".fp", p.fp, 1, "w60") + "</td><td>" + num("pl." + i + ".eta", p.eta, 0.01, "w60") + "</td>" +
+          "<td><select data-k='pl." + i + ".cat'>" + opts(CATQ.map(function (c) { return [c[0], c[1] + " · " + f1(c[2])]; }), p.cat) + "</select></td>" +
+          "<td class='r' data-o='gpl" + i + "'></td><td class='r' data-o='qpl" + i + "'></td><td><button class='x' data-del='pl." + i + "' title='Supprimer'>×</button></td></tr>";
+      }).join("");
+  }
+  function rendreMu() {
+    document.getElementById("tMu").innerHTML = "<tr><th>Nom</th><th>Type</th><th class=r>Épaisseur (m)</th><th class=r>Hauteur (m)</th><th class=r>kN/m</th><th></th></tr>" +
+      S.mu.map(function (m, i) {
+        return "<tr><td><input data-k='mu." + i + ".nom' value='" + esc(m.nom) + "'></td><td><select data-k='mu." + i + ".type'>" + opts([["mur", "Mur en agglos"], ["acro", "Acrotère"]], m.type) + "</select></td>" +
+          "<td>" + num("mu." + i + ".e", m.e, 0.05, "w80") + "</td><td>" + num("mu." + i + ".h", m.h, 0.05, "w80") + "</td><td class='r' data-o='gmu" + i + "'></td><td><button class='x' data-del='mu." + i + "'>×</button></td></tr>";
+      }).join("");
+  }
+  function rendreNiv() {
+    var pls = S.pl.map(function (p) { return [p.id, p.nom]; }), mus = S.mu.map(function (m) { return [m.id, m.nom]; });
+    document.getElementById("niveaux").innerHTML = S.niv.map(function (n, i) {
+      return '<div class="card niv ' + n.type + '"><div class="niv-h"><input class="nom" data-k="niv.' + i + '.nom" value="' + esc(n.nom) + '">' +
+        '<select data-k="niv.' + i + '.type" style="width:auto">' + opts([["terrasse", "Terrasse"], ["etage", "Plancher"], ["longrine", "Longrines"]], n.type) + "</select>" +
+        '<span class="tot" data-o="tn' + i + '"></span><button class="x" data-del="niv.' + i + '" title="Supprimer le niveau">×</button></div>' +
+        '<div class="scroll"><table><tr><th>Poutre</th><th class=r>b</th><th class=r>h</th><th class=r>Long.</th><th>Plancher côté 1</th><th class=r>Larg.</th><th>Plancher côté 2</th><th class=r>Larg.</th><th>Mur</th><th class=r>Charges</th><th></th></tr>' +
+        n.pt.map(function (p, j) {
+          var k = "niv." + i + ".pt." + j + ".";
+          return "<tr><td><input data-k='" + k + "nom' value='" + esc(p.nom) + "' class='w60'></td><td>" + num(k + "b", p.b, 0.05, "w60") + "</td><td>" + num(k + "h", p.h, 0.05, "w60") + "</td><td>" + num(k + "L", p.L, 0.05, "w80") + "</td>" +
+            "<td><select data-k='" + k + "p1'>" + opts(pls, p.p1, true) + "</select></td><td>" + num(k + "l1", p.l1, 0.05, "w60") + "</td>" +
+            "<td><select data-k='" + k + "p2'>" + opts(pls, p.p2, true) + "</select></td><td>" + num(k + "l2", p.l2, 0.05, "w60") + "</td>" +
+            "<td><select data-k='" + k + "mu'>" + opts(mus, p.mu, true) + "</select></td><td class='r cal' data-o='pon" + i + "_" + j + "'></td><td><button class='x' data-del='" + k.slice(0, -1) + "'>×</button></td></tr>";
+        }).join("") + "</table></div>" +
+        '<button class="btn" data-addpt="' + i + '" style="margin-top:8px">+ Poutre</button>' +
+        '<p class="ref" style="margin:8px 0 0">Largeur reprise : poutre porteuse = moitié de la portée de la dalle (lx/2) ; poutre non porteuse = 0,30 m forfaitaire (méthode du cours). Long. = longueur de poutre reprise par le poteau (moitié de la portée). b, h, Long., Larg. en mètres.</p></div>';
+    }).join("");
+  }
+  function rendreOpt() {
+    var o = S.opt;
+    document.getElementById("optDeg").checked = o.deg; document.getElementById("optPot").checked = o.pot;
+    CHAMPS.forEach(function (x) { document.getElementById(x[0]).value = o[x[1]]; });
+  }
+  function out(k, html) { var e = document.querySelector('[data-o="' + k + '"]'); if (e) e.innerHTML = html; }
+  function maj() {
+    S.pl.forEach(function (p, i) { out("gpl" + i, "<b>" + f2(gPl(p)) + "</b>"); out("qpl" + i, f2(qPl(p))); });
+    S.mu.forEach(function (m, i) { out("gmu" + i, "<b>" + f2(gMu(m)) + "</b>"); });
+    S.niv.forEach(function (n, i) { n.pt.forEach(function (p, j) { var r = poutre(p); out("pon" + i + "_" + j, "g " + f2(r.g) + " · q " + f2(r.q) + " kN/m<br>G <b>" + f2(r.G) + "</b> · Q <b>" + f2(r.Q) + "</b> kN"); }); });
+    var R = calcul();
+    R.lignes.forEach(function (l, i) { out("tn" + i, "G = <b>" + f2(l.G) + "</b> kN · Q = <b>" + f2(l.Q) + "</b> kN"); });
+    document.getElementById("rG").textContent = f2(R.G) + " kN"; document.getElementById("rGt").textContent = "soit " + f2(R.G / 10) + " t";
+    document.getElementById("rQ").textContent = f2(R.Q) + " kN"; document.getElementById("rQt").textContent = "soit " + f2(R.Q / 10) + " t";
+    document.getElementById("rS").textContent = f2(R.ser) + " kN"; document.getElementById("rU").textContent = f2(R.elu) + " kN";
+    document.getElementById("tRes").innerHTML = "<tr><th>Niveau</th><th class=r>G</th><th class=r>Q</th><th class=r>ΣG</th><th class=r>ΣQ</th><th class=r>NEd</th></tr>" +
+      R.lignes.map(function (l) { return "<tr><td>" + esc(l.nom) + (l.alpha < 1 ? " <span class='ref'>αn " + f2(l.alpha) + "</span>" : "") + "</td><td class=r>" + f1(l.G) + "</td><td class=r>" + f1(l.Q) + "</td><td class=r>" + f1(l.cumG) + "</td><td class=r>" + f1(l.cumQ) + "</td><td class=r><b>" + f1(1.35 * l.cumG + 1.5 * l.cumQ) + "</b></td></tr>"; }).join("");
+    var mx = Math.max.apply(null, R.lignes.map(function (l) { return l.cumG + l.cumQ; }).concat([1]));
+    document.getElementById("pile").innerHTML = R.lignes.map(function (l) {
+      return '<div class="l"><span>' + esc(l.nom) + '</span><span class="bar"><i class="g" style="width:' + (100 * l.cumG / mx) + '%"></i><i class="q" style="width:' + (100 * l.cumQ / mx) + '%"></i></span><span class="r" style="text-align:right">' + f1(l.cumG + l.cumQ) + " kN</span></div>";
+    }).join("");
+    afficherSemelle(semelle(R.ser, R.elu));
+    afficherPoteau(poteau(R.elu));
+    controle();
+  }
+  function dessinSemelle(s) {   // vue en plan : B horizontal, A vertical, barres des deux nappes
+    var W = 210, H = 130, sc = Math.min((W - 30) / s.B, (H - 30) / s.A), w = s.B * sc, hh = s.A * sc, x0 = (W - w) / 2, y0 = 8, c = S.opt.cs / 100 * sc, t = "";
+    if (s.nA) for (var i = 0; i < s.nA.n; i++) { var x = x0 + c + (w - 2 * c) * i / (s.nA.n - 1); t += '<line x1="' + x + '" y1="' + (y0 + c) + '" x2="' + x + '" y2="' + (y0 + hh - c) + '" stroke="#2457e6" stroke-width="1.2"/>'; }
+    if (s.nB) for (var j = 0; j < s.nB.n; j++) { var y = y0 + c + (hh - 2 * c) * j / (s.nB.n - 1); t += '<line x1="' + (x0 + c) + '" y1="' + y + '" x2="' + (x0 + w - c) + '" y2="' + y + '" stroke="#e5383b" stroke-width="1.2"/>'; }
+    return '<svg width="' + W + '" height="' + (H + 6) + '" viewBox="0 0 ' + W + " " + (H + 6) + '"><rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + hh + '" fill="#f7f8fb" stroke="#344054"/>' + t +
+      '<rect x="' + (W / 2 - s.b * sc / 2) + '" y="' + (y0 + hh / 2 - s.a * sc / 2) + '" width="' + s.b * sc + '" height="' + s.a * sc + '" fill="#344054" opacity=".85"/>' +
+      '<text x="' + (W / 2) + '" y="' + (y0 + hh + 14) + '" font-size="10" text-anchor="middle" fill="#667085">B = ' + f2(s.B) + ' m · A = ' + f2(s.A) + " m</text></svg>";
+  }
+  function afficherSemelle(s) {
+    var el = document.getElementById("semRes"), o = S.opt, kv = function (l, v, x) { return "<div><span class='lbl'>" + l + "</span><b>" + v + "</b>" + (x ? "<span class='ref'> " + x + "</span>" : "") + "</div>"; };
+    var nap = function (n, As, sens, rep) { return n ? "<b>" + n.n + " HA " + n.phi + "</b> (" + f2(n.A) + " cm² ≥ " + f2(As) + ") parallèles à " + sens + ", espacement " + f1(n.e) + " cm" : "<span class='ko'>aucun choix possible entre 8 et 25 cm sur " + rep + "</span>"; };
+    var h = "<div class='kv'>" +
+      kv("Nser · Nu", f1(s.N * 1000) + " · " + f1(s.Nu * 1000) + " kN", "") +
+      kv("Aire du cours", "A·B ≥ " + f2(s.aire) + " m²", "1,05·Nser / σsol") +
+      kv("Coffrage du cours", f2(s.A0) + " × " + f2(s.B0) + " × " + f2(s.h0) + " m", o.smet === "deb" ? "débords constants" : "homothétique") +
+      kv("Poids semelle + terres G0", f1(s.G0 * 1000) + " kN", "réel, hauteur de terres " + f2(o.ht) + " m") +
+      kv("Contrainte ELS", f2(s.sEls) + " MPa", "(Nser + G0)/A·B ≤ " + f2(o.sig)) +
+      kv("Contrainte ELU", f2(s.sElu) + " MPa", o.sigu > 0 ? "(Nu + 1,35·G0)/A·B ≤ " + f2(o.sigu) : "σ ELU non donnée : non vérifiée") + "</div>";
+    h += "<div class='potf'>" + dessinSemelle(s) + "<div>" +
+      "<div class='arm'>Semelle retenue : <b>" + f2(s.A) + " × " + f2(s.B) + " m, h = " + f2(s.h) + " m</b></div>" +
+      (s.agr ? "<div class='ref'>Agrandie par rapport au coffrage du cours pour tenir compte du poids réel de la semelle et des terres.</div>" : "") +
+      "<div class='arm' style='margin-top:6px'><span style='color:#2457e6'>■</span> Nappe // A : " + nap(s.nA, s.AsA, "A", "B") + "</div>" +
+      "<div class='arm'><span style='color:#e5383b'>■</span> Nappe // B : " + nap(s.nB, s.AsB, "B", "A") + "</div>" +
+      "<div class='ref'>As = Nu·(côté − poteau) / (8·d·fyd), d = " + f2(s.d) + " m, fyd = " + f1(s.fyd) + " MPa.</div></div></div>";
+    var okS = s.sEls <= o.sig + 1e-9 && (!(o.sigu > 0) || s.sElu <= o.sigu + 1e-9);
+    h += okS ? "<div class='ok'>✓ Portance vérifiée avec le poids réel de la semelle et des terres.</div>" : "<div class='ko'>✗ Portance non vérifiée : sol trop faible pour une semelle isolée, envisager une semelle filante ou un radier.</div>";
+    el.innerHTML = h;
+  }
+  function dessinSection(p) {
+    var W = 120, sc = (W - 20) / Math.max(p.a, p.b), w = p.b * sc, h = p.a * sc, x0 = (W - w) / 2, y0 = (W - h) / 2, c = 0.045 * sc, rb = Math.max(2.5, p.ch.phi / 2000 * sc);
+    var pts = [[x0 + c, y0 + c], [x0 + w - c, y0 + c], [x0 + c, y0 + h - c], [x0 + w - c, y0 + h - c]];
+    var nInter = (p.ch.n - 4) / 2;
+    for (var i = 1; i <= nInter; i++) { var xi = x0 + c + (w - 2 * c) * i / (nInter + 1); pts.push([xi, y0 + c], [xi, y0 + h - c]); }
+    return '<svg width="' + W + '" height="' + W + '" viewBox="0 0 ' + W + " " + W + '"><rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h + '" fill="#f7f8fb" stroke="#344054"/>' +
+      '<rect x="' + (x0 + c * 0.6) + '" y="' + (y0 + c * 0.6) + '" width="' + (w - 1.2 * c) + '" height="' + (h - 1.2 * c) + '" rx="3" fill="none" stroke="#12a46b" stroke-width="1.5"/>' +
+      pts.map(function (q) { return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + rb + '" fill="#e5383b"/>'; }).join("") +
+      '<text x="' + (W / 2) + '" y="' + (y0 + h + 13) + '" font-size="10" text-anchor="middle" fill="#667085">' + f2(p.a) + " × " + f2(p.b) + " m</text></svg>";
+  }
+  function afficherPoteau(p) {
+    var el = document.getElementById("potRes"), kv = function (l, v, s) { return "<div><span class='lbl'>" + l + "</span><b>" + v + "</b>" + (s ? "<span class='ref'> " + s + "</span>" : "") + "</div>"; };
+    var h = "<div class='kv'>" +
+      kv("NEd", f1(p.N * 1000) + " kN", "") + kv("fcd · fyd", f1(p.fcd) + " · " + f1(p.fyd) + " MPa", "") +
+      kv("Longueur de flambement l0", f2(p.l0) + " m", S.opt.lia === "art" ? "l0 = l" : "EC2 (5.15), k1 = k2 = 0,1") +
+      kv("Élancement λ", f1(p.lam), "= l0·√12 / a") + kv("λlim", f1(p.lamlim), "EC2 (5.13N), n = " + f2(p.n)) +
+      kv("Section conseillée", "Ac ≥ " + Math.ceil(p.AcMin * 1e4) + " cm²", "Roux [6.18] (ρ = 1 %) : b ≥ " + Math.ceil(p.AcMin / p.a * 100) + " cm pour a = " + Math.round(p.a * 100) + " cm") + "</div>";
+    if (p.trop) { el.innerHTML = h + "<div class='ko'>✗ λ = " + f1(p.lam) + " > 120 : poteau trop élancé. Augmente le petit côté a ou réduis la longueur de flambement.</div>"; return; }
+    h += "<div class='potf'>" + dessinSection(p) + "<div>" +
+      "<div class='arm'>Armatures longitudinales : <b>" + p.ch.n + " HA " + p.ch.phi + "</b> (" + f2(p.ch.A) + " cm²)</div>" +
+      "<div class='ref'>As calculée " + f2(p.AsCalc) + " cm² · As,min " + f2(p.AsMin) + " cm² · As,max " + f1(p.AsMax) + " cm²</div>" +
+      "<div class='arm' style='margin-top:6px'>Cadres : <b>HA " + p.phit + " tous les " + Math.round(p.st * 100) + " cm</b></div>" +
+      "<div class='ref'>Resserrés à " + Math.round(p.st6 * 100) + " cm aux extrémités et dans les recouvrements (0,6 × s). φt ≥ max(6 ; φl/4) ; s ≤ min(20 φl ; a ; 40 cm).</div>" +
+      "</div></div>";
+    if (p.methode === "roux")
+      h += "<div class='ok'>✓ λ = " + f1(p.lam) + " ≤ λlim = " + f1(p.lamlim) + " : pas d'effet du second ordre, calcul en compression simple (Roux). NRd = Ac·fcd + As·σs = " + f1(p.NRd * 1000) + " kN ≥ NEd.</div>";
+    else
+      h += "<div class='" + (p.ok ? "ok" : "ko") + "'>" + (p.ok ? "✓" : "✗") + " λ = " + f1(p.lam) + " > λlim = " + f1(p.lamlim) + " : flambement à prendre en compte. NRd = kh·ks·α·(Ac·fcd + As·fyd) = " + f1(p.NRd * 1000) + " kN " + (p.ok ? "≥" : "<") + " NEd" +
+        " <span class='ref'>(α = " + f2(p.alpha) + ", kh = " + f2(p.kh) + ", ks = " + f2(p.ks) + ")</span></div>" +
+        "<div class='note' style='margin-top:6px'>Cette vérification utilise la <b>méthode simplifiée des Recommandations professionnelles</b> (application française de l'EC2, poteaux rectangulaires, λ ≤ 120). Elle ne figure pas dans tes deux livres de Roux : pour une vérification complète, méthode de la rigidité nominale ou de la courbure nominale (Roux, <i>Maîtrise de l'EC2</i>, chap. 2).</div>";
+    if (!p.ok && p.ch.A > p.AsMax) h += "<div class='ko'>✗ As dépasse 4 % de la section : agrandis le poteau.</div>";
+    el.innerHTML = h;
+  }
+
+  /* ---------- contrôle automatique avec les résultats du cours ---------- */
+  function controle() {
+    var el = document.getElementById("ctrl");
+    var sauve = JSON.stringify(S); S = JSON.parse(JSON.stringify(DEFAUT));
+    // valeurs du cours en tonnes, niveau par niveau (p. 56, 58, 59) ; le cours arrondit chaque niveau avant de sommer
+    var R = calcul(), cours = [[3.42, 0.48], [5.95, 0.73], [5.95, 0.73], [3.91, 0]];
+    var ok0 = R.lignes.length === 4 && cours.every(function (c, i) { return Math.abs(R.lignes[i].G / 10 - c[0]) <= 0.01 && Math.abs(R.lignes[i].Q / 10 - c[1]) <= 0.01; });
+    var ok1 = Math.abs(R.G / 10 - 19.225) <= 0.03 && Math.abs(R.Q / 10 - 1.94) <= 0.01;
+    S.opt.a = 0.20; S.opt.b = 0.30; var sm = semelle(390.8, 530), ok2 = sm.A0 === 1.25 && sm.B0 === 1.85 && sm.h0 === 0.45;
+    // exemple du cours p. 7-10 : G = 28 t, Q = 9 t, σsol = 0,23 MPa, poteau 15 × 30, fe 400, enrobage 4 cm
+    S.opt.a = 0.15; S.opt.b = 0.30; S.opt.sig = 0.23; S.opt.sigu = 0; S.opt.ht = 0; S.opt.fyk = 400; S.opt.cs = 4; S.opt.maj = 1.05; S.opt.smet = "homo";
+    var se = semelle(370, 513);
+    var ok4 = se.A0 === 0.95 && se.B0 === 1.85 && se.h0 === 0.45 && se.A === 0.95 && Math.abs(se.AsA - 3.8) < 0.05 && Math.abs(se.AsB - 7.37) < 0.05 &&
+      se.nA && se.nA.n === 9 && se.nA.phi === 8 && Math.abs(se.nA.e - 22.02) < 0.05 && se.nB && se.nB.n === 10 && se.nB.phi === 10 && Math.abs(se.nB.e - 9.55) < 0.05;
+    S.opt.smet = "deb"; var sd = semelle(370, 513); ok4 = ok4 && sd.A0 === 1.25 && sd.B0 === 1.40 && sd.h0 === 0.35;
+    // exemple de Roux, Pratique de l'EC2, p. 166-171 : poteau 40 × 45, l = 2,10 m, C25/30, S500, NEd = 3,390 MN
+    S.opt.a = 0.40; S.opt.b = 0.45; S.opt.l = 2.10; S.opt.lia = "enc"; S.opt.fck = 25; S.opt.fyk = 500;
+    var pr = poteau(3390), ac = poteau(3377).AcMin;
+    var ok3 = Math.abs(pr.l0 - 1.24) < 0.005 && Math.abs(pr.lam - 10.74) < 0.02 && Math.abs(ac - 0.1633) < 0.0005 && pr.methode === "roux" &&
+      Math.abs(pr.lamlim - 10.80) < 0.05 && Math.abs(pr.AsCalc - 9.50) < 0.3 && Math.abs(pr.AsMin - 7.79) < 0.015 && Math.abs(pr.AsMax - 72) < 0.01 &&
+      pr.ch.n === 4 && pr.ch.phi === 20 && pr.st === 0.40;
+    S = JSON.parse(sauve);
+    el.innerHTML = (ok0 && ok1 && ok2 ? '<div class="ok">✓ Contrôle avec le cours : poteau P1 retrouvé niveau par niveau (total G = 19,25 t ; le cours, qui arrondit chaque niveau, écrit 19,22 t ; Q = 1,94 t) et semelle sous P6 (1,25 × 1,85 × 0,45 m).</div>'
+      : '<div class="ko">✗ Écart avec le cours : P1 niveaux ' + (ok0 ? "ok" : "faux") + ", P1 total " + (ok1 ? "ok" : "faux") + ", semelle P6 " + (ok2 ? "ok" : "faux") + "</div>") +
+      (ok3 ? '<div class="ok">✓ Contrôle avec Roux (Pratique de l\'EC2, application du chap. 6) : poteau 40 × 45, l0 = 1,24 m, λ = 10,7 ≤ λlim = 10,8, 4 HA 20, cadres tous les 40 cm retrouvés (As calculée 9,75 cm² contre 9,50 : Roux arrondit fcd à 16,7 MPa).</div>'
+        : '<div class="ko">✗ Écart avec l\'exemple de Roux (poteau 40 × 45).</div>') +
+      (ok4 ? '<div class="ok">✓ Contrôle avec le cours (p. 7-10) : semelle 0,95 × 1,85 × 0,45 m (débords constants 1,25 × 1,40 × 0,35), 9 HA 8 à 22 cm et 10 HA 10 à 9,5 cm retrouvés.</div>'
+        : '<div class="ko">✗ Écart avec l\'exemple de semelle du cours (p. 7-10).</div>');
+  }
+
+  /* ---------- saisie ---------- */
+  function poser(path, v) {
+    var k = path.split("."), o = S;
+    for (var i = 0; i < k.length - 1; i++) o = o[k[i]];
+    var cle = k[k.length - 1], ancien = o[cle];
+    o[cle] = typeof ancien === "number" ? (parseFloat(String(v).replace(",", ".")) || 0) : v;
+  }
+  document.addEventListener("input", function (e) {
+    var k = e.target.dataset.k; if (!k) return;
+    poser(k, e.target.value);
+    if (/^(pl|mu)\.\d+\.nom$/.test(k)) rendreNiv();
+    if (/^niv\.\d+\.type$/.test(k)) rendreNiv();
+    maj();
+  });
+  document.addEventListener("click", function (e) {
+    var t = e.target, d = t.dataset;
+    if (d.del) {
+      var k = d.del.split("."), o = S; for (var i = 0; i < k.length - 1; i++) o = o[k[i]];
+      o.splice(+k[k.length - 1], 1); tout(); return;
+    }
+    if (d.addpt !== undefined) { S.niv[+d.addpt].pt.push({ nom: "P", b: .15, h: .35, L: 2, p1: "", l1: 0, p2: "", l2: 0, mu: "" }); tout(); }
+    if (t.id === "addPl") { S.pl.push({ id: "p" + Date.now(), nom: "Nouveau plancher", dalle: "16+4", end: 0.36, rev: 1, fp: 0, eta: 0, cat: "A" }); tout(); }
+    if (t.id === "addMu") { S.mu.push({ id: "m" + Date.now(), nom: "Nouveau mur", type: "mur", e: 0.15, h: 3 }); tout(); }
+    if (t.id === "addNiv") { S.niv.splice(Math.max(0, S.niv.length - 1), 0, { nom: "Nouveau plancher", type: "etage", pt: [] }); tout(); }
+  });
+  document.getElementById("optDeg").onchange = function () { S.opt.deg = this.checked; maj(); };
+  document.getElementById("optPot").onchange = function () { S.opt.pot = this.checked; maj(); };
+  CHAMPS.forEach(function (x) {
+    document.getElementById(x[0]).oninput = function () { S.opt[x[1]] = typeof S.opt[x[1]] === "string" ? this.value : (parseFloat(this.value.replace(",", ".")) || 0); maj(); };
+  });
+  function tout() { rendrePl(); rendreMu(); rendreNiv(); rendreOpt(); maj(); }
+  var DEFAUT = JSON.parse(JSON.stringify(S));
+  window.DESCENTE = { calcul: calcul, semelle: semelle, poteau: poteau, etat: function () { return S; } };
+  tout();
+})();
+</script>
+</body>
+</html>

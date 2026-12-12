@@ -1624,7 +1624,7 @@ if (typeof module !== "undefined") module.exports = PLAN;
    PILOTE BTP — interface
    ============================================================ */
 var APP = (function () {
-  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.12.12-f";
+  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.12.12-g";
   var S, ui = { page: "dash", sub: { metres: "fond", prix: "dqe" }, niv: 0, ouv: null, phase: "Toutes", ouvEdit: "3.4" };
   var $ = function (id) { return document.getElementById(id); };
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -1754,7 +1754,7 @@ var APP = (function () {
 
   /* ---------------- Coquille ---------------- */
   var MENU = [
-    ["dash", "Tableau de bord", "▦"], ["projets", "Projets", "▤"], ["metres", "Métrés / devis rapide", "⊞"], ["prix", "Études de prix", "₣"],
+    ["dash", "Tableau de bord", "▦"], ["projets", "Projets", "▤"], ["metres", "Métrés / devis rapide", "⊞"], ["prix", "Études de prix", "₣"], ["calcul", "Calcul de structure (BA)", "⊥"],
     ["planning", "Planning", "▭"], ["opc", "OPC et anticipation", "◎"], ["pilotage", "Pilotage (coûts, risques, actions)", "◔"], ["terrain", "Suivi terrain", "⚑"], ["qhse", "Sécurité (QHSE)", "⛑"],
     ["appro", "Approvisionnements", "⛟"], ["factu", "Finances et comptabilité", "≡"], ["memoires", "Mémoires techniques", "✎"], ["archives", "Archives, REX et apprentissage", "▣"], ["params", "Paramètres", "⚙"]
   ];
@@ -2209,6 +2209,11 @@ var APP = (function () {
   function soon(title, intro, items) {
     return '<div class="head"><h1>' + title + "</h1><p>" + intro + '</p></div><div class="card soon"><h2>Prévu dans la prochaine version</h2><ul>' + items.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div>";
   }
+  /* ---- Calcul de structure : module autonome (calcul.html), même stockage que l'application ---- */
+  PAGES.calcul = function () {
+    return '<div class="head"><h1>Calcul de structure (béton armé)</h1><p>Descente de charges, dimensionnement aux Eurocodes (poteaux, poutres, dalles, balcons, escaliers, fondations), ferraillage, note de calcul PDF, plans de coffrage et de ferraillage en DXF. Dessine la structure sur le plan de l\'architecte (onglet 2). Aide au calcul : à faire vérifier et valider par un ingénieur. <a href="calcul.html" target="_blank" rel="noopener">Ouvrir en plein écran ↗</a></p></div>' +
+      '<div class="card" style="padding:0;overflow:hidden"><iframe id="calculFrame" src="calcul.html" title="Calcul de structure" style="display:block;width:100%;height:calc(100vh - 190px);min-height:620px;border:0"></iframe></div>';
+  };
   PAGES.planning = function () {
     var q = Q(), b = C.besoins(q, ST());
     return soon("Planning", "Planning de Gantt généré à partir des métrés et des cadences de vos équipes.", ["Durée de chaque tâche = quantité ÷ cadence de l'équipe (calculée à partir des journées des sous-détails)", "Enchaînements logiques entre corps d'état, délais de cure du béton et de séchage", "Chemin critique, marges, prise en compte de l'hivernage", "Export PDF du planning"]) +
@@ -5629,6 +5634,7 @@ var GUIDE = (function () {
     dash: ["Tableau de bord", "La vue d'ensemble de l'entreprise et du projet actif.", ["Les alertes en haut vous disent ce qui demande votre attention aujourd'hui (factures, TVA, commandes, sécurité).", "Les chiffres clés sont ceux du projet choisi dans la liste en haut de l'écran.", "Changez de projet avec la liste déroulante en haut : toutes les pages suivent."], "Ouvrez TABAX chaque matin : en 30 secondes vous savez où agir."],
     projets: ["Projets", "Chaque chantier ou petit travail est un projet : il porte son devis, son planning, son suivi et ses documents.", ["« Nouveau chantier » : pour un bâtiment chiffré à partir du plan (métré complet).", "« Petits travaux » : pour une réparation ou un petit lot chiffré en quelques lignes.", "Remplissez la fiche : client, téléphone, ville, date de livraison promise.", "Passez le statut à « Chantier en cours » le jour du démarrage : le suivi et les alertes s'activent."], "Pour un client public, choisissez « Marché public » : l'onglet donne la procédure et les pièces du dossier."],
     metres: ["Métrés / devis rapide", "Les quantités de l'ouvrage, niveau par niveau, ou les lignes d'un devis rapide.", ["Saisissez les dimensions lues sur le plan : TABAX calcule béton, acier, coffrage, maçonnerie, enduits…", "Vérifiez chaque niveau avant de passer aux prix.", "En petits travaux, choisissez un modèle puis ajustez les quantités."], "Un métré juste, c'est un devis juste : prenez le temps sur les fondations et les planchers."],
+    calcul: ["Calcul de structure", "Le dimensionnement béton armé du bâtiment aux Eurocodes, du plancher aux fondations.", ["Onglet 2 : importe le plan de l'architecte (PDF, DXF ou image), cale-le, puis pose poteaux, poutres et dalles au clic.", "Onglets 3 à 5 : descente de charges, fondations, dimensionnement : tout ce qui est en rouge ne passe pas.", "Onglet 6 : ferraillage, métré des aciers, devis ; note de calcul en PDF et plans DXF de coffrage et de ferraillage."], "C'est une aide au calcul : faites vérifier et valider la note par un ingénieur ou un bureau d'études."],
     prix: ["Études de prix", "Le prix de vente de chaque ouvrage, à partir de vos coûts réels.", ["Bibliothèque : mettez VOS prix de matériaux, de main-d'œuvre et de matériel.", "Sous-détails : la composition de chaque ouvrage (quantités par unité).", "Coefficient K : vos frais généraux, aléas et bénéfice.", "Devis : le document à envoyer au client (PDF ou WhatsApp)."], "Les prix fournis au départ sont indicatifs (Dakar) : remplacez-les par ceux de vos fournisseurs."],
     planning: ["Planning", "Le calendrier des travaux, calculé à partir des quantités et de vos équipes.", ["Les barres rouges forment le chemin critique : un jour perdu sur elles est un jour perdu sur la livraison.", "Les flèches montrent l'enchaînement des tâches.", "« Et si… » : testez l'effet d'un retard avant de prendre une décision.", "Ajustez la durée ou l'équipe d'une tâche dans le tableau du bas.", "« Figer » enregistre le planning de référence pour comparer plus tard."], "Mettez vos meilleures équipes et commandez en avance pour les tâches critiques."],
     opc: ["OPC et anticipation", "Ce qu'il faut préparer dans les prochains jours pour ne pas bloquer le chantier.", ["Les commandes à passer avant une date, selon les délais de livraison.", "Les points d'arrêt qualité à faire valider (fouilles, ferraillage…).", "L'avancement réel saisi met à jour la date de fin prévue.", "Le lien de suivi permet au client de voir l'avancement sans compte."], "Regardez cette page chaque lundi pour organiser la semaine."],
@@ -6147,6 +6153,7 @@ var THEME = (function () {
     projets: ["Projets", I('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>')],
     metres: ["Métrés", I('<path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>')],
     prix: ["Prix", I('<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h2M12 11h0M16 11h0M8 15h2M12 15h0M16 15v2"/>')],
+    calcul: ["Calcul", I('<path d="M3 5h18v4H3z"/><path d="M6 9v12M18 9v12M4 21h4M16 21h4"/>')],
     planning: ["Planning", I('<rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2v4M16 2v4M7 13h5M10 17h6"/>')],
     opc: ["OPC", I('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/><path d="M12 3v3M21 12h-3"/>')],
     pilotage: ["Pilotage", I('<path d="M3 20h18"/><path d="M6 16v-4M10 16V8M14 16v-6M18 16V5"/><path d="m5 9 5-4 4 3 5-4"/>')],

@@ -40,6 +40,17 @@ os.makedirs(os.path.join(R, "dist"), exist_ok=True)
 out = os.path.join(R, "dist", "pilote_btp.html")
 open(out, "w", encoding="utf-8").write(html)
 print("OK", out, round(len(html) / 1024), "Ko")
+# module Calcul de structure : page autonome tirée de la maquette (ouverte dans un cadre par la page « calcul »)
+mq = os.path.join(R, "..", "maquettes", "ddc_batiment.html")
+if os.path.exists(mq):
+    cal = open(mq, encoding="utf-8").read()
+    cal = cal.replace('<span class="tag">Maquette · rien n\'est relié au logiciel</span>',
+                      '<span class="tag">Module TABAX · aide au calcul à faire valider</span>'
+                      '<a href="index.html" target="_top" style="color:inherit;font-size:13px;font-weight:600;text-decoration:none">← TABAX</a>', 1)
+    if "Module TABAX" not in cal: print("ATTENTION : en-tête de la maquette non remplacé dans calcul.html")
+    cal = cal.replace("<title>TABAX — maquette « Descente de charges du bâtiment » (Eurocodes)</title>", "<title>TABAX — Calcul de structure (Eurocodes)</title>", 1)
+    open(os.path.join(R, "dist", "calcul.html"), "w", encoding="utf-8").write(cal)
+    print("OK calcul.html", round(len(cal) / 1024), "Ko")
 # version de test : l'application + tests/tests.js (jamais publiée)
 t = rd("tests/tests.js").replace("</script>", "<\\/script>")
 # ouverture anticipée d'IndexedDB : sous Edge sans fenêtre (temps virtuel), la première ouverture

@@ -48,11 +48,12 @@ if ($LASTEXITCODE -ne 0) {
   Write-Host "Tests en échec : rien n'est publié (version remise à $actuelle)." -ForegroundColor Red; exit 1
 }
 Copy-Item (Join-Path $code "code_source\dist\pilote_btp.html") (Join-Path $code "index.html") -Force
+Copy-Item (Join-Path $code "code_source\dist\calcul.html") (Join-Path $code "calcul.html") -Force
 
 # 3. copie dans le dépôt + commit local
-foreach ($f in "index.html", "sw.js", "tester.ps1", "publier.ps1", "CHARTE_DESIGN.md", "code_source\build.py") { Copy-Item (Join-Path $code $f) (Join-Path $depot $f) -Force }
+foreach ($f in "index.html", "calcul.html", "sw.js", "tester.ps1", "publier.ps1", "CHARTE_DESIGN.md", "code_source\build.py") { Copy-Item (Join-Path $code $f) (Join-Path $depot $f) -Force }
 foreach ($d in "code_source\src", "code_source\tests", "maquettes") { robocopy (Join-Path $code $d) (Join-Path $depot $d) /E /NJH /NJS /NFL /NDL /NP | Out-Null }
-& $git -C $depot add index.html sw.js tester.ps1 publier.ps1 CHARTE_DESIGN.md code_source/build.py code_source/src code_source/tests maquettes
+& $git -C $depot add index.html calcul.html sw.js tester.ps1 publier.ps1 CHARTE_DESIGN.md code_source/build.py code_source/src code_source/tests maquettes
 if (-not $Message) { $Message = "Mise à jour" }
 & $git -C $depot -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -q -m "$Message ($nouvelle)"
 Write-Host ("Commit local : " + (& $git -C $depot log --oneline -1))

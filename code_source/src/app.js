@@ -2,7 +2,7 @@
    PILOTE BTP — interface
    ============================================================ */
 var APP = (function () {
-  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.12.12-f";
+  var D = DATA, C = CALC, KEY = "piloteBTP_v1", VERSION = "2026.12.12-g";
   var S, ui = { page: "dash", sub: { metres: "fond", prix: "dqe" }, niv: 0, ouv: null, phase: "Toutes", ouvEdit: "3.4" };
   var $ = function (id) { return document.getElementById(id); };
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -132,7 +132,7 @@ var APP = (function () {
 
   /* ---------------- Coquille ---------------- */
   var MENU = [
-    ["dash", "Tableau de bord", "▦"], ["projets", "Projets", "▤"], ["metres", "Métrés / devis rapide", "⊞"], ["prix", "Études de prix", "₣"],
+    ["dash", "Tableau de bord", "▦"], ["projets", "Projets", "▤"], ["metres", "Métrés / devis rapide", "⊞"], ["prix", "Études de prix", "₣"], ["calcul", "Calcul de structure (BA)", "⊥"],
     ["planning", "Planning", "▭"], ["opc", "OPC et anticipation", "◎"], ["pilotage", "Pilotage (coûts, risques, actions)", "◔"], ["terrain", "Suivi terrain", "⚑"], ["qhse", "Sécurité (QHSE)", "⛑"],
     ["appro", "Approvisionnements", "⛟"], ["factu", "Finances et comptabilité", "≡"], ["memoires", "Mémoires techniques", "✎"], ["archives", "Archives, REX et apprentissage", "▣"], ["params", "Paramètres", "⚙"]
   ];
@@ -587,6 +587,11 @@ var APP = (function () {
   function soon(title, intro, items) {
     return '<div class="head"><h1>' + title + "</h1><p>" + intro + '</p></div><div class="card soon"><h2>Prévu dans la prochaine version</h2><ul>' + items.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div>";
   }
+  /* ---- Calcul de structure : module autonome (calcul.html), même stockage que l'application ---- */
+  PAGES.calcul = function () {
+    return '<div class="head"><h1>Calcul de structure (béton armé)</h1><p>Descente de charges, dimensionnement aux Eurocodes (poteaux, poutres, dalles, balcons, escaliers, fondations), ferraillage, note de calcul PDF, plans de coffrage et de ferraillage en DXF. Dessine la structure sur le plan de l\'architecte (onglet 2). Aide au calcul : à faire vérifier et valider par un ingénieur. <a href="calcul.html" target="_blank" rel="noopener">Ouvrir en plein écran ↗</a></p></div>' +
+      '<div class="card" style="padding:0;overflow:hidden"><iframe id="calculFrame" src="calcul.html" title="Calcul de structure" style="display:block;width:100%;height:calc(100vh - 190px);min-height:620px;border:0"></iframe></div>';
+  };
   PAGES.planning = function () {
     var q = Q(), b = C.besoins(q, ST());
     return soon("Planning", "Planning de Gantt généré à partir des métrés et des cadences de vos équipes.", ["Durée de chaque tâche = quantité ÷ cadence de l'équipe (calculée à partir des journées des sous-détails)", "Enchaînements logiques entre corps d'état, délais de cure du béton et de séchage", "Chemin critique, marges, prise en compte de l'hivernage", "Export PDF du planning"]) +
