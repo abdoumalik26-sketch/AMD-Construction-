@@ -112,6 +112,30 @@
           return sto.snaps.length ? PIL.revenirA(sto.snaps[0]).then(function (n) { verif("restauration d'une copie", n === S.projects.length); }) : null;
         });
       }
+    }).then(function () {
+      /* 8. les 4 designs : chacun s'applique, les pages s'affichent sans débordement */
+      if (!window.DESIGN || !DESIGN.LISTE) return;
+      X.go("params");
+      verif("choix du design présent dans Paramètres", document.querySelectorAll('#content input[name="uiDesign"]').length === DESIGN.LISTE.length);
+      var ch = Promise.resolve(), largeur = window.innerWidth;
+      DESIGN.LISTE.forEach(function (d) {
+        ch = ch.then(function () {
+          DESIGN.changer(d[0]);
+          verif("design « " + d[1] + " » appliqué", DESIGN.choisi() === d[0] && document.getElementById("designCSS").dataset.d === d[0]);
+          return ["dash", "prix", "terrain", "factu"].reduce(function (pp, pg) {
+            return pp.then(function () {
+              X.go(pg);
+              return attendre(30).then(function () {
+                var dep = document.documentElement.scrollWidth - largeur;
+                verif("design « " + d[1] + " » : rien ne dépasse sur " + pg, dep <= 1, dep + " px");
+                verif("design « " + d[1] + " » : 8 rubriques", Array.prototype.filter.call(document.querySelectorAll("#menu button[data-p]"), function (b) { return b.offsetParent !== null || largeur <= 980; }).length >= 8 || largeur <= 980);
+                if (largeur <= 980) verif("design « " + d[1] + " » : menu latéral masqué sur téléphone", getComputedStyle(document.getElementById("nav")).display === "none");
+              });
+            });
+          }, Promise.resolve());
+        });
+      });
+      return ch.then(function () { DESIGN.changer("studio"); verif("retour au design Studio", DESIGN.choisi() === "studio"); });
     }).then(function () { X.go("dash"); });
   }
 

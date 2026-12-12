@@ -369,7 +369,7 @@ var THEME = (function () {
   }
   function paramsHTML() {
     var u = prefs();
-    return '<div class="card" id="apparence"><h2>Apparence de l\'application</h2>' +
+    return '<div class="card" id="apparence"><h2>Apparence de l\'application</h2>' + (window.DESIGN && DESIGN.choixHTML ? DESIGN.choixHTML() : "") +
       '<div class="app-ligne"><span>Taille du texte</span>' + seg("uiTexte", u.texte, [["normal", "Normale"], ["grand", "Grande (tablette, chantier)"]]) + "</div>" +
       '<div class="app-ligne"><span>Menu latéral</span>' + seg("uiMenu", u.menu, [["etendu", "Icônes et libellés"], ["compact", "Icônes seules"]]) + "</div>" +
       '<p class="hint">Ce réglage ne concerne que cet appareil. Vos données ne changent pas.</p></div>';
@@ -378,6 +378,7 @@ var THEME = (function () {
     document.querySelectorAll('#apparence input[type=radio]').forEach(function (r) {
       r.onchange = function () {
         var u = lire(), k = { uiTheme: "theme", uiTexte: "texte", uiMenu: "menu" }[r.name];
+        if (!k) return;   // le choix du design est géré par DESIGN.changer
         u[k] = r.value; ecrire(u); appliquer(); X.renderMenu(); X.renderPage();
         X.toast(r.name === "uiTheme" ? (r.value === "nouvelle" ? "Nouvelle interface activée" : "Interface classique activée") : "Apparence mise à jour");
         var a = $("apparence"); if (a && a.scrollIntoView) a.scrollIntoView({ block: "center" });

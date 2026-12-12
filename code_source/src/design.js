@@ -307,11 +307,60 @@ var DESIGN = (function () {
       tb.querySelectorAll("tr").forEach(function (tr) { if (tr.children.length === ths.length && tr.children[idx]) tr.children[idx].classList.add("fix"); });
     });
   }
-  function poser() {
-    var st = document.getElementById("designCSS");
-    if (!st) { st = document.createElement("style"); st.id = "designCSS"; st.textContent = C; }
-    document.head.appendChild(st);   // toujours en dernier, après les styles du thème
+  /* ---- choix du design (Paramètres › Apparence) : Studio par défaut, anciens designs conservés ---- */
+  var LISTE = [
+    ["studio", "Studio", "Sobre et professionnel : gris pierre, latérite, police Inter. (12/12/2026)", "Inter:wght@400;500;600;700"],
+    ["lumiere", "Lumière", "Menu sombre coloré par métier, bleu vif, tuiles teintées. (10/12/2026)", "Manrope:wght@400;500;600;700;800"],
+    ["atelier", "Atelier", "Style bureau d'études : papier, couleurs à plat, IBM Plex. (10/12/2026)", "IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700"],
+    ["horizon", "Horizon", "Premier design : rail d'icônes marine et or. (10/12/2026)", "Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700"]
+  ];
+  /* règles communes à tous les designs (navigation en rubriques, montants, tableaux sur téléphone) */
+  var COMMUN = [
+    "html.ui2 #menu button[hidden]{display:none!important}html.ui2 #menu .mg{display:none}",
+    "html.ui2 .rubtabs{display:flex;gap:22px;border-bottom:1px solid var(--line,#e5e7eb);margin:0 0 20px;overflow-x:auto;scrollbar-width:none}",
+    "html.ui2 .rubtabs button{flex:none;border:0;background:none;font:inherit;font-weight:600;font-size:13.5px;color:var(--mute,#667085);padding:9px 0;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap}",
+    "html.ui2 .rubtabs button:hover{color:var(--ink,#111827)}html.ui2 .rubtabs button.on{color:var(--ink,#111827);border-bottom-color:var(--acc,#2457e6)}",
+    "html.ui2 input[data-mt]{text-align:right;font-variant-numeric:tabular-nums}html.ui2 select{max-width:100%}html.ui2 .bar-btn>label{max-width:100%;min-width:0}",
+    "html.ui2 .card{overflow-x:auto}",
+    "@media(max-width:980px){html.ui2 #nav{display:none}html.ui2 #app,html.ui2.menuc #app{grid-template-columns:1fr}html.ui2 #cmdBtn{box-sizing:border-box;min-width:0;max-width:100%;width:100%}",
+    "html.ui2 .split>*,html.ui2 .grid2>*{min-width:0}html.ui2 .form{grid-template-columns:1fr!important}",
+    "html.ui2 .card .t .fix{position:sticky;left:-16px;z-index:1;background:var(--card,#fff);box-shadow:1px 0 0 var(--line,#e5e7eb);min-width:130px;max-width:46vw;white-space:normal}}",
+    ".dz-choix{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:4px 0 16px}",
+    ".dz-opt{display:block;border:1px solid var(--line,#e5e7eb);border-radius:10px;padding:12px 14px;cursor:pointer;background:var(--card,#fff)}",
+    ".dz-opt input{margin-right:8px}.dz-opt b{font-weight:600}.dz-opt span{display:block;color:var(--mute,#667085);font-size:12.5px;margin-top:4px}",
+    ".dz-opt.on{border-color:var(--ink,#111827);box-shadow:0 0 0 1px var(--ink,#111827)}"
+  ].join("\n");
+  function choisi() { try { var u = JSON.parse(localStorage.getItem("tabax_ui") || "{}") || {}; return LISTE.some(function (d) { return d[0] === u.design; }) ? u.design : "studio"; } catch (e) { return "studio"; } }
+  function cssDe(k) { return k === "studio" || !window.DESIGNS || !DESIGNS[k] ? C : DESIGNS[k]; }
+  function police(k) {
+    var d = LISTE.filter(function (x) { return x[0] === k; })[0] || LISTE[0], l = document.getElementById("designFont");
+    var href = "https://fonts.googleapis.com/css2?family=" + d[3] + "&display=swap";
+    if (k === "studio") { if (l) l.remove(); return; }   // Inter est déjà chargée par la page
+    if (!l) { l = document.createElement("link"); l.id = "designFont"; l.rel = "stylesheet"; document.head.appendChild(l); }
+    if (l.getAttribute("href") !== href) l.setAttribute("href", href);
   }
+  function poser() {
+    var k = choisi(), st = document.getElementById("designCSS"), cm = document.getElementById("designCommun");
+    if (!st) { st = document.createElement("style"); st.id = "designCSS"; }
+    if (st.dataset.d !== k) { st.textContent = cssDe(k); st.dataset.d = k; }
+    if (!cm) { cm = document.createElement("style"); cm.id = "designCommun"; cm.textContent = COMMUN; }
+    document.head.appendChild(st); document.head.appendChild(cm);   // toujours en dernier, après les styles du thème
+    document.documentElement.dataset.design = k;
+    police(k);
+  }
+  function changer(k) {
+    var u = {}; try { u = JSON.parse(localStorage.getItem("tabax_ui") || "{}") || {}; } catch (e) {}
+    u.design = k; try { localStorage.setItem("tabax_ui", JSON.stringify(u)); } catch (e) {}
+    poser();
+    if (window.APP && APP.X) { APP.X.renderPage(); APP.X.toast("Design « " + (LISTE.filter(function (d) { return d[0] === k; })[0] || LISTE[0])[1] + " » appliqué"); }
+  }
+  function choixHTML() {
+    var k = choisi();
+    return '<div class="app-ligne" style="display:block"><span>Design</span><div class="dz-choix" role="radiogroup" aria-label="Design">' + LISTE.map(function (d) {
+      return '<label class="dz-opt' + (d[0] === k ? " on" : "") + '"><input type="radio" name="uiDesign" value="' + d[0] + '"' + (d[0] === k ? " checked" : "") + "><b>" + d[1] + (d[0] === "studio" ? " · par défaut" : "") + "</b><span>" + d[2] + "</span></label>";
+    }).join("") + "</div></div>";
+  }
+  document.addEventListener("change", function (e) { var t = e.target; if (t && t.name === "uiDesign" && t.checked) changer(t.value); });
   function surveiller() {
     sections(); rechercheUnique();
     var m = document.getElementById("menu");
@@ -325,6 +374,6 @@ var DESIGN = (function () {
   if (document.readyState !== "complete") window.addEventListener("load", function () { poser(); surveiller(); });
   setTimeout(function () { poser(); surveiller(); }, 0);
   setTimeout(surveiller, 400);
-  return { poser: poser, sections: sections, montants: montants };
+  return { poser: poser, sections: sections, montants: montants, choixHTML: choixHTML, changer: changer, choisi: choisi, LISTE: LISTE };
 })();
 

@@ -32,6 +32,7 @@ parts = {
     "/*ANALYSE*/": rd("src/analyse.js"),
     "/*VUES*/": rd("src/vues.js"),
     "/*RECHERCHE*/": rd("src/recherche.js"),
+    "/*DESIGNS*/": rd("src/designs.js"),
     "/*DESIGN*/": rd("src/design.js"),
 }
 for k, v in parts.items():
